@@ -12,13 +12,16 @@
 
 - **Üç mod:** İhaleli, Koz Maça, Eşli
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
+- 4, 8 veya 12 ellik oyun
+- İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
+- Telefona uygulama gibi kurulur, internetsiz de oynanır
 - İpucu ve son eli görme
 - Sayfa kapansa da kaldığın yerden devam
 - Ses efektleri; hareket azaltma ayarına uyum
 
 ## Teknoloji
 
-Tek bir `index.html`: HTML, CSS ve JavaScript. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
+Oyunun tamamı tek bir `index.html`: HTML, CSS ve JavaScript. `sw.js`, `manifest.webmanifest` ve simgeler yalnızca telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
 Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0).
 
