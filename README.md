@@ -20,6 +20,8 @@
 
 Tek bir `index.html`: HTML, CSS ve JavaScript. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
+Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0).
+
 ---
 
 Geliştiren: [Alaaddin Aksoy](https://github.com/alaaddin61)
