@@ -35,7 +35,7 @@
 <body>
 <div id="intro">
   <div class="fan" id="fan"></div>
-  <div class="kapak" aria-hidden="true"><img src="tavla/ak1.webp" alt=""><img src="tavla/zar6.webp" alt=""><img src="tavla/zar5.webp" alt=""><img src="tavla/kara1.webp" alt=""></div>
+  <div class="kapak" aria-hidden="true"><img src="tavla/ak1.webp" alt=""><img src="tavla/z6.webp" alt=""><img src="tavla/z5.webp" alt=""><img src="tavla/kara1.webp" alt=""></div>
   <h1>Tavla</h1>
   <p class="sub">Zar senden, akıl da senden.</p>
   <button id="resume" hidden></button>
@@ -221,8 +221,8 @@ function yerles(anlik){const say=(k,h)=>h===26?disi(k?cevir(G.b):G.b):Math.max(0
 let zarSay=0;
 function zarCiz(at){const g=G.zarG,no=++zarSay;g.innerHTML='';if(!G.zar)return;const kalan=[...(G.kalan||[])],cift=G.zar[0]===G.zar[1],l=cift?Array(4).fill(G.zar[0]):G.zar,s=cift?134:158,x0=(G.sira?300:1000)-(l.length-1)*(s*.92)/2;
   l.forEach((n,i)=>{const k=kalan.indexOf(n),kul=k<0;if(!kul)kalan.splice(k,1);const d=svg('g',{class:'zar'+(at?' at':'')+(kul?' kul':''),style:`--i:${i}`},svg('g',{transform:`translate(${x0+i*s*.92},${H/2+(i%2?9:-7)}) rotate(${[-9,14,4,-16][i]})`},g)),
-      r=svg('image',{href:`tavla/zar${n}.webp`,x:-s/2,y:-s/2,width:s,height:s},d);
-    if(at)(async()=>{for(let t=0;t<6;t++){r.setAttribute('href',`tavla/zar${1+(n+t*(i+2)+i)%6}.webp`);await sleep(60);if(no!==zarSay)return;}r.setAttribute('href',`tavla/zar${n}.webp`);})();});} // yuvarlanırken yüzler değişir
+      r=svg('image',{href:`tavla/z${n}.webp`,x:-s/2,y:-s/2,width:s,height:s},d);
+    if(at)(async()=>{for(let t=0;t<6;t++){r.setAttribute('href',`tavla/z${1+(n+t*(i+2)+i)%6}.webp`);await sleep(60);if(no!==zarSay)return;}r.setAttribute('href',`tavla/z${n}.webp`);})();});} // yuvarlanırken yüzler değişir
 function render(){if(!PUL.length)tahtaCiz();yerles(G.anlik);zarCiz(G.at);const N=names();
   for(const k of [0,1]){const s=$('s'+k),nm=s.querySelector('.name');nm.textContent=(k?'⚫ ':'⚪ ')+N[k];nm.className='name'+(G.sira===k&&G.asama?' turn':'');
     s.querySelector('.info').innerHTML=G.asama?`${G.gun||G.hedef===1?'':`<b class="skor">${G.skor[k]}</b> · `}${yol(k?cevir(G.b):G.b)} adım kaldı`:'';}
@@ -250,10 +250,10 @@ function sorCiz(){const p=$('panel'),bit=!G.sor.length;$('hintBtn').hidden=bit;p
 const sorHamle=()=>new Promise(res=>{G.geri=[];G.sec=null;G.sor=adimlar(G.b,G.kalan);G.cevap=()=>{G.sor=G.cevap=null;G.geri=[];$('panel').innerHTML='';$('hintBtn').hidden=true;res();};sorCiz();});
 const sorZar=()=>new Promise(res=>{const p=$('panel');p.innerHTML='<button class="zarAt">🎲 Zar at</button>';msg('');render();const b=p.querySelector('button');b.onclick=()=>{p.innerHTML='';G.zarAt=null;res();};G.zarAt=b;if(kb)b.focus();});
 $('hintBtn').onclick=()=>{if(!G.sor?.length)return;const y=botOyna(G.b,G.kalan,'zor')[0],v=Math.max(0,y.f-y.z);G.sec=y.f;render();msg(`💡 Bence ${y.f===25?'kırık pulu '+v+'. haneye sok':y.f+'. haneden '+(v?v+'. haneye':'topla')}`);};
-// sesler: gerçek zar ve pul vuruşları (Kenney Casino Audio, CC0), ahşap tınısıyla; batak-oda/tavla-egitim/ses.py üretir. [başlangıç, süre]
-const TS={"zar":[[0.15,0.77],[1.07,0.783],[2.003,0.719],[2.872,0.728]],"pul":[[3.75,0.153],[4.054,0.162],[4.366,0.14],[4.656,0.159],[4.965,0.139]],"kir":[[5.253,0.25],[5.653,0.25]],"top":[[6.053,0.166],[6.369,0.144]]};
-const TDOSYA=bekle(600).then(()=>fetch('sesler/tavla.mp3?1')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson={};
-async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=3.68*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-3.752));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
+// sesler: gerçek zar ve pul kayıtları (Kenney Casino Audio, CC0); batak-oda/tavla-egitim/ses.py üretir. [başlangıç, süre]
+const TS={"zar":[[0.15,0.805],[1.105,0.633],[1.888,0.886],[2.924,0.831]],"pul":[[3.905,0.16],[4.215,0.145],[4.511,0.173],[4.834,0.152],[5.136,0.166]],"kir":[[5.452,0.258],[5.86,0.27]],"top":[[6.28,0.189],[6.619,0.354]]};
+const TDOSYA=bekle(600).then(()=>fetch('sesler/tavla.mp3?2')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson={};
+async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=3.835*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-3.9083));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
 function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime,v=SPD[OPT.spd];if(k==='tik')return tone(1400,t,.04,'sine',.04);if(!TB)return void sesHazir();
   const l=TS[k];let i=Math.random()*(l.length-1)|0;if(i>=tson[k])i++;tson[k]=i; // aynı kayıt art arda gelmesin
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=TB;s.playbackRate.value=.95+Math.random()*.1;g.gain.value={zar:.95,pul:.75+Math.random()*.2,kir:1,top:.7}[k];s.connect(g).connect(AC.destination);
