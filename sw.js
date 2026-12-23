@@ -1,12 +1,12 @@
 // Sayfa: önce internet (yeni sürüm hemen gelsin), 3 saniyede gelmezse ya da bağlantı yoksa saklanan kopya.
 // Ses ve kart dosyaları: saklanan kopya varsa hiç indirilmez. Bot sesleri burada yok, sayfa onları sonra sırayla indirir.
-const C = 'batak-2', FILES = ['./', 'manifest.webmanifest', 'simge-192.png', 'sesler/kart.js',
+const C = 'batak-2', FILES = ['./', 'pisti.html', 'ortak.js?1', 'ortak.css?1', 'manifest.webmanifest', 'simge-192.png', 'sesler/kart.js',
   ...[0, 1, 2, 3].flatMap(s => [11, 12, 13].map(r => `kartlar/${s}${r}.svg`))];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(async c => { for (const f of FILES) await c.add(f); }).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(a => Promise.all(a.filter(k => k.startsWith('batak') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
-  const sabit = /\/(sesler|kartlar)\//.test(e.request.url);
+  const sabit = /\/(sesler|kartlar)\/|\/ortak\./.test(e.request.url);
   const saved = () => caches.open(C).then(c => c.match(e.request, { ignoreSearch: !sabit }));
   const load = () => fetch(e.request).then(async r => {
     if (r.status === 200) { const copy = r.clone(); await (await caches.open(C)).put(e.request, copy); }

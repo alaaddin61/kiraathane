@@ -9,6 +9,7 @@
 ## Özellikler
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
+- **Pişti:** aynı sayfadan açılan ikinci oyun; ikili veya eşli, 51, 101 veya 151 puana kadar
 - **Günün Eli:** o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
@@ -22,7 +23,7 @@
 
 ## Teknoloji
 
-Oyunun kodu tek dosyada: `index.html`. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
+Batak `index.html`, Pişti `pisti.html` dosyasında. İkisinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
 Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0). Bot sesleri yapay, [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ile üretildi.
 
