@@ -112,10 +112,11 @@ button:focus-visible{outline:2px solid #fff}
 .seg{display:inline-flex;background:#0006;border-radius:8px;padding:3px;margin-left:6px}
 .seg button{background:transparent;color:var(--ink);margin:0;padding:5px 10px;font-size:14px}
 .seg button.on{background:var(--gold);color:#222}
-.look{display:grid;gap:10px;margin-top:10px}
+#ayar{border:1px solid #ffffff22;border-radius:14px;padding:18px;width:min(400px,calc(100vw - 24px));background:linear-gradient(var(--felt),var(--felt2));color:var(--ink);box-shadow:0 20px 50px #000a}
+#ayar::backdrop{background:#0006}
+#ayar h2{margin:0;color:var(--gold);text-align:center}
+.look{display:grid;gap:12px}.look .seg{display:flex;margin:4px 0 0}.look .seg button{flex:1;padding:8px 4px}
 .look .bk{display:inline-block;width:24px;height:34px;margin-left:8px;border-radius:2px;vertical-align:middle;background:var(--back) center/100% 100%}
-.nms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.nms input{display:block;width:100%;font:16px system-ui,sans-serif;padding:7px 9px;border-radius:6px;border:1px solid #ffffff33;background:#0006;color:var(--ink)}
 /* elin: --n sıradaki kart sayısı, --k kartın ortadan uzaklığı; kartlar azaldıkça aralık açılır */
 #s0 .hand{--step:min(var(--w)*.64,(100vw - 40px - var(--w))/(var(--n) - 1))}
 #s0 .c{margin-left:calc(var(--step) - var(--w))}
@@ -191,20 +192,6 @@ button:focus-visible{outline:2px solid #fff}
     <div>Uzunluk<span class="seg" data-k="len"><button data-v="4">4 el</button><button data-v="8">8 el</button><button data-v="12">12 el</button></span></div>
   </div>
   <details>
-    <summary>Görünüm ve isimler</summary>
-    <div class="look">
-      <div>Masa<span class="seg" data-k="felt"><button data-v="yesil">Yeşil</button><button data-v="mavi">Mavi</button><button data-v="bordo">Bordo</button><button data-v="gri">Gri</button></span></div>
-      <div>Kart arkası<span class="seg" data-k="back"><button data-v="kirmizi">Kırmızı</button><button data-v="mavi">Mavi</button><button data-v="yesil">Yeşil</button></span><span class="bk"></span></div>
-      <div>Elindeki kartlar<span class="seg" data-k="hand"><button data-v="yelpaze">Yelpaze</button><button data-v="iki">İki sıra</button><button data-v="duz">Düz</button></span></div>
-      <div class="nms">
-        <label>Senin adın<input maxlength="10" placeholder="Sen" autocomplete="off"></label>
-        <label>Sağdaki<input maxlength="10" placeholder="Sağ" autocomplete="off"></label>
-        <label>Karşıdaki<input maxlength="10" placeholder="Karşı" autocomplete="off"></label>
-        <label>Soldaki<input maxlength="10" placeholder="Sol" autocomplete="off"></label>
-      </div>
-    </div>
-  </details>
-  <details>
     <summary>İstatistiklerim</summary>
     <div id="statBox"></div>
   </details>
@@ -234,8 +221,16 @@ button:focus-visible{outline:2px solid #fff}
   <button id="homeBtn" hidden title="Ana sayfa" aria-label="Ana sayfa">🏠</button>
   <button id="hintBtn" hidden title="İpucu" aria-label="İpucu">💡</button>
   <button id="lastBtn" hidden title="Son eli gör" aria-label="Son eli gör">↺</button>
+  <button id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
   <button id="mute" aria-label="Sesi aç/kapat">🔊</button>
 </div>
+<dialog id="ayar" aria-labelledby="ayarH"><form method="dialog" class="look">
+    <h2 id="ayarH">Ayarlar</h2>
+    <div>Masa<span class="seg" data-k="felt"><button data-v="yesil">Yeşil</button><button data-v="mavi">Mavi</button><button data-v="bordo">Bordo</button><button data-v="gri">Gri</button></span></div>
+    <div>Kart arkası<span class="bk"></span><span class="seg" data-k="back"><button data-v="kirmizi">Kırmızı</button><button data-v="mavi">Mavi</button><button data-v="yesil">Yeşil</button></span></div>
+    <div>Elindeki kartlar<span class="seg" data-k="hand"><button data-v="yelpaze">Yelpaze</button><button data-v="iki">İki sıra</button><button data-v="duz">Düz</button></span></div>
+    <button>Tamam</button>
+</form></dialog>
 <div id="lastPop" hidden></div>
 <div id="trumpBadge" hidden><small>KOZ</small><b></b></div>
 <div id="over" hidden><div class="box"><h2></h2><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
@@ -255,12 +250,12 @@ const $=id=>document.getElementById(id);
 const SPD={yavas:1.4,normal:1,hizli:.55},RAND={kolay:.6,orta:.2,zor:0},LEN=['4','8','12']; // LEN: bir oyun kaç el sürer
 let OPT={diff:'orta',spd:'normal',len:'8'};try{Object.assign(OPT,JSON.parse(localStorage.getItem('batak-opt')||'{}'));}catch{}
 if(!(OPT.spd in SPD))OPT.spd='normal';if(!(OPT.diff in RAND))OPT.diff='orta';if(!LEN.includes(OPT.len))OPT.len='8';
-// görünüm: masa renkleri (ortadan kenara) ve kart arkasının ana rengi; names boşsa Sen/Sağ/Karşı/Sol
+// görünüm: masa renkleri (ortadan kenara) ve kart arkasının ana rengi
 const FELT={yesil:['#1b7a4b','#0f5132','#0a3521','#062417'],mavi:['#2a6299','#1a4470','#112e4d','#0a1c30'],bordo:['#8f3346','#64202f','#43131e','#270a11'],gri:['#4f5761','#353b43','#23272d','#131619']};
 const BACK={kirmizi:'8f1d2c',mavi:'1d3f8f',yesil:'1c6b3f'},BACKCSS=getComputedStyle(document.documentElement).getPropertyValue('--back');
+delete OPT.names; // eski sürümden kalan isimler
 if(!(OPT.felt in FELT))OPT.felt='yesil';if(!(OPT.back in BACK))OPT.back='kirmizi';
 if(!['yelpaze','iki','duz'].includes(OPT.hand))OPT.hand='yelpaze';
-OPT.names=[0,1,2,3].map(i=>String(OPT.names?.[i]??'').slice(0,10));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPD[OPT.spd]));
 let G={mode:null,scores:[0,0,0,0],dealer:3,hands:[[],[],[],[]],taken:[0,0,0,0],bids:[null,null,null,null],trick:[]};
 
@@ -284,8 +279,10 @@ function sfx(k){if(muted)return;try{AC=AC||new AudioContext();if(AC.state==='sus
 const muteBtn=$('mute');muteBtn.textContent=muted?'🔇':'🔊';
 muteBtn.onclick=()=>{muted=!muted;muteBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('batak-mute',muted?'1':'0');}catch{}};
 
-const names=()=>['Sen','Sağ',G.mode==='esli'?'Eşin':'Karşı','Sol'].map((n,i)=>OPT.names[i].trim()||n);
-const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`); // isimleri kullanıcı yazar
+// botlar her yeni oyunda rastgele isim alır; isimler kayıtta durur, devam edince değişmez
+const NAMES=['Ahmet','Ayşe','Burak','Cem','Derya','Elif','Emre','Fatma','Hakan','Kemal','Leyla','Mehmet','Murat','Nazlı','Orhan','Selin','Serkan','Zeynep'];
+const pickNames=()=>{const a=[...NAMES];return [0,1,2].map(()=>a.splice(Math.random()*a.length|0,1)[0]);};
+const names=()=>{const [r,k,l]=G.names||['Sağ','Karşı','Sol'];return ['Sen',r,G.mode==='esli'?'Eşin '+k:k,l];};
 
 // ---- kurallar ----
 function deck(){const d=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)d.push({s,r});
@@ -379,6 +376,8 @@ $('lastBtn').onclick=()=>{const pop=$('lastPop');if(!pop.hidden||!G.last){pop.hi
 $('lastPop').onclick=()=>$('lastPop').hidden=true;
 // sayfayı yenilemek süren oyun akışını da durdurur; kayıttan "Devam Et" ile dönülür
 $('homeBtn').onclick=()=>{if(!$('over').hidden||loadGame()||confirm('Oyun kaydedilemedi, çıkarsan kaybolur. Çıkılsın mı?'))location.reload();};
+$('ayarBtn').onclick=()=>$('ayar').showModal();
+$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();}; // pencerenin dışına dokununca kapanır
 const msg=t=>$('msg').textContent=t;
 
 // ---- ekran ----
@@ -450,7 +449,7 @@ async function auction(start){
 // ---- kayıt: her karttan ve verdiğin her sözden sonra durum saklanır; çıkıp dönünce hamle ya da söz geri alınamaz ----
 const SAVE='batak-save';
 function saveGame(extra){try{localStorage.setItem(SAVE,JSON.stringify(
-  {mode:G.mode,scores:G.scores,hist:G.hist,hand:G.hand,total:G.total,dealer:G.dealer,...extra},(k,v)=>k==='_el'||k==='_p'?undefined:v));}catch{}}
+  {mode:G.mode,names:G.names,scores:G.scores,hist:G.hist,hand:G.hand,total:G.total,dealer:G.dealer,...extra},(k,v)=>k==='_el'||k==='_p'?undefined:v));}catch{}}
 function loadGame(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s)s.total??=8; // eski kayıtlarda yok
   return s&&s.mode in MODES&&s.hand>=1&&s.hand<=s.total?s:null;}catch{return null;}}
 const clearSave=()=>{try{localStorage.removeItem(SAVE);}catch{}};
@@ -507,7 +506,7 @@ function showStat(){const all=loadStat(),yuz=(a,b)=>b?`%${Math.round(a/b*100)}<s
 
 // El sonu puan tablosu; son elde kazananı ilan eder
 function showTable(last){const N=names(),o=$('over');
-  let h='<tr><th>El</th>'+N.map(n=>`<th>${esc(n)}</th>`).join('')+'</tr>';
+  let h='<tr><th>El</th>'+N.map(n=>`<th>${n}</th>`).join('')+'</tr>';
   G.hist.forEach((r,i)=>{h+=`<tr><td>${i+1}</td>`+r.add.map((a,p)=>
     `<td class="${a<0?'neg':'pos'}">${a>0?'+':''}${a}<small>söz ${r.bids[p]??'-'} · aldı ${r.taken[p]}</small></td>`).join('')+'</tr>';});
   $('tbl').innerHTML=h+'<tr class="tot"><td>Toplam</td>'+G.scores.map(s=>`<td>${s}</td>`).join('')+'</tr>';
@@ -519,7 +518,7 @@ function showTable(last){const N=names(),o=$('over');
   o.hidden=false;focusKb('#over .btns button');
   return new Promise(res=>o.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{o.hidden=true;res(b.dataset.v);}));}
 
-async function game(res){$('homeBtn').hidden=false;if(!res){G.total=+OPT.len;G.hist=[];G.scores=[0,0,0,0];clearSave();}
+async function game(res){$('homeBtn').hidden=false;if(!res){G.names=pickNames();G.total=+OPT.len;G.hist=[];G.scores=[0,0,0,0];clearSave();}
   for(G.hand=res?res.hand:1;G.hand<=G.total;G.hand++){
     const add=await round(res&&res.phase!=='next'?res:null);res=null;
     G.hist.push({bids:[...G.bids],taken:[...G.taken],add});
@@ -539,11 +538,10 @@ function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelector
   FELT[OPT.felt].forEach((c,i)=>css('--felt'+['0','','2','3'][i],c));css('--back',BACKCSS.replaceAll('8f1d2c',BACK[OPT.back]));
   document.querySelector('meta[name=theme-color]').content=FELT[OPT.felt][3];
   try{localStorage.setItem('batak-opt',JSON.stringify(OPT));}catch{}}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{OPT[b.parentElement.dataset.k]=b.dataset.v;syncOpts();});
-document.querySelectorAll('.nms input').forEach((el,i)=>{el.value=OPT.names[i];el.oninput=()=>{OPT.names[i]=el.value;syncOpts();render();};});
+document.querySelectorAll('.seg button').forEach(b=>{b.type='button';b.onclick=()=>{OPT[b.parentElement.dataset.k]=b.dataset.v;syncOpts();render();};});
 syncOpts();
 $('resume').onclick=()=>{const s=loadGame();if(!s)return start();
-  Object.assign(G,{mode:s.mode,total:s.total,scores:s.scores,hist:s.hist||[],dealer:s.dealer});$('intro').hidden=true;game(s);};
+  Object.assign(G,{mode:s.mode,names:s.names?.length===3&&s.names.every(n=>NAMES.includes(n))?s.names:pickNames(),total:s.total,scores:s.scores,hist:s.hist||[],dealer:s.dealer});$('intro').hidden=true;game(s);};
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(loadGame()&&!confirm('Kayıtlı oyunun silinecek. Yeni oyun başlasın mı?'))return;
   $('intro').hidden=true;G.mode=b.dataset.v;game();});
 
