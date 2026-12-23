@@ -6,8 +6,6 @@
 
 ![Batak açılış ekranı](ekran.png)
 
-> 🚧 Geliştiriliyor: oynanabilir durumda, hata düzeltmeleri ve eklemeler sürüyor.
-
 ## Özellikler
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
