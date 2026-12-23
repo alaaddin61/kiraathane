@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-192.png">
-<link rel="stylesheet" href="ortak.css?2">
+<link rel="stylesheet" href="ortak.css?3">
 <style>
 /* yerdeki kartlar üst üste durur */
 #trick{display:block;position:relative;width:calc(var(--w)*2.6);height:calc(var(--w)*2);padding:0}
@@ -68,8 +68,8 @@
 </div>
 <dialog id="ayar" aria-labelledby="ayarH"><form method="dialog" class="look">
     <h2 id="ayarH">Ayarlar</h2>
-    <div>Masa<span class="seg" data-k="felt"><button data-v="yesil">Yeşil</button><button data-v="mavi">Mavi</button><button data-v="bordo">Bordo</button><button data-v="gri">Gri</button></span></div>
-    <div>Kart arkası<span class="bk"></span><span class="seg" data-k="back"><button data-v="kirmizi">Kırmızı</button><button data-v="mavi">Mavi</button><button data-v="yesil">Yeşil</button></span></div>
+    <div>Masa<span class="seg secim" data-k="felt"></span></div>
+    <div>Kart arkası<span class="seg secim" data-k="back"></span></div>
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
     <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
     <button>Tamam</button>
@@ -112,7 +112,7 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?3"></script>
+<script src="ortak.js?4"></script>
 <script>
 if(!['51','101','151'].includes(OPT.hedef))OPT.hedef='101';
 let G={kisi:2,hands:[[],[],[],[]],yer:[],kapali:0,deste:null,alinan:[[],[]],pisti:[[],[]],scores:[0,0],hist:[],dealer:0,turn:null};
@@ -225,7 +225,7 @@ $('lastBtn').onclick=()=>{const o=$('lastPop'),a=G.sonAlan;if(!o.hidden||!a){o.h
 $('lastPop').onclick=()=>$('lastPop').hidden=true;
 
 // ---- akış ----
-function tablo(son,yeni=[]){$('lastPop').hidden=true;$('yeniRozet').textContent=yeni.length?'Yeni rozet: '+yeni.map(k=>ROZET[k][0]+' '+ROZET[k][1]).join(', '):'';const o=$('over'),[a,b]=G.hist.at(-1),h=(ad,k)=>`<tr><td>${ad}</td><td>${a[k]}</td><td>${b[k]}</td></tr>`;
+function tablo(son,yeni=[],puan=''){$('lastPop').hidden=true;$('yeniRozet').textContent=[yeni.length?'Yeni rozet: '+yeni.map(k=>ROZET[k][0]+' '+ROZET[k][1]).join(', '):'',puan].filter(x=>x).join('\n');const o=$('over'),[a,b]=G.hist.at(-1),h=(ad,k)=>`<tr><td>${ad}</td><td>${a[k]}</td><td>${b[k]}</td></tr>`;
   $('tbl').innerHTML=`<tr><th></th><th>${tarafAdi(0)}</th><th>${tarafAdi(1)}</th></tr><tr><td>Çok kart<small>26'dan çok toplayana 3</small></td><td>${a.cok}<small>${a.kart} kart</small></td><td>${b.cok}<small>${b.kart} kart</small></td></tr>`
     +h('As','as')+h('Vale','vale')+h('Sinek ikili','s2')+h('Karo onlu','k10')+h('Pişti','pisti')+h('Bu el','top')+`<tr class="tot"><td>Toplam</td><td>${G.scores[0]}</td><td>${G.scores[1]}</td></tr>`;
   const ben=G.scores[0]>G.scores[1];if(son)sfx(ben?'end':'fail');
@@ -243,10 +243,10 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
       const c=p?(await sleep(750),botKart(p)):G.hands[0].length>1?await kartSor():(await sleep(500),G.hands[0][0]); // son kart kendiliğinden gider
       const r=oyna(p,c);kaydet();await goster(p,c,r);}
     G.turn=null;if(G.yer.length&&G.son!=null){msg(`Yerde kalan ${G.yer.length} kart: ${tarafAdi(G.son)}`);render();await sleep(1200);}
-    const d=dokum();d.forEach((x,t)=>{x.adet=G.pisti[t].length;G.scores[t]+=x.top;});G.hist.push(d);G.deste=null;const son=!!G.gun||macBitti(),yeni=rozetEkle(son);
+    const d=dokum();d.forEach((x,t)=>{x.adet=G.pisti[t].length;G.scores[t]+=x.top;});G.hist.push(d);G.deste=null;const son=!!G.gun||macBitti(),yeni=rozetEkle(son),puan=kazan(son,G.scores[0]>G.scores[1],{51:.5,151:1.5}[G.hedef]||1,G.gun,yeni.length);
     if(G.gun){G.gunSon={d:G.gun,ben:d[0].top,rakip:d[1].top,pisti:d[0].adet};try{localStorage.setItem('pisti-gun',JSON.stringify(G.gunSon));}catch{}}
     if(son){sil();if(!G.gun)statEkle();}else kaydet();
-    render();const v=await tablo(son,yeni);msg('');
+    render();const v=await tablo(son,yeni,puan);msg('');
     if(v==='m')return anaSayfa();if(v==='y')yeniMac();}}
 function anaSayfa(){Object.assign(G,{gun:null,hands:[[],[],[],[]],yer:[],alinan:[[],[]],pisti:[[],[]],scores:[0,0],turn:null,deste:null,sonAlan:null});render();statGoster();rozetGoster();showGun();$('lastPop').hidden=true;$('homeBtn').hidden=true;$('intro').hidden=false;
   const s=kayitli(),b=$('resume');b.hidden=!s;if(s)b.innerHTML=`▶ Devam Et<small>${s.kisi===2?'İkili':'Eşli'} · Sen ${+s.scores[0]}, rakip ${+s.scores[1]}</small>`;}

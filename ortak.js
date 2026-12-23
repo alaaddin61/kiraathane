@@ -1,5 +1,5 @@
 // Batak ve Pişti'nin ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?3" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?4" sayısı artırılır, yoksa telefon eskisini kullanır.
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>
@@ -32,8 +32,48 @@ if(!(OPT.spd in SPD))OPT.spd='normal';if(!(OPT.diff in RAND))OPT.diff='orta';
 // görünüm: masa renkleri (ortadan kenara) ve kart arkasının ana rengi
 const FELT={yesil:['#1b7a4b','#0f5132','#0a3521','#062417'],mavi:['#2a6299','#1a4470','#112e4d','#0a1c30'],bordo:['#8f3346','#64202f','#43131e','#270a11'],gri:['#4f5761','#353b43','#23272d','#131619']};
 const BACK={kirmizi:'8f1d2c',mavi:'1d3f8f',yesil:'1c6b3f'},BACKCSS=getComputedStyle(document.documentElement).getPropertyValue('--back');
+// seviyeyle açılan masalar (5. değer: kumaşın üstündeki doku) ve kart arkaları
+Object.assign(FELT,{gece:['#2c3270','#1c1f4e','#121433','#0a0b1e','radial-gradient(circle,#ffe9a8aa 0 1px,transparent 1.8px) 12px 20px/97px 113px,radial-gradient(circle,#ffffff88 0 .8px,transparent 1.5px) 60px 70px/71px 83px,radial-gradient(circle,#ffffff55 0 .7px,transparent 1.3px) 30px 5px/43px 59px'],
+  ahsap:['#74482a','#5d371b','#412510','#261407','repeating-linear-gradient(90deg,#0006 0 2px,#ffffff12 2px 3px,transparent 3px 118px),repeating-linear-gradient(90deg,#0000001c 0 2px,transparent 2px 7px,#ffffff09 7px 8px,transparent 8px 19px),repeating-linear-gradient(90.6deg,#0000001f 0 3px,transparent 3px 31px)'],
+  mor:['#6a3a86','#4b2662','#321743','#1b0c26','repeating-linear-gradient(118deg,#ffffff0d 0,transparent 46px,#0000001f 92px,transparent 138px,#ffffff0d 184px),repeating-linear-gradient(30deg,#ffffff06 0 1px,transparent 1px 3px)']});
+const DOKU='repeating-radial-gradient(circle at 30% 30%,#ffffff06 0 1px,transparent 1px 3px)';
+const svgArka=(desen,W,H,ic,cer,kenar,orta)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 142" preserveAspectRatio="none"><defs><pattern id="d" x="50" y="71" width="${W}" height="${H}" patternUnits="userSpaceOnUse">${desen}</pattern></defs><rect width="100" height="142" fill="${kenar}"/><rect x="6" y="6" width="88" height="130" rx="4" fill="${ic}"/><rect x="6" y="6" width="88" height="130" rx="4" fill="url(#d)" stroke="${cer}" stroke-width="2"/>${orta}</svg>`)}")`;
+const yildiz=(x,y,r,f)=>`<path fill="${f}" d="M${[...Array(16)].map((_,i)=>{const q=i*Math.PI/8,k=i%2?r*.765:r;return (x+k*Math.sin(q)).toFixed(1)+' '+(y-k*Math.cos(q)).toFixed(1);}).join('L')}Z"/>`; // sekiz köşeli
+const basamak=(x,y,n,u,f)=>`<path fill="${f}" d="${[...Array(2*n+1)].map((_,i)=>{const k=n-Math.abs(i-n);return `M${x-(k+.5)*u} ${y+(i-n-.5)*u}h${(2*k+1)*u}v${u}h${-(2*k+1)*u}z`;}).join('')}"/>`; // kilim baklavası
+Object.assign(BACK,{
+  siyah:svgArka('<g fill="none" stroke="#d9ab4a" stroke-width=".9"><path d="M0 11a11 11 0 0 1 22 0M3.5 11a7.500 7.500 0 0 1 15 0M7 11a4 4 0 0 1 8 0M-11 22a11 11 0 0 1 22 0M-7.500 22a7.500 7.500 0 0 1 15 0M-4 22a4 4 0 0 1 8 0M11 22a11 11 0 0 1 22 0M14.500 22a7.500 7.500 0 0 1 15 0M18 22a4 4 0 0 1 8 0"/></g>',22,22,'#17130f','#d9ab4a','#0b0907',
+    '<path d="M50 41L74 71L50 101L26 71Z" fill="#17130f" stroke="#d9ab4a" stroke-width="2"/><path d="M50 48L68.500 71L50 94L31.500 71Z" fill="none" stroke="#d9ab4a" stroke-width=".8"/><path d="M50 57C54 64 62 68 62 75C62 81 55 82 51.500 78L54 86H46L48.500 78C45 82 38 81 38 75C38 68 46 64 50 57Z" fill="#edc566"/>'),
+  cini:svgArka(yildiz(11,11,8.500,'#f7f4ea')+yildiz(11,11,5.500,'#1fa3a8')+'<circle cx="11" cy="11" r="1.900" fill="#d0392b"/>'+[[0,0],[22,0],[0,22],[22,22]].map(([x,y])=>`<path d="M${x-4} ${y}L${x} ${y-4}L${x+4} ${y}L${x} ${y+4}Z" fill="#6fc3d8"/>`).join(''),22,22,'#17408f','#17408f','#f7f4ea',
+    yildiz(50,71,27,'#f7f4ea')+yildiz(50,71,24,'#17408f')+yildiz(50,71,18,'#1fa3a8')+yildiz(50,71,15,'#f7f4ea')+'<path d="M50 59C53 62 55 64 58 61C59 71 56 77 50 78C44 77 41 71 42 61C45 64 47 62 50 59Z" fill="#d0392b"/><path d="M50 78V84M50 83C54 83 56 80 57 77M50 83C46 83 44 80 43 77" fill="none" stroke="#17408f" stroke-width="1.600"/>'),
+  kilim:svgArka('<path fill="#1f3157" d="M0 0h44v3h-44zM0 41h44v3h-44z"/>'+[0,1,2,3,4,5,6,7,8,9,10].map(k=>`<path fill="#efe0bd" d="M${k*4+1} 0h2v3h-2zM${k*4+1} 41h2v3h-2z"/>`).join('')+basamak(22,22,8,2,'#1f3157')+basamak(22,22,6,2,'#e0a03a')+basamak(22,22,4,2,'#a82a20')+basamak(22,22,2,2,'#efe0bd')+basamak(0,22,4,2,'#e0a03a')+basamak(0,22,2,2,'#1f3157')+basamak(44,22,4,2,'#e0a03a')+basamak(44,22,2,2,'#1f3157'),44,44,'#a82a20','#1f3157','#efe0bd',
+    basamak(50,71,8,3,'#efe0bd')+basamak(50,71,7,3,'#1f3157')+basamak(50,71,5,3,'#a82a20')+basamak(50,71,3,3,'#e0a03a')+basamak(50,71,1,3,'#1f3157'))});
+const arka=v=>BACK[v].length>6?BACK[v]:BACKCSS.replaceAll('8f1d2c',BACK[v]);
+const AD={felt:{yesil:'Yeşil',mavi:'Mavi',bordo:'Bordo',gri:'Gri',gece:'Gece',ahsap:'Ahşap',mor:'Kadife'},back:{kirmizi:'Kırmızı',mavi:'Mavi',yesil:'Yeşil',siyah:'Altın',cini:'Çini',kilim:'Kilim'}};
+
+// ---- seviye: Batak ve Pişti aynı puana yazar, ödüller yalnızca görünüşü değiştirir ----
+const SON=20,ESIK=s=>25*s*(s-1),sevNo=n=>{let s=1;while(s<SON&&n>=ESIK(s+1))s++;return s;}; // 2. seviye 50, 5. 500, 10. 2250, 20. 9500 puan
+const UNVAN=[[16,'Kahvenin Kralı'],[10,'Usta'],[5,'Kalfa'],[1,'Çırak']],unvan=s=>UNVAN.find(u=>s>=u[0])[1];
+const ODUL=[[2,'felt','gece'],[4,'back','siyah'],[6,'felt','ahsap'],[8,'back','cini'],[11,'felt','mor'],[14,'back','kilim']],odulAd=o=>AD[o[1]][o[2]]+(o[1]==='felt'?' masa':' kart arkası');
+let PUAN=0;
+function puanOku(){const al=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}};let v=null;try{v=localStorage.getItem('oyun-puan');}catch{}
+  if(v!==null&&+v>=0)return PUAN=+v;
+  for(const o of ['batak','pisti']){for(const s of Object.values(al(o+'-stat')))PUAN+=(+s.oyun||0)*20+(+s.galip||0)*30; // ilk açılış: eski oyunlar da sayılır
+    const z=al(o+'-rozet');PUAN+=Object.keys(z.al||{}).length*40+(+z.gun||0)*25;}
+  puanYaz();}
+function puanYaz(){try{localStorage.setItem('oyun-puan',PUAN);}catch{}}
+puanOku();
+const kilit=(k,v)=>{const o=ODUL.find(o=>o[1]===k&&o[2]===v);return o&&o[0]>sevNo(PUAN)?o[0]:0;};
+// oyun ya da el bitince çağrılır, sonuç tablosunda görünecek yazıyı döndürür; kat: kısa oyun .5, uzun 1.5
+function kazan(son,win,kat,gun,rozet){puanOku();const e=sevNo(PUAN),n=(gun?25:son?Math.round((20+(win?OPT.diff==='zor'?50:30:0))*kat):0)+rozet*40;if(!n)return '';
+  PUAN+=n;puanYaz();const y=sevNo(PUAN);seviyeCiz();return `+${n} puan`+(y>e?`\n⬆️ Seviye ${y}: ${unvan(y)}`+ODUL.filter(o=>o[0]>e&&o[0]<=y).map(o=>`\n🎁 ${odulAd(o)} açıldı, Ayarlar'dan seç`).join(''):'');}
+function seviyeCiz(){const s=sevNo(PUAN),bas=ESIK(s),bit=ESIK(s+1),el=$('seviye'),sira=ODUL.find(o=>o[0]>s);
+  el.querySelector('summary').innerHTML=`<b>${unvan(s)}</b> · Seviye ${s}<i><i style="width:${s===SON?100:(PUAN-bas)/(bit-bas)*100}%"></i></i><small>${s===SON?'En üst seviyedesin':`Sonraki seviyeye ${bit-PUAN} puan`}${sira?` · Seviye ${sira[0]}: ${odulAd(sira)}`:''}</small>`;
+  el.querySelector('.odul').innerHTML=ODUL.map(o=>`<li class="${o[0]<=s?'var':''}">${resim(o[1],o[2])}<span><b>${odulAd(o)}</b><small>${o[0]<=s?'Açıldı':'🔒 Seviye '+o[0]}</small></span></li>`).join('');
+  document.querySelectorAll('.secim').forEach(g=>{const k=g.dataset.k;g.innerHTML=Object.keys(AD[k]).map(v=>{const l=kilit(k,v);
+    return `<button type="button" data-v="${v}" class="${OPT[k]===v?'on':''}" ${l?`disabled aria-label="${AD[k][v]}, seviye ${l} olunca açılır"`:''}>${resim(k,v)}${l?'🔒 Sv. '+l:AD[k][v]}</button>`;}).join('');});}
+const doku=v=>FELT[v][4]||DOKU,resim=(k,v)=>`<i class="res ${k}" style="background:${(k==='back'?arka(v)+' center/100% 100%':`${doku(v)},radial-gradient(${FELT[v][0]},${FELT[v][2]})`).replaceAll('"','&quot;')}"></i>`;
 delete OPT.names; // eski sürümden kalan isimler
-if(!(OPT.felt in FELT))OPT.felt='yesil';if(!(OPT.back in BACK))OPT.back='kirmizi';
+if(!(OPT.felt in FELT)||kilit('felt',OPT.felt))OPT.felt='yesil';if(!(OPT.back in BACK)||kilit('back',OPT.back))OPT.back='kirmizi';
 if(!['yelpaze','iki','duz'].includes(OPT.hand))OPT.hand='yelpaze';if(OPT.laf!=='kapali')OPT.laf='acik';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPD[OPT.spd]));
 
@@ -131,11 +171,13 @@ document.querySelectorAll('.nasilAc').forEach(b=>b.onclick=()=>{$('ayar').close(
 $('nasil').onclick=e=>{if(e.target===$('nasil'))$('nasil').close();};
 function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',OPT[s.dataset.k]===b.dataset.v)));
   const css=(k,v)=>document.documentElement.style.setProperty(k,v);css('--spd',SPD[OPT.spd]);
-  FELT[OPT.felt].forEach((c,i)=>css('--felt'+['0','','2','3'][i],c));css('--back',BACKCSS.replaceAll('8f1d2c',BACK[OPT.back]));
+  FELT[OPT.felt].slice(0,4).forEach((c,i)=>css('--felt'+['0','','2','3'][i],c));css('--doku',doku(OPT.felt));css('--back',arka(OPT.back));
   document.querySelector('meta[name=theme-color]').content=FELT[OPT.felt][3];
   try{localStorage.setItem('batak-opt',JSON.stringify(OPT));}catch{}}
-document.querySelectorAll('.seg button').forEach(b=>{b.type='button';b.onclick=()=>{OPT[b.parentElement.dataset.k]=b.dataset.v;syncOpts();render();};});
-syncOpts();
+document.querySelectorAll('.seg button').forEach(b=>b.type='button');
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;OPT[s.dataset.k]=b.dataset.v;syncOpts();render();});
+$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Batak ve Pişti aynı seviyeye yazar.</p><ul class="odul"></ul></details>`);
+seviyeCiz();syncOpts();
 
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 // adım adım yükleme: önce ekran, sonra kart sesleri, resimli kartlar, en son internetsiz kopya; hepsi tek tek iner
