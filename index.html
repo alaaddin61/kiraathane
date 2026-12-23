@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-192.png">
-<link rel="stylesheet" href="ortak.css?1">
+<link rel="stylesheet" href="ortak.css?2">
 </head>
 <body>
 <div id="intro">
@@ -49,20 +49,7 @@
     <summary id="rozetH">Rozetlerim</summary>
     <ul id="rozetBox" class="rozet"></ul>
   </details>
-  <details>
-    <summary>Nasıl oynanır?</summary>
-    <ul>
-      <li>Herkese 13 kart dağıtılır. Kim büyük kartı atarsa eli o alır, koz her rengi keser.</li>
-      <li>Yerdeki renkten varsa onu atmak zorundasın, yükseltebiliyorsan yükseltmelisin.</li>
-      <li>O renk yoksa koz atmalısın. Koz yere düşmeden kozla başlanamaz.</li>
-      <li>İhaleli ve Eşli: sözünü tutarsan aldığın el × 10 puan.</li>
-      <li>Koz Maça: sözünü tutarsan sözün × 10, fazladan her el 1 puan. 3 deyip 5 alırsan 32.</li>
-      <li>Batarsan sözün × 10 eksi.</li>
-      <li>Gömmeli: herkese 12 kart dağıtılır, 4 kart yerde kapalı kalır. İhaleyi alan önce kozu seçer, sonra yerdekileri alıp elinden 4 kart gömer. Puanı İhaleli gibidir, gömülen kartlar kimseye sayılmaz.</li>
-      <li>Günün Eli: o gün oynayan herkese aynı kartlar gelir. Koz Maça, tek el, botlar zor. Günde bir kez oynanır.</li>
-      <li>Oynayabileceğin kartlar yukarı kalkar, tıklayıp at. Klavyede Tab ile seç, Enter ile at.</li>
-    </ul>
-  </details>
+  <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
   <details id="kur">
     <summary>Telefona uygulama gibi kur</summary>
     <button id="kurBtn" hidden>📲 Şimdi kur</button>
@@ -86,8 +73,47 @@
     <div>Kart arkası<span class="bk"></span><span class="seg" data-k="back"><button data-v="kirmizi">Kırmızı</button><button data-v="mavi">Mavi</button><button data-v="yesil">Yeşil</button></span></div>
     <div>Elindeki kartlar<span class="seg" data-k="hand"><button data-v="yelpaze">Yelpaze</button><button data-v="iki">İki sıra</button><button data-v="duz">Düz</button></span></div>
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
+    <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
     <button>Tamam</button>
 </form></dialog>
+<dialog id="nasil" aria-labelledby="nasilH">
+  <h2 id="nasilH">Batak nasıl oynanır?</h2>
+  <p>Herkese 13 kart dağıtılır, sırayla birer kart atılır. En büyük kartı atan o dört kartı toplar, buna "el almak" denir. Oyun, kaç el alacağını önceden bilmek üzerinedir. En büyük kart as, en küçük ikili.</p>
+  <h3>1. Yerdeki renge uy</h3>
+  <p>İlk atılan kart kupaysa sen de kupa atarsın. Yerdekini geçen kupan varsa onu atmak zorundasın.</p>
+  <div class="ornek" data-k="Yerde:1-10;Elinde:1-12* 1-5 0-3"></div>
+  <h3>2. O renk yoksa koz at</h3>
+  <p>Koz, o elin en güçlü rengidir. Burada koz maça, elinde karo yok, maça atman gerekir. Koz da yoksa istediğini atarsın.</p>
+  <div class="ornek" data-k="Yerde:2-13;Elinde:0-4* 1-9 3-8"></div>
+  <h3>3. Koz her rengi alır</h3>
+  <p>Kozun küçüğü bile başka rengin asını geçer. İki koz atılırsa büyük olan alır.</p>
+  <div class="ornek" data-k="Yerde:1-14 1-6 0-3* 1-9"></div>
+  <p>İlk koz yere düşmeden ele kozla başlayamazsın. Atabileceğin kartlar zaten yukarı kalkar, takılırsan 💡 düğmesine bas.</p>
+  <h3>Modlar</h3>
+  <details data-m="ihale"><summary>İhaleli</summary><ul>
+    <li>Herkes sırayla kaç el alacağını söyler ya da pas geçer. En az 5 denir.</li>
+    <li>En yüksek sözü veren kozu seçer.</li>
+    <li>Sözünü tutarsa aldığı her el 10 puan. Tutamazsa sözünün 10 katı eksi yazar.</li>
+    <li>Diğerleri aldıkları her el için 10 puan alır.</li></ul></details>
+  <details data-m="koz"><summary>Koz Maça</summary><ul>
+    <li>İhale yok, koz hep maça. Herkes kendi sözünü verir.</li>
+    <li>Sözünü tutarsan sözün × 10, fazladan her el 1 puan. 3 deyip 5 alırsan 32.</li>
+    <li>Tutamazsan sözün × 10 eksi.</li></ul></details>
+  <details data-m="esli"><summary>Eşli</summary><ul>
+    <li>Karşında oturan eşin. İkinizin aldığı eller birlikte sayılır.</li>
+    <li>İhaleli gibi oynanır, söz en az 7'den başlar.</li>
+    <li>Eşinin aldığı el de sizin sayılır.</li></ul></details>
+  <details data-m="gomme"><summary>Gömmeli</summary><ul>
+    <li>Herkese 12 kart dağıtılır, 4 kart yerde kapalı kalır. İhale en az 5'ten başlar.</li>
+    <li>İhaleyi alan önce kozu seçer, sonra yerdeki 4 kartı eline alır.</li>
+    <li>Elinden istemediği 4 kartı gömer. Gömülenler kimseye sayılmaz.</li>
+    <li>Puanı İhaleli gibidir.</li></ul></details>
+  <details><summary>Günün Eli</summary><ul>
+    <li>O gün oynayan herkese aynı kartlar gelir. Koz Maça, tek el, botlar zor.</li>
+    <li>Günde bir kez oynanır, sonucunu paylaşabilirsin.</li></ul></details>
+  <p>Klavyede Tab ile seç, Enter ile at.</p>
+  <form method="dialog"><button>Anladım</button></form>
+</dialog>
 <div id="lastPop" hidden></div>
 <div id="trumpBadge" hidden><small>KOZ</small><b></b></div>
 <div id="over" hidden><div class="box"><h2></h2><p id="yeniRozet"></p><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
@@ -98,7 +124,7 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?2"></script>
+<script src="ortak.js?3"></script>
 <script>
 const MODES={ihale:'İhaleli',koz:'Koz Maça',esli:'Eşli (ihaleli)',gomme:'Gömmeli'};
 const LEN=['4','8','12'];if(!LEN.includes(OPT.len))OPT.len='8'; // bir oyun kaç el sürer
@@ -108,9 +134,6 @@ let G={mode:null,scores:[0,0,0,0],dealer:3,hands:[[],[],[],[]],taken:[0,0,0,0],b
 const names=()=>{const [r,k,l]=G.names||['Sağ','Karşı','Sol'];return ['Sen',r,G.mode==='esli'?'Eşin '+k:k,l];};
 
 // ---- kurallar ----
-// günün eli: aynı yazıdan (tarih) hep aynı rastgele sayılar çıkar (mulberry32)
-function rng(t){let a=0;for(const x of t)a=Math.imul(a^x.charCodeAt(),0x9E3779B1)>>>0;
-  return ()=>{a=a+0x6D2B79F5|0;let v=Math.imul(a^a>>>15,1|a);v=v+Math.imul(v^v>>>7,61|v)^v;return ((v^v>>>14)>>>0)/4294967296;};}
 const sortH=h=>h.sort((a,b)=>a.s-b.s||b.r-a.r);
 
 function winner(trick,trump){let best=trick[0];
@@ -355,13 +378,10 @@ function showRozet(){const al=loadRz().al,ks=Object.keys(ROZET);$('rozetH').text
   $('rozetBox').innerHTML=ks.map(k=>`<li class="${al[k]?'var':''}">${al[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
 
 // ---- günün eli: tarih tohum olur, botlar rastgele oynamaz; aynı gün herkes aynı eli oynar ----
-const dayKey=()=>{const d=new Date(),i=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${i(d.getMonth()+1)}-${i(d.getDate())}`;};
-const dayText=k=>new Date(k+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
 const loadGun=()=>{try{const g=JSON.parse(localStorage.getItem('batak-gun'));return g?.d===dayKey()?g:null;}catch{return null;}};
 function showGun(){const g=loadGun();$('gun').innerHTML=`<b>📅 Günün Eli · ${dayText(dayKey())}</b>`+(g?`Bugün ${+g.puan} puan aldın: ${+g.soz} dedin, ${+g.aldi} aldın. Paylaşmak için dokun.`:'Bugün herkese aynı kartlar gelir. Koz Maça, tek el.');}
-async function shareGun(g){const t=`♠ Batak Günün Eli, ${dayText(g.d)}\n${g.soz} dedim, ${g.aldi} aldım: ${g.puan} puan\nAynı kartlarla sen kaç yaparsın?\n${location.href.split(/[?#]/)[0]}`;
-  if(navigator.share)return navigator.share({text:t}).catch(()=>{}); // vazgeçince de hata verir
-  try{await navigator.clipboard.writeText(t);alert('Sonucun kopyalandı, istediğin yere yapıştırabilirsin.');}catch{prompt('Sonucunu buradan kopyala:',t);}}
+function shareGun(g){const t=`♠ Batak Günün Eli, ${dayText(g.d)}\n${g.soz} dedim, ${g.aldi} aldım: ${g.puan} puan\nAynı kartlarla sen kaç yaparsın?\n${location.href.split(/[?#]/)[0]}`;
+  paylas(t);}
 
 // El sonu puan tablosu; son elde kazananı ilan eder
 function showTable(last,yeni=[]){const N=names(),o=$('over');

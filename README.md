@@ -10,13 +10,14 @@
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
 - **Pişti:** aynı sayfadan açılan ikinci oyun; ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
-- **Günün Eli:** o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
+- **Günün Eli:** iki oyunda da var; o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
 - 4, 8 veya 12 ellik oyun
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
 - Telefona uygulama gibi kurulur, internetsiz de oynanır
 - Ayarlar: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz)
+- Kart resimli "Nasıl oynanır?" anlatımı
 - İpucu ve son eli görme
 - Sayfa kapansa da kaldığın yerden devam
 - Gerçek kart sesleri; hareket azaltma ayarına uyum

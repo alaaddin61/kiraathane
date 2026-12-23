@@ -1,5 +1,5 @@
 // Batak ve Pişti'nin ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?2" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?3" sayısı artırılır, yoksa telefon eskisini kullanır.
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>
@@ -91,6 +91,15 @@ function say(p,k,olasilik=.4){if(!p||OPT.laf==='kapali'||Math.random()>olasilik|
   G.sayAt=Date.now();const el=document.createElement('div');el.className='laf';el.setAttribute('aria-hidden','true');const l=LAF[k]||LAFP[k];el.textContent=l[Math.random()*l.length|0];
   oku(p,el.textContent);$('s'+p).appendChild(el);sleep(2400).then(()=>el.remove());}
 
+// ---- günün eli ----
+// günün eli: aynı yazıdan (tarih) hep aynı rastgele sayılar çıkar (mulberry32)
+function rng(t){let a=0;for(const x of t)a=Math.imul(a^x.charCodeAt(),0x9E3779B1)>>>0;
+  return ()=>{a=a+0x6D2B79F5|0;let v=Math.imul(a^a>>>15,1|a);v=v+Math.imul(v^v>>>7,61|v)^v;return ((v^v>>>14)>>>0)/4294967296;};}
+const dayKey=()=>{const d=new Date(),i=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${i(d.getMonth()+1)}-${i(d.getDate())}`;};
+const dayText=k=>new Date(k+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+async function paylas(t){if(navigator.share)return navigator.share({text:t}).catch(()=>{}); // vazgeçince de hata verir
+  try{await navigator.clipboard.writeText(t);alert('Sonucun kopyalandı, istediğin yere yapıştırabilirsin.');}catch{prompt('Sonucunu buradan kopyala:',t);}}
+
 const ek=p=>p?'':'n'; // "Ayşe aldı", "Sen aldın"
 const msg=t=>$('msg').textContent=t;
 
@@ -113,6 +122,13 @@ function artSVG(c){const pip=(x,y,z,a='')=>`<use href="#p${c.s}" x="${x-z/2}" y=
 
 [[0,14],[1,13],[2,12],[3,11],[0,10]].forEach(([s,r],i)=>{const el=cardEl({s,r});
   el.style.setProperty('--r',(i-2)*12+'deg');el.style.setProperty('--i',i);$('fan').appendChild(el);});
+// "Nasıl oynanır" penceresi: data-k="Yerde:1-10;Elinde:1-12* 0-3" kart örneği çizer (renk-sayı, * atılacak veya alan kart)
+document.querySelectorAll('.ornek').forEach(e=>{e.setAttribute('role','img');const ad=[];
+  e.dataset.k.split(';').forEach(g=>{const [b,k]=g.split(':'),d=document.createElement('div');d.innerHTML=`<small>${b}</small>`;
+    ad.push(b+': '+k.split(' ').map(x=>{const [s,r]=x.split('-').map(y=>parseInt(y)),el=cardEl({s,r});if(x.endsWith('*'))el.classList.add('iyi');d.append(el);return SN[s]+' '+(RN[r]||r);}).join(', '));e.append(d);});
+  e.setAttribute('aria-label',ad.join('. '));});
+document.querySelectorAll('.nasilAc').forEach(b=>b.onclick=()=>{$('ayar').close();document.querySelectorAll('#nasil details').forEach(d=>d.open=d.dataset.m===G.mode);$('nasil').showModal();$('nasil').scrollTop=0;});
+$('nasil').onclick=e=>{if(e.target===$('nasil'))$('nasil').close();};
 function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',OPT[s.dataset.k]===b.dataset.v)));
   const css=(k,v)=>document.documentElement.style.setProperty(k,v);css('--spd',SPD[OPT.spd]);
   FELT[OPT.felt].forEach((c,i)=>css('--felt'+['0','','2','3'][i],c));css('--back',BACKCSS.replaceAll('8f1d2c',BACK[OPT.back]));
