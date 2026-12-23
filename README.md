@@ -1,6 +1,6 @@
 <h1 align="center">♠ Kıraathane</h1>
 
-<p align="center">Bilgisayara karşı oynanan Türk kart oyunları: Batak, Pişti, Blöf ve King. Kurulum yok, tarayıcıda açılır.</p>
+<p align="center">Bilgisayara karşı oynanan kahvehane oyunları: Batak, Pişti, Blöf, King ve Tavla. Kurulum yok, tarayıcıda açılır.</p>
 
 <p align="center"><a href="https://alaaddin61.github.io/kiraathane/"><b>▶ Hemen oyna</b></a></p>
 
@@ -14,7 +14,8 @@
 - **Pişti:** ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
 - **Blöf:** kartı kapalı at, ne olduğunu söyle; yalanı yakalanan yerdeki bütün kartları alır. Kendi rozetleri ve sesli lafları var
 - **King:** altı ceza ve koz, 12 veya 20 el; zor botlar görmediği kartları tahmin edip hamleleri dener. Kendi rozetleri ve sesli lafları var
-- **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
+- **Tavla:** tek parti ya da 3 ve 5 sayılık maç, mars 2 sayı. Bot, kendi kendine on binlerce parti oynayarak öğrendi
+- **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar ya da zarlar gelir, sonucu paylaşılır
 - **Seviyeler:** bütün oyunlar aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
@@ -29,7 +30,7 @@
 
 ## Teknoloji
 
-Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html`, Blöf `blof.html`, King `king.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
+Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html`, Blöf `blof.html`, King `king.html`, Tavla `tavla.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
 Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0). Bot sesleri yapay, [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ile üretildi.
 

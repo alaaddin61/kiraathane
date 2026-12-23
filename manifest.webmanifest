@@ -1,7 +1,7 @@
 {
   "name": "Kıraathane",
   "short_name": "Kıraathane",
-  "description": "Bilgisayara karşı Batak, Pişti, Blöf ve King",
+  "description": "Bilgisayara karşı Batak, Pişti, Blöf, King ve Tavla",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

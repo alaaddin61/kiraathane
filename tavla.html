@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kıraathane">
+<title>Kıraathane · Tavla</title>
+<meta name="description" content="Bilgisayara karşı Tavla">
+<meta name="theme-color" content="#062417">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simge-192.png">
+<link rel="apple-touch-icon" href="simge-192.png">
+<link rel="stylesheet" href="ortak.css?5">
+<style>
+#fan{display:none}.kapak{width:min(300px,70vw);animation:up .6s backwards}
+#table{grid-template-areas:"s1" "tahta" "mid" "s0";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;justify-items:center;gap:6px}
+#s1{grid-area:s1}#s0{grid-area:s0}#mid{grid-area:mid;gap:6px;justify-content:flex-start;min-height:104px}
+#tahta{grid-area:tahta;display:block;filter:drop-shadow(0 8px 18px #0008);user-select:none;-webkit-user-select:none}
+.info .skor{font-size:20px;color:var(--gold);vertical-align:-1px}.seat{display:flex;align-items:center;gap:10px}
+.hno{fill:#e9cfa3;text-anchor:middle;font-family:system-ui,sans-serif}
+.pul{transition:transform calc(.42s*var(--spd,1)) cubic-bezier(.3,.7,.3,1)}.pul.kalk{filter:drop-shadow(0 0 10px #7fd3ff) drop-shadow(0 0 4px #7fd3ff)}
+.dok{fill:transparent;outline:none}.dok.kay{cursor:pointer;fill:#ffe9a01f;stroke:#ffd76a;stroke-width:4}.dok.hed{cursor:pointer;fill:#7fd3ff55;stroke:#7fd3ff;stroke-width:5}.dok:focus-visible{stroke:#fff;stroke-width:9}
+.zar.kul{opacity:.38}.zar.at{animation:zar calc(.6s*var(--spd,1)) calc(var(--i)*.05s) cubic-bezier(.2,.8,.3,1) backwards}@keyframes zar{from{transform:translate(260px,-240px) rotate(520deg) scale(.6);opacity:0}}
+#panel{background:none;padding:0;display:flex;gap:8px;min-height:46px;align-items:center;max-width:none}#panel button{margin:0;padding:11px 22px;font-size:17px;border-radius:10px}#panel .sade{background:#0007;color:var(--ink)}#panel:empty{display:flex}
+.skorT td{font-size:38px;font-weight:800;color:var(--gold)}#tbl td{border:0}
+.tor{display:block;width:min(300px,100%);margin:8px 0 14px;border-radius:8px}
+#s1 .laf{left:0;right:auto;bottom:auto;top:calc(100% + 6px)}
+@media (max-width:600px){#table{padding-left:4px;padding-right:4px}#s1 .name{font-size:14px;padding:2px 8px;white-space:nowrap}}
+@media (min-aspect-ratio:21/20){#table{grid-template-areas:"tahta s1" "tahta mid" "tahta s0";grid-template-columns:auto minmax(150px,240px);grid-template-rows:auto 1fr auto;justify-content:center;align-items:center;column-gap:18px;padding:calc(8px + var(--st)) 12px calc(8px + var(--sb))}
+  #tahta{width:min(calc((100dvh - 20px)*1.465),calc(100vw - 204px),1150px)}#mid{justify-content:center}#s1{padding-top:48px}.seat{flex-wrap:wrap;justify-content:center;gap:4px 10px}#panel{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="fan" id="fan"></div>
+  <svg class="kapak" viewBox="0 0 300 120" aria-hidden="true"><g stroke="#8f7d54" stroke-width="2"><circle cx="54" cy="66" r="40" fill="#efe3c4"/><circle cx="54" cy="66" r="26" fill="none"/><circle cx="246" cy="66" r="40" fill="#2f1c16"/><circle cx="246" cy="66" r="26" fill="none" stroke="#8a6a55"/></g>
+    <g transform="translate(118 58) rotate(-12)"><rect x="-30" y="-30" width="60" height="60" rx="11" fill="#fffdf4"/><g fill="#17171a"><circle cx="-14" cy="-16" r="6"/><circle cx="-14" cy="0" r="6"/><circle cx="-14" cy="16" r="6"/><circle cx="14" cy="-16" r="6"/><circle cx="14" cy="0" r="6"/><circle cx="14" cy="16" r="6"/></g></g>
+    <g transform="translate(184 66) rotate(14)"><rect x="-30" y="-30" width="60" height="60" rx="11" fill="#fffdf4"/><g fill="#17171a"><circle cx="-14" cy="-14" r="6"/><circle cx="14" cy="-14" r="6"/><circle r="6"/><circle cx="-14" cy="14" r="6"/><circle cx="14" cy="14" r="6"/></g></g></svg>
+  <h1>Tavla</h1>
+  <p class="sub">Zar senden, akıl da senden.</p>
+  <button id="resume" hidden></button>
+  <div class="modes">
+    <button class="mode" id="yeni" style="grid-column:1/-1"><b>🎲 Oyna</b>Bilgisayara karşı klasik tavla. Bütün pullarını ilk toplayan kazanır.</button>
+    <button class="mode" id="gun"></button>
+    <a class="mode" href="./"><b>☕ Diğer oyunlar</b>Kıraathane'ye dön.</a>
+  </div>
+  <div class="opts">
+    <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
+    <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
+    <div>Uzunluk<span class="seg" data-k="tavla"><button data-v="1">Tek parti</button><button data-v="3">3 sayı</button><button data-v="5">5 sayı</button></span></div>
+  </div>
+  <details>
+    <summary>İstatistiklerim</summary>
+    <div id="statBox"></div>
+  </details>
+  <details>
+    <summary id="rozetH">Rozetlerim</summary>
+    <ul id="rozetBox" class="rozet"></ul>
+  </details>
+  <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
+</div>
+<div id="bar">
+  <button id="homeBtn" hidden title="Ana sayfa" aria-label="Ana sayfa">🏠</button>
+  <button id="hintBtn" hidden title="İpucu" aria-label="İpucu">💡</button>
+  <button id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+  <button id="mute" aria-label="Sesi aç/kapat">🔊</button>
+</div>
+<dialog id="ayar" aria-labelledby="ayarH"><form method="dialog" class="look">
+    <h2 id="ayarH">Ayarlar</h2>
+    <div>Masa<span class="seg secim" data-k="felt"></span></div>
+    <div>Bot konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
+    <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
+    <button>Tamam</button>
+</form></dialog>
+<dialog id="nasil" aria-labelledby="nasilH">
+  <h2 id="nasilH">Tavla nasıl oynanır?</h2>
+  <p>Beyaz pullar senin. Pulların 24. haneden 1. haneye doğru gider. Hepsini sağ alttaki evine (1-6. haneler) getirip toplarsan kazanırsın.</p>
+  <h3>1. Zar at, pul oynat</h3>
+  <p>Her zar bir hamledir. 5 ve 3 geldiyse bir pulu 5, bir pulu 3 ilerletirsin ya da aynı pulu ikisiyle birden götürürsün. Çift gelirse 4 kez oynarsın.</p>
+  <div class="tor" data-b="6:3 5:0 4:1 1:2" data-ok="6-1 6-3"></div>
+  <h3>2. Kapı</h3>
+  <p>Bir hanede iki veya daha çok pul varsa orası kapıdır, rakip konamaz. Burada senin 6'daki pulun 4'e konamaz.</p>
+  <div class="tor" data-b="6:1 4:-2 3:2"></div>
+  <h3>3. Kırmak</h3>
+  <p>Tek duran pul açıktır. Üstüne konarsan kırarsın, o pul ortaya gider ve en baştan girer.</p>
+  <div class="tor" data-b="6:2 3:-1" data-ok="6-3"></div>
+  <p>Kırık pulun varken başka pul oynatamazsın. Önce onu rakibin evine, zarın gösterdiği haneye sokman gerekir. Orada kapı varsa giremezsin.</p>
+  <h3>4. Toplamak</h3>
+  <p>Bütün pulların evine gelince toplamaya başlarsın. 4 geldiyse 4. hanedeki bir pul çıkar. O hanede ve gerisinde pul yoksa en gerideki pul çıkar.</p>
+  <h3>Bilmen iyi olur</h3>
+  <ul>
+    <li>Oynayabildiğin bütün zarları oynamak zorundasın. İki zardan yalnız biri oynanabiliyorsa büyüğü oynanır.</li>
+    <li>Rakip hiç pul toplayamadan bitirirsen mars olur, 2 sayı yazar.</li>
+    <li>Oynatabileceğin pulların hanesi sarı, gidebileceği yerler mavi yanar. Yanlış oynarsan "Geri al"a, bitince "Tamam"a bas.</li>
+    <li>Partiyi alan sonraki partiye başlar. Kararsız kalırsan 💡 düğmesine bas.</li>
+    <li>Günün Eli: o gün herkese aynı sırayla aynı zarlar gelir. Bot zor, günde bir kez oynanır.</li>
+    <li>Klavyede Tab ile haneyi seç, Enter ile oyna.</li></ul>
+  <form method="dialog"><button>Anladım</button></form>
+</dialog>
+<div id="over" hidden><div class="box"><h2></h2><p id="yeniRozet"></p><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
+<div id="table">
+  <div class="seat" id="s1"><div class="name"></div><div class="info"></div></div>
+  <svg id="tahta" role="group" aria-label="Tavla tahtası"></svg>
+  <div id="mid"><div id="status"></div><div id="msg" role="status"></div><div id="panel"></div></div>
+  <div class="seat" id="s0"><div class="name"></div><div class="info"></div></div>
+</div>
+<script src="ortak.js?9"></script>
+<script>
+let G={b:Array(26).fill(0),kir:[0,0],skor:[0,0],sira:null};
+
+// ---- kurallar ----
+// Tahta hep oynayanın gözünden 26 sayı: 1-24 haneler (artı kendi pulu, eksi rakibin), 25 kendi kırık pulları, 0 rakibin kırıkları. Pullar 24'ten 1'e gider, 1-6 kendi evi.
+const BAS=(()=>{const b=Array(26).fill(0);b[24]=2;b[13]=5;b[8]=3;b[6]=5;b[1]=-2;b[12]=-5;b[17]=-3;b[19]=-5;return b;})();
+const cevir=b=>b.map((_,i)=>-b[25-i]+0); // +0: eksi sıfır kalmasın
+const tahtada=b=>b.reduce((t,x)=>x>0?t+x:t,0),disi=b=>15-tahtada(b),yol=b=>b.reduce((t,x,i)=>x>0?t+x*i:t,0);
+const evde=b=>{for(let i=7;i<26;i++)if(b[i]>0)return false;return true;};
+// tek zarlık hamle: f hanesinden z kadar; olmuyorsa null
+function adim(b,f,z){if(b[f]<1||(b[25]>0&&f!==25))return null;const h=f-z;
+  if(h<1){if(!evde(b))return null;if(h<0)for(let i=f+1;i<7;i++)if(b[i]>0)return null;const y=b.slice();y[f]--;return y;} // toplama: tam zar ya da en gerideki pul
+  if(b[h]<-1)return null;const y=b.slice();y[f]--;if(y[h]===-1){y[h]=1;y[0]--;}else y[h]++;return y;}
+const zarlar=(a,b)=>a===b?[a,a,a,a]:[a,b],haric=(z,i)=>z.filter((_,j)=>j!==i);
+// en çok kaç zar oynanabilir (oynanabilen kadar oynamak zorunlu)
+function enCok(b,z,m=new Map()){if(!z.length)return 0;const k=b+'|'+z;if(m.has(k))return m.get(k);let e=0;
+  for(let i=0;i<z.length&&e<z.length;i++){if(z.indexOf(z[i])<i)continue;for(let f=25;f&&e<z.length;f--){const y=b[f]>0&&adim(b,f,z[i]);if(y)e=Math.max(e,1+enCok(y,haric(z,i),m));}}
+  m.set(k,e);return e;}
+// şu an oynanabilecek adımlar: {f,z,b}. İki zardan yalnız biri oynanabiliyorsa büyüğü oynanır
+function adimlar(b,z,m=new Map()){const n=enCok(b,z,m),a=[];if(!n)return a;
+  z.forEach((x,i)=>{if(z.indexOf(x)<i)return;for(let f=25;f;f--){const y=b[f]>0&&adim(b,f,x);if(y&&1+enCok(y,haric(z,i),m)===n)a.push({f,z:x,b:y});}});
+  if(n===1&&z.length===2&&z[0]!==z[1]){const u=Math.max(...z);if(a.some(x=>x.z===u))return a.filter(x=>x.z===u);}return a;}
+// zarla varılabilecek bütün son durumlar, her birine bir yol
+function hamleler(b,z){const cift=z.length>1&&z[0]===z[1],m=new Map();let en=0;
+  const git=(b,s,i,yol,ust)=>{let var_=false;if(i<s.length)for(let f=ust;f;f--){const y=b[f]>0&&adim(b,f,s[i]);if(y){var_=true;git(y,s,i+1,[...yol,{f,z:s[i]}],cift?f:25);}} // çiftte geriden öne sırayla: aynı sonuç iki kez aranmaz
+    if(!var_&&yol.length>=en){if(yol.length>en){en=yol.length;m.clear();}const k=b.join();if(!m.has(k))m.set(k,{b,yol});}};
+  git(b,z,0,[],25);if(!cift&&z.length>1)git(b,[z[1],z[0]],0,[],25);
+  let a=[...m.values()];if(en===1&&z.length===2&&!cift){const u=Math.max(...z),c=a.filter(h=>h.yol[0].z===u);if(c.length)a=c;}return a;}
+const marsMi=b=>disi(cevir(b))===0; // kazanan b'nin sahibi, rakip hiç pul toplayamadı: 2 sayı
+
+// ---- bot: kendi kendine oynayarak öğrenmiş küçük bir ağ, zarı atacak olanın kazanma ve mars ihtimalini verir ----
+const NG=198,NH=32;
+function giris(b){const a=[];for(let i=1;i<25;i++){const n=b[i],k=(i-1)*8+(n<0?4:0),x=Math.abs(n);if(x){a.push(k,1);if(x>1)a.push(k+1,1);if(x>2)a.push(k+2,1);if(x>3)a.push(k+3,(x-3)/2);}}
+  const r=cevir(b);if(b[25])a.push(192,b[25]/2);if(b[0])a.push(193,-b[0]/2);const p=disi(b),q=disi(r);if(p)a.push(194,p/15);if(q)a.push(195,q/15);a.push(196,yol(b)/167,197,yol(r)/167);return a;}
+const sig=x=>1/(1+Math.exp(-x));
+// W: [giriş→gizli NG*NH, gizli sapma NH, gizli→çıkış 3*NH, çıkış sapma 3]
+function ag(W,a,H=new Float64Array(NH)){for(let h=0;h<NH;h++)H[h]=W[NG*NH+h];for(let i=0;i<a.length;i+=2){const v=a[i+1],o=a[i]*NH;for(let h=0;h<NH;h++)H[h]+=v*W[o+h];}
+  for(let h=0;h<NH;h++)H[h]=sig(H[h]);const c=[0,0,0],o=NG*NH+NH;for(let k=0;k<3;k++){let s=W[o+3*NH+k];for(let h=0;h<NH;h++)s+=H[h]*W[o+k*NH+h];c[k]=sig(s);}return c;} // kazanır, mars eder, mars olur
+const deger=c=>2*c[0]-1+c[1]-c[2];
+// b: hamleden sonra, oynayanın gözünden; sıra rakibe geçiyor
+const puanla=(W,b)=>!tahtada(b)?1+marsMi(b):-deger(ag(W,giris(cevir(b))));
+// kendi kendine oynanan partilerden öğrenilen sayılar (binde bir hassasiyet)
+const W=Float32Array.from(new Int16Array(Uint8Array.from(atob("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"),c=>c.charCodeAt(0)).buffer),x=>x/1000);
+
+const NO=(z)=>G.gun?rng(G.gun+'|'+G.no+'|'+z):Math.random; // günün partisinde aynı duruma aynı cevap
+// zor: en iyi 4 hamlede rakibin 21 zarına da bakar; orta: tek bakış, biraz dalgın; kolay: acemi
+function botOyna(b,z,diff=G.gun?'zor':OPT.diff){const H=hamleler(b,z);if(H.length<2)return H[0].yol;const r=NO('b'),dal={kolay:.45,orta:.12,zor:0}[diff];
+  let a=H.map(h=>({h,v:puanla(W,h.b)+(dal?(r()-.5)*2*dal:0)})).sort((x,y)=>y.v-x.v);if(diff!=='zor'||a[0].v>=1||a[0].v-a[1].v>.15)return a[0].h.yol;
+  a=a.slice(0,4);for(const x of a){const c=cevir(x.h.b);let t=0;for(let i=1;i<7;i++)for(let j=1;j<=i;j++)t+=(i===j?1:2)*Math.max(...hamleler(c,zarlar(i,j)).map(h=>puanla(W,h.b)));x.v=-t/36;}
+  return a.sort((x,y)=>y.v-x.v)[0].h.yol;}
+
+// ---- ekran ----
+if(!['1','3','5'].includes(OPT.tavla))OPT.tavla='3';
+const names=()=>['Sen',G.names?.[0]||'Rakip'],bak=()=>G.sira?cevir(G.b):G.b; // G.b hep senin gözünden
+const ZAR={66:'Düşeş',55:'Dübeş',44:'Dört cihar',33:'Düse',22:'Dubara',11:'Hep yek',65:'Şeşbeş',64:'Şeş cihar',63:'Şeşüse',62:'Şeşüdü',61:'Şeş yek',54:'Beş dört',53:'Pencüse',52:'Pencüdü',51:'Pencüyek',43:'Dört üç',42:'Cihar-ı dü',41:'Cihar-ı yek',32:'Seba-i dü',31:'Se yek',21:'İki bir'};
+const zarAdi=([a,b])=>ZAR[Math.max(a,b)*10+Math.min(a,b)];
+let H=0,P=24;const hx=i=>{const k=i<13?12-i:i-13;return 50+k*100+(k>5?100:0);},EN=()=>document.documentElement.clientWidth,dik=()=>innerHeight>EN()*1.05; // hanenin ortası; ortada 100 birim kırık yeri
+const yerXY=(kim,h,i,n)=>{const R=47;if(h===26)return [1350,kim?62+i*27:H-62-i*27]; // toplananlar sağda
+  if(h===25)return [650,kim?H/2-90-i*60:H/2+90+i*60];
+  const g=kim?25-h:h,alt=g<13,s=Math.min(2*R,(H/2-150)/Math.max(1,n-1));return [hx(g),alt?H-R-14-i*s:R+14+i*s];};
+const NS='http://www.w3.org/2000/svg',svg=(t,o,p)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);p?.append(e);return e;};
+let PUL=[];
+// dik ekranda tahta, kalan yere göre uzar; hane numaraları için kenar da kalınlaşır
+function boyut(){if(!dik())return [940,24,''];const c=getComputedStyle($('table')),yer=innerHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-212,en=Math.min(EN()-8,760),h=Math.round(Math.min(1850,Math.max(1150,yer/en*1480-80)));
+  return [h,40,Math.min(en,yer/(h+80)*1480)+'px'];}
+function tahtaCiz(){const [h,p,en]=boyut();H=h;P=p;const t=$('tahta');t.style.width=en;t.setAttribute('viewBox',`${-P} ${-P} ${1400+2*P} ${H+2*P}`);
+  t.innerHTML=`<defs><linearGradient id="cer" x2="1" y2="1"><stop stop-color="#7a4a26"/><stop offset=".5" stop-color="#5a3318"/><stop offset="1" stop-color="#3c200d"/></linearGradient>
+    <linearGradient id="zem" x2="0" y2="1"><stop stop-color="#d9b27c"/><stop offset=".5" stop-color="#cda066"/><stop offset="1" stop-color="#d9b27c"/></linearGradient>
+    <radialGradient id="ak" cx=".35" cy=".3"><stop stop-color="#fffdf4"/><stop offset=".7" stop-color="#efe3c4"/><stop offset="1" stop-color="#bfae85"/></radialGradient>
+    <radialGradient id="kara" cx=".35" cy=".3"><stop stop-color="#6b4a3c"/><stop offset=".7" stop-color="#2f1c16"/><stop offset="1" stop-color="#150b08"/></radialGradient>
+    <symbol id="pak" viewBox="-50 -50 100 100"><circle r="47" fill="#0005" cy="4"/><circle r="46" fill="url(#ak)" stroke="#8f7d54" stroke-width="2"/><circle r="31" fill="none" stroke="#a8946499" stroke-width="3"/><circle r="17" fill="none" stroke="#a8946466" stroke-width="2"/></symbol>
+    <symbol id="pkara" viewBox="-50 -50 100 100"><circle r="47" fill="#0005" cy="4"/><circle r="46" fill="url(#kara)" stroke="#8a6a55" stroke-width="2"/><circle r="31" fill="none" stroke="#b08a7055" stroke-width="3"/><circle r="17" fill="none" stroke="#b08a7044" stroke-width="2"/></symbol></defs>
+    <rect x="${-P}" y="${-P}" width="${1400+2*P}" height="${H+2*P}" rx="26" fill="url(#cer)"/><rect width="600" height="${H}" rx="6" fill="url(#zem)"/><rect x="700" width="600" height="${H}" rx="6" fill="url(#zem)"/>
+    <rect x="1310" y="10" width="80" height="${H/2-30}" rx="8" fill="#0006"/><rect x="1310" y="${H/2+20}" width="80" height="${H/2-30}" rx="8" fill="#0006"/>`;
+  for(let i=1;i<25;i++){const x=hx(i),alt=i<13,u=H*.4,y=alt?H:0,s=alt?-1:1;svg('path',{d:`M${x-46} ${y}L${x} ${y+s*u}L${x+46} ${y}Z`,fill:(i%2)===(alt?1:0)?'#7d2f1f':'#2f4a3a',stroke:'#0003'},t);
+    svg('text',{x,y:alt?H+P*.76:-P*.24,class:'hno','font-size':P*.88},t).textContent=i;}
+  G.zarG=svg('g',{id:'zarlar'},t);G.pulG=svg('g',{},t);G.dokG=svg('g',{},t);
+  PUL=[];for(let k=0;k<2;k++)for(let i=0;i<15;i++){const g=svg('g',{class:'pul'},G.pulG);svg('use',{href:k?'#pkara':'#pak',x:-50,y:-50,width:100,height:100},g);PUL.push({kim:k,h:26,g});}
+  // dokunma alanları en üstte: haneler, kırıklar, toplama yeri
+  for(const h of [25,...Array.from({length:24},(_,i)=>24-i),26]){const x=h===25?600:h===26?1300:hx(h)-50,y=h===26||h===25||h<13?H/2:0;
+    const r=svg('rect',{x,y,width:h===26?124:100,height:H/2+(h===25||h===26||h<13?20:0),rx:10,class:'dok','data-h':h},G.dokG);r.onclick=()=>dokun(h);
+    r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();dokun(h);}};}}
+// pulları G.b'ye göre yerleştirir: yalnız yeri değişen pul kayar
+function yerles(anlik){const say=(k,h)=>h===26?disi(k?cevir(G.b):G.b):Math.max(0,(k?cevir(G.b):G.b)[h]);
+  for(const k of [0,1]){const bos=[];for(let h=1;h<27;h++){const a=PUL.filter(p=>p.kim===k&&p.h===h).sort((x,y)=>x.i-y.i);while(a.length>say(k,h))bos.push(a.pop());}
+    for(let h=1;h<27;h++){let n=PUL.filter(p=>p.kim===k&&p.h===h&&!bos.includes(p)).length;while(n<say(k,h)){const p=bos.pop();p.h=h;p.i=99+n++;p.g.parentNode.append(p.g);}
+      const a=PUL.filter(p=>p.kim===k&&p.h===h).sort((x,y)=>x.i-y.i);a.forEach((p,i)=>{p.i=i;const [x,y]=yerXY(k,h,i,a.length);p.g.style.transition=anlik?'none':'';p.g.style.transform=`translate(${x}px,${y}px)`+(h===26?' scale(.82,.42)':'');p.g.classList.toggle('kalk',!k&&G.sec===h&&i===a.length-1);});}}}
+const NOKTA={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+function zarCiz(at){const g=G.zarG;g.innerHTML='';if(!G.zar)return;const kalan=[...(G.kalan||[])],cift=G.zar[0]===G.zar[1],l=cift?Array(4).fill(G.zar[0]):G.zar,s=cift?82:104,x0=(G.sira?300:1000)-(l.length-1)*(s+16)/2;
+  l.forEach((n,i)=>{const k=kalan.indexOf(n),kul=k<0;if(!kul)kalan.splice(k,1);const d=svg('g',{class:'zar'+(at?' at':'')+(kul?' kul':''),style:`--i:${i}`},svg('g',{transform:`translate(${x0+i*(s+16)},${H/2}) scale(${s/100})`},g));
+    svg('rect',{x:-50,y:-50,width:100,height:100,rx:18,fill:G.sira?'#3a211a':'#fffdf4',stroke:G.sira?'#8a6a55':'#8f7d54','stroke-width':3},d);for(const [x,y] of NOKTA[n])svg('circle',{cx:x*25,cy:y*25,r:10,fill:G.sira?'#f3e7c9':n===1?'#c0241c':'#17171a'},d);});}
+function render(){if(!PUL.length)tahtaCiz();yerles(G.anlik);zarCiz(G.at);const N=names();
+  for(const k of [0,1]){const s=$('s'+k),nm=s.querySelector('.name');nm.textContent=(k?'⚫ ':'⚪ ')+N[k];nm.className='name'+(G.sira===k&&G.asama?' turn':'');
+    s.querySelector('.info').innerHTML=G.asama?`${G.gun||G.hedef===1?'':`<b class="skor">${G.skor[k]}</b> · `}${yol(k?cevir(G.b):G.b)} adım kaldı`:'';}
+  $('status').textContent=!G.asama?'':G.gun?'Günün Eli':G.hedef===1?'Tek parti':`${G.hedef} sayılık maç`;
+  const he=hedefler();document.querySelectorAll('.dok').forEach(r=>{const h=+r.dataset.h,kay=!!G.sor&&G.sec==null&&G.sor.some(a=>a.f===h),hed=he.has(h===26?0:h);
+    r.setAttribute('class','dok'+(kay?' kay':'')+(hed?' hed':''));const n=h===26?disi(G.b):G.b[h],et=(h===26?'Toplama yeri':h===25?'Kırık pulların':h+'. hane')+(n?`, ${Math.abs(n)} ${n>0?'senin':'rakip'} pul`:', boş')+(hed?', buraya oynayabilirsin':'');
+    if(kay||hed||G.sec===h){r.setAttribute('tabindex',0);r.setAttribute('role','button');r.setAttribute('aria-label',et);}else{r.removeAttribute('tabindex');r.removeAttribute('role');r.removeAttribute('aria-label');}});}
+const bastan=()=>{PUL=[];G.anlik=true;render();G.anlik=false;};let olc;addEventListener('resize',()=>{bastan();clearTimeout(olc);olc=setTimeout(bastan,250);}); // telefon döndürülünce doğru boy biraz sonra belli oluyor
+
+// ---- senin hamlelerin: pula dokun, gideceği yere dokun ----
+// seçili pulun varabileceği yerler: tek zarla ya da aynı pulla art arda birkaç zarla; değer: atılacak adımlar
+function hedefler(f=G.sec){const s=new Map();if(f==null||!G.sor)return s;
+  (function git(b,z,h,yol){for(const a of adimlar(b,z))if(a.f===h){const v=Math.max(0,h-a.z),y=[...yol,a];if(!s.has(v)||s.get(v).length>y.length){s.set(v,y);if(v)git(a.b,haric(z,z.indexOf(a.z)),v,y);}}})(G.b,G.kalan,f,[]);return s;}
+function dokun(h){if(!G.sor)return;const he=hedefler(),v=h===26?0:h;
+  if(G.sec!=null&&he.has(v))return oyna(he.get(v));
+  if(G.sec===h||!G.sor.some(a=>a.f===h)){G.sec=null;return render();}
+  G.sec=h;const y=hedefler();if(y.size===1)return oyna([...y.values()][0]);sfx2('tik');msg('Gideceği yere dokun');render();if(kb)document.querySelector('.dok.hed')?.focus();}
+async function oyna(yol){G.sec=null;G.ipucu=null;const s=G.sor;G.sor=null;for(const a of yol){G.geri.push({b:G.b,kalan:G.kalan,kir:G.kir[0]});hamle(a.f,a.z);render();if(yol.length>1)await sleep(260);}G.sor=s&&adimlar(G.b,G.kalan);sorCiz();}
+// f hanesinden z kadar oynar (sıradaki oyuncunun gözünden)
+function hamle(f,z){const b=bak(),y=adim(b,f,z),kir=y[0]<b[0];G.b=G.sira?cevir(y):y;G.kalan=haric(G.kalan,G.kalan.indexOf(z));if(kir){G.kir[G.sira]++;sfx2('kir');}else sfx2(f-z<1?'topla':'pul');return kir;}
+let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
+function sorCiz(){const p=$('panel'),bit=!G.sor.length;$('hintBtn').hidden=bit;p.innerHTML=(G.geri.length?'<button data-t="g" class="sade">↶ Geri al</button>':'')+(bit?'<button data-t="t">Tamam</button>':'');
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='g'){const e=G.geri.pop();G.b=e.b;G.kalan=e.kalan;G.kir[0]=e.kir;G.sec=null;G.sor=adimlar(G.b,G.kalan);sorCiz();}else G.cevap();});
+  msg(bit?'':G.b[25]?'Önce kırık pulunu sok':G.sor.some(a=>a.f===G.sec)?'':'Oynatacağın pula dokun');render();if(kb)document.querySelector(bit?'#panel [data-t=t]':'.dok.kay')?.focus();}
+const sorHamle=()=>new Promise(res=>{G.geri=[];G.sec=null;G.sor=adimlar(G.b,G.kalan);G.cevap=()=>{G.sor=G.cevap=null;G.geri=[];$('panel').innerHTML='';$('hintBtn').hidden=true;res();};sorCiz();});
+const sorZar=()=>new Promise(res=>{const p=$('panel');p.innerHTML='<button class="zarAt">🎲 Zar at</button>';msg('');render();const b=p.querySelector('button');b.onclick=()=>{p.innerHTML='';G.zarAt=null;res();};G.zarAt=b;if(kb)b.focus();});
+$('hintBtn').onclick=()=>{if(!G.sor?.length)return;const y=botOyna(G.b,G.kalan,'zor')[0],v=Math.max(0,y.f-y.z);G.sec=y.f;render();msg(`💡 Bence ${y.f===25?'kırık pulu '+v+'. haneye sok':y.f+'. haneden '+(v?v+'. haneye':'topla')}`);};
+// sesler: gerçek kart kaydının kısa ve ince hâli tahtaya vuran pul gibi duyuluyor
+function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime;if(k==='zar')[0,.07,.13,.2,.31,.38].forEach((d,i)=>kart('koy',t+.05+d,.7-i*.08,2.1+Math.random()*.7));
+  else if(k==='pul')kart('koy',t+.16*SPD[OPT.spd],.9,1.7);else if(k==='kir'){kart('koy',t+.14*SPD[OPT.spd],1,1.3);kart('koy',t+.24*SPD[OPT.spd],.8,1.9);}else if(k==='topla')kart('kay',t+.12,.6,1.4);else tone(1400,t,.04,'sine',.04);}
+
+// ---- kayıt: zar atılınca ve sıra bitince; dönüşte aynı zar gelir ----
+const ALAN=['gun','names','hedef','skor','b','sira','zar','no','kir','asama','geride','seri','cift'];
+const saveKey=()=>G.gun?'tavla-gun-save':'tavla-save',sil=()=>{try{localStorage.removeItem(saveKey());}catch{}};
+function kaydet(){try{localStorage.setItem(saveKey(),JSON.stringify(Object.fromEntries(ALAN.map(k=>[k,G[k]]))));}catch{}}
+function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(!s||!s.names.every(n=>NAMES.includes(n))||s.names.length!==3||![1,3,5].includes(s.hedef)||![0,1].includes(s.sira)||s.b.length!==26||!s.b.every(Number.isInteger)||tahtada(s.b)>15||tahtada(cevir(s.b))>15||!tahtada(s.b)||!tahtada(cevir(s.b)))return null;
+  if(s.zar&&!s.zar.every(z=>z>0&&z<7))return null;return s;}catch{return null;}}
+
+// ---- istatistik ve rozetler ----
+const al=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+function statEkle(win,mars){const s={parti:0,galip:0,mars:0,yedi:0,oyun:0,mac:0,...al('tavla-stat').hepsi};s.parti++;if(win){s.galip++;if(mars)s.mars++;}else if(mars)s.yedi++;koy('tavla-stat',{hepsi:s});}
+function statMac(win){const s=al('tavla-stat').hepsi;s.oyun++;if(win)s.mac++;koy('tavla-stat',{hepsi:s});}
+function statGoster(){const s=al('tavla-stat').hepsi;$('statBox').innerHTML=s?`<table class="tbl"><tr><th>Parti</th><th>Kazanma</th><th>Mars ettin</th><th>Mars oldun</th><th>Kazandığın maç</th></tr><tr><td>${+s.parti}</td><td>%${Math.round(s.galip/s.parti*100)}</td><td>${+s.mars}</td><td>${+s.yedi}</td><td>${+s.mac}/${+s.oyun}</td></tr></table>`:'Henüz biten parti yok.';}
+const ROZET={ilk:['🎲','İlk parti','Bir partiyi sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir maç kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir maç kazan'],mars:['💥','Mars','Rakibini mars et'],kir:['🔨','Kırıcı','Bir partide 4 pul kır'],
+  temiz:['🛡️','Sağlam kapı','Hiç pul kırdırmadan bir parti kazan'],duses:['🍀','Düşeş','Bir partide 4 çift zar at'],kapi:['🧱','Duvar','Yan yana 6 kapı yap'],geri:['🔄','Geri dönüş','50 adım gerideyken bir partiyi kazan'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+const rozetler=()=>{const z=al('tavla-rozet');return {gun:0,...z,al:z.al||{}};};
+function rozetEkle(win,mars,macBitti){const z=rozetler();if(G.gun)z.gun++;const m=win&&macBitti&&!G.gun;
+  const ol={ilk:1,galip:m,zor:m&&OPT.diff==='zor',mars:win&&mars,kir:G.kir[0]>=4,temiz:win&&!G.kir[1],duses:G.cift>=4,kapi:G.seri>=6,geri:win&&G.geride>=50,gun:z.gun>=7};
+  const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);koy('tavla-rozet',z);return yeni;}
+function rozetGoster(){const a=rozetler().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>a[k]).length}/${ks.length})`;
+  $('rozetBox').innerHTML=ks.map(k=>`<li class="${a[k]?'var':''}">${a[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
+
+// ---- günün eli: herkese aynı sırayla aynı zarlar gelir ----
+const loadGun=()=>{const g=al('tavla-gun');return g.d===dayKey()?g:null;};
+const gunYazi=g=>(g.win?g.mars?'mars ettim':'kazandım':g.mars?'mars oldum':`kaybettim, ${+g.kalan} pulum kaldı`)+` (${+g.el} zar)`;
+function showGun(){const g=loadGun();$('gun').innerHTML=`<b>📅 Günün Eli · ${dayText(dayKey())}</b>`+(g?`Bugün: ${gunYazi(g)}. Paylaşmak için dokun.`:'Bugün herkese aynı zarlar gelir. Tek parti, bot zor.');}
+const shareGun=g=>paylas(`🎲 Tavla Günün Eli, ${dayText(g.d)}\n${gunYazi(g)[0].toLocaleUpperCase('tr')+gunYazi(g).slice(1)}\nAynı zarlarla sen ne yaparsın?\n${location.href.split(/[?#]/)[0]}`);
+
+// ---- akış ----
+const zarAt=()=>{const r=NO('z');return [1+(r()*6|0),1+(r()*6|0)];};
+function yeniParti(kim){Object.assign(G,{b:BAS.slice(),sira:kim,zar:null,kalan:null,kir:[0,0],geride:0,seri:0,cift:0,asama:'oyna'});}
+function yeniMac(gun=null){Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),hedef:gun?1:+OPT.tavla,skor:[0,0],no:0});yeniParti(null);}
+async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');
+  if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{await bekle(1500);await yukle('t-'+sesi(1));})();
+  G.anlik=true;render();G.anlik=false;await sleep(600);
+  for(;;){
+    if(G.sira==null){let a;do{a=zarAt();G.no++;}while(a[0]===a[1]);G.sira=0;G.zar=[a[0]];G.kalan=[a[0]];sfx2('zar'); // kim başlayacak: birer zar
+      G.zar=a;G.kalan=[...a];G.at=true;render();G.at=false;G.sira=a[0]>a[1]?0:1;msg(`Sen ${a[0]}, ${names()[1]} ${a[1]}: ${G.sira?names()[1]+' başlıyor':'sen başlıyorsun'}`);await sleep(1700);G.zar=G.kalan=null;kaydet();}
+    const k=G.sira,N=names();
+    if(!G.zar){if(!k)await sorZar();else{msg('');render();await sleep(450);}
+      G.zar=zarAt();G.no++;if(!k&&G.zar[0]===G.zar[1])G.cift++;G.kalan=zarlar(...G.zar);kaydet();sfx2('zar');G.at=true;render();G.at=false;await sleep(700);}
+    else{G.kalan=zarlar(...G.zar);render();}
+    const cift=G.zar[0]===G.zar[1],b=bak();msg(`${N[k]}: ${zarAdi(G.zar)}`);if(k&&cift&&G.zar[0]>3)say(1,'tCift',.5);else if(!k&&cift&&G.zar[0]>4)say(1,'tGuzel',.4);
+    if(!enCok(b,G.kalan)){await sleep(500);msg(`${N[k]}: ${zarAdi(G.zar)}, oynayacak yer yok`);if(k)say(1,'tGele',.7);await sleep(1300);}
+    else if(k){await sleep(500);const kir0=G.kir[1];for(const y of botOyna(b,G.kalan)){hamle(y.f,y.z);render();await sleep(620);}if(G.kir[1]>kir0)say(1,'tKir',.6);await sleep(250);}
+    else{const kir0=G.kir[0];await sorHamle();if(G.kir[0]>kir0)say(1,'tKirildi',.6);let n=0;for(let i=1;i<25;i++){n=G.b[i]>1?n+1:0;G.seri=Math.max(G.seri,n);}}
+    G.geride=Math.max(G.geride,yol(G.b)-yol(cevir(G.b)));
+    if(!tahtada(bak())){const v=await bitti(k);if(v==='m')return anaSayfa();if(v==='y')yeniMac();else yeniParti(k);kaydet();$('trick');G.anlik=true;render();G.anlik=false;msg('');await sleep(500);continue;}
+    G.sira=1-k;G.zar=G.kalan=null;kaydet();}}
+async function bitti(k){const mars=marsMi(bak()),win=!k,N=names();G.zar=G.kalan=null;G.skor[k]+=1+mars;const son=G.skor[k]>=G.hedef;
+  const yeni=rozetEkle(win,mars,son),puan=kazan(son,win,{1:.5,3:1,5:1.5}[G.hedef],G.gun,yeni.length);
+  if(G.gun){G.gunSon={d:G.gun,win,mars:+mars,kalan:tahtada(G.b),el:G.no};koy('tavla-gun',G.gunSon);}else{statEkle(win,mars);if(son)statMac(win);}
+  if(son)sil();else{const s={b:G.b};yeniParti(k);kaydet();G.b=s.b;} // tabloda çıkılsa da sonraki partiden devam eder
+  G.sira=null;render();if(k)say(1,mars?'tMars':'tBitti',1);await sleep(1100);sfx(win?'end':'fail');
+  $('yeniRozet').textContent=[yeni.length?'Yeni rozet: '+yeni.map(r=>ROZET[r][0]+' '+ROZET[r][1]).join(', '):'',puan].filter(x=>x).join('\n');const o=$('over');
+  o.querySelector('h2').textContent=win?(mars?'💥 Mars ettin!':son?'🏆 Kazandın!':'Partiyi aldın'):`${N[1]} ${mars?'mars etti':'kazandı'}`;
+  $('tbl').innerHTML=G.hedef===1?'':`<tr><th>Sen</th><th>${N[1]}</th></tr><tr class="skorT"><td>${G.skor[0]}</td><td>${G.skor[1]}</td></tr><tr><td colspan="2">${son?(win?'Maç senin':'Maç '+N[1]+' tarafında'):`${G.hedef} sayıya ulaşan maçı alır${mars?', mars 2 sayı':''}`}</td></tr>`;
+  o.querySelector('.btns').innerHTML=(G.gun?'<button data-v="s">Paylaş</button>':son?'<button data-v="y">Yeni Maç</button>':'<button data-v="n">Sonraki Parti</button>')+'<button data-v="m">Ana Sayfa</button>';o.hidden=false;if(kb)o.querySelector('.btns button').focus();
+  return new Promise(r=>o.querySelectorAll('.btns button').forEach(d=>d.onclick=()=>{if(d.dataset.v==='s')return shareGun(G.gunSon);o.hidden=true;r(d.dataset.v);}));}
+function anaSayfa(){Object.assign(G,{gun:null,asama:null,b:BAS.slice(),sira:null,zar:null,kalan:null,sec:null,sor:null});render();msg('');statGoster();rozetGoster();showGun();
+  ['homeBtn','hintBtn','over'].forEach(i=>$(i).hidden=true);$('panel').innerHTML='';$('intro').hidden=false;
+  const s=kayitli(),b=$('resume');b.hidden=!s;if(s)b.innerHTML=`▶ Devam Et<small>${s.hedef===1?'Tek parti':`${s.hedef} sayılık maç · ${s.skor[0]}-${s.skor[1]}`}</small>`;}
+const devam=s=>{Object.assign(G,s);oyunBasla(true);};
+$('resume').onclick=()=>{const s=kayitli();s?devam(s):anaSayfa();};
+$('yeni').onclick=()=>{if(kayitli()&&!confirm('Kayıtlı oyunun silinecek. Yeni oyun başlasın mı?'))return;yeniMac();oyunBasla();};
+$('gun').onclick=()=>{const g=loadGun();if(g)return shareGun(g);G.gun=dayKey();const s=kayitli();if(s?.gun===G.gun)return devam(s);yeniMac(G.gun);oyunBasla();};
+$('homeBtn').onclick=()=>{if(!$('over').hidden||kayitli()||confirm('Oyun kaydedilemedi, çıkarsan kaybolur. Çıkılsın mı?'))location.reload();};
+$('ayarBtn').onclick=()=>$('ayar').showModal();
+$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};
+
+// ---- kendi kendine test (konsolda hata yoksa kurallar sağlam) ----
+(function(){const T=o=>{const b=Array(26).fill(0);for(const k in o)b[k]=o[k];return b;};
+  console.assert(hamleler(BAS,[3,1]).length===16&&hamleler(BAS,[6,5]).length===7,'açılış hamleleri');
+  console.assert(!adimlar(T({25:1,6:3,20:-2,21:-2}),[5,4]).length,'kapıdan girilmez');
+  console.assert(adimlar(T({12:1,1:-2}),[6,5]).every(a=>a.z===6),'biri oynanabiliyorsa büyük zar');
+  console.assert(!adim(T({6:1,3:2}),3,5)&&adim(T({3:2}),3,5),'toplama sırası');
+  const c=adim(T({10:1,5:-1}),10,5);console.assert(c[5]===1&&c[0]===-1,'kırma');})();
+anaSayfa();
+// anlatımdaki küçük tahtalar: 1-6. haneler, artı senin eksi rakibin pulu, ok hamleyi gösterir
+document.querySelectorAll('.tor').forEach(e=>{const X=h=>650-h*100,b=Object.fromEntries(e.dataset.b.split(' ').map(x=>x.split(':').map(Number)));let s='<rect width="600" height="330" fill="#d3aa73"/>';
+  for(let h=1;h<7;h++){s+=`<path d="M${X(h)-46} 300L${X(h)} 70L${X(h)+46} 300Z" fill="${h%2?'#7d2f1f':'#2f4a3a'}"/><text x="${X(h)}" y="324" class="hno" style="fill:#3c200d;font-size:24px">${h}</text>`;for(let i=0;i<Math.abs(b[h]||0);i++)s+=`<circle cx="${X(h)}" cy="${254-i*80}" r="40" fill="${b[h]>0?'#efe3c4':'#2f1c16'}" stroke="#8f7d54" stroke-width="4"/>`;}
+  (e.dataset.ok||'').split(' ').filter(x=>x).forEach(o=>{const [f,t]=o.split('-').map(Number),x=X(f),y=X(t);s+=`<path d="M${x+20} 60Q${(x+y)/2} 0 ${y} 70" fill="none" stroke="#1f6fb0" stroke-width="9"/><path d="M${y-20} 58L${y+3} 92L${y+20} 52Z" fill="#1f6fb0"/>`;});
+  e.innerHTML=`<svg viewBox="0 0 600 330" aria-hidden="true">${s}</svg>`;});
+</script>
+</body>
+</html>
