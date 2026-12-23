@@ -559,7 +559,7 @@ async function round(rs){let lead,t0=0;const N=G.mode==='gomme'?12:13;G.sel=G.ma
 // Koz Maça: söz tutarsa söz ×10 + fazla her el 1 (yoksa hep 1 demek en kârlısı olur). İhaleli/Eşli: tutarsa alınan el ×10, diğerleri aldığı el ×10. Batan: −söz ×10
 function score(){const t=G.taken,add=[0,0,0,0];
   if(G.mode==='koz')for(let p=0;p<4;p++)add[p]=t[p]>=G.bids[p]?G.bids[p]*10+t[p]-G.bids[p]:-G.bids[p]*10;
-  else if(G.mode==='ihale')for(let p=0;p<4;p++)add[p]=p!==G.bidder?t[p]*10:t[p]>=G.bid?t[p]*10:-G.bid*10;
+  else if(G.mode!=='esli')for(let p=0;p<4;p++)add[p]=p!==G.bidder?t[p]*10:t[p]>=G.bid?t[p]*10:-G.bid*10;
   else{const team=p=>t[p]+t[(p+2)%4],bt=G.bidder%2;
     for(let p=0;p<4;p++)add[p]=p%2!==bt?team(p)*10:team(p)>=G.bid?team(p)*10:-G.bid*10;}
   add.forEach((a,p)=>G.scores[p]+=a);
@@ -671,6 +671,7 @@ addEventListener('appinstalled',()=>$('kur').hidden=true);
   console.assert(legal([C(0,14),C(1,2)],[],0,false).length===1,'koz açılmadan kozla başlanmaz');
   console.assert(winner([{p:0,c:C(1,14)},{p:1,c:C(0,2)}],0).p===1,'koz alır');
   G.mode='esli';G.taken=[3,1,4,5];G.bidder=0;G.bid=7;const a=score();console.assert(a[0]===70&&a[2]===70&&a[1]===60,'eşli puan');
+  G.mode='gomme';G.taken=[5,3,1,3];G.bidder=0;G.bid=5;console.assert(score().join()==='50,30,10,30','gömmeli puanı ihaleli gibi');G.taken=[4,3,2,3];console.assert(score()[0]===-50,'gömmelide batan');
   G.mode='koz';G.taken=[5,2,1,5];G.bids=[3,3,1,5];console.assert(score().join()==='32,-30,10,50','koz maça puan');
   console.assert(showOrder([C(1,5),C(2,9),C(0,3),C(1,8)]).map(c=>c.s+'-'+c.r).join()==='1-8,1-5,0-3,2-9','renkler dönüşümlü');
   console.assert(cardKey(deck(rng('2026-12-23'))[0])===cardKey(deck(rng('2026-12-23'))[0])&&deck(rng('a')).map(cardKey).join()!==deck(rng('b')).map(cardKey).join(),'günün eli hep aynı');
