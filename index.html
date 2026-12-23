@@ -311,8 +311,9 @@ if(TTS){TTS.getVoices(); // liste sonradan dolar, ilk çağrı doldurmayı başl
 const KADIN=['Ayşe','Derya','Elif','Fatma','Leyla','Nazlı','Selin','Zeynep'];
 function oku(p,t){if(muted||!TTS||(TTS.getVoices().length&&!trSes().length))return;
   const u=new SpeechSynthesisUtterance(t),v=trSes(),k=KADIN.includes(G.names?.[p-1]);
-  const uygun=v.find(x=>(k?/emel|yelda|filiz/i:/ahmet|tolga|cem/i).test(x.name));u.lang='tr-TR';if(uygun||v[0])u.voice=uygun||v[0];
-  u.pitch=(uygun?1:k?1.5:.7)+(p-2)*.08;u.rate=1.1;TTS.cancel();TTS.speak(u);}
+  const uygun=v.filter(x=>(k?/emel|yelda|filiz/i:/ahmet|tolga|cem/i).test(x.name)),ses=uygun[p%uygun.length]||v[0];u.lang='tr-TR';if(ses)u.voice=ses;
+  // telefonda çoğu zaman tek Türkçe ses var: botları ton ve hız ayırır
+  u.pitch=(k?1.4:uygun.length?.8:.6)+(p-2)*.2;u.rate=[1,.95,1.1,1.25][p];TTS.cancel();TTS.speak(u);}
 muteBtn.onclick=()=>{muted=!muted;if(muted)TTS?.cancel();muteBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('batak-mute',muted?'1':'0');}catch{}};
 
 // botlar her yeni oyunda rastgele isim alır; isimler kayıtta durur, devam edince değişmez
@@ -434,7 +435,7 @@ $('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();}; // pencerenin
 // ---- bot lafları: oyunu bekletmez, seyrek çıkar ----
 const LAF={cak:['Koz bende!','Çaktım!','Kozum vardı.'],aldim:['Bu el benim.','Alırım ben bunu.','Var bir bildiğim.'],aferin:['Güzel oynadın.','Vay be!','İyi attın.'],
   es:['Helal eşim!','Böyle devam!','Güzel aldın.'],battin:['Bu el battın!','O söz tutmaz artık.','Fazla söz verdin.'],battim:['Eyvah, battım.','Olmadı bu el.','Hesap tutmadı.']};
-function say(p,k,olasilik=.4){if(!p||OPT.laf==='kapali'||Math.random()>olasilik||Date.now()-(G.sayAt||0)<4000*SPD[OPT.spd])return;
+function say(p,k,olasilik=.4){if(!p||OPT.laf==='kapali'||Math.random()>olasilik||Date.now()-(G.sayAt||0)<Math.max(3500,4000*SPD[OPT.spd]))return; // laf yarıda kesilmesin
   G.sayAt=Date.now();const el=document.createElement('div');el.className='laf';el.setAttribute('aria-hidden','true');el.textContent=LAF[k][Math.random()*LAF[k].length|0];
   oku(p,el.textContent);$('s'+p).appendChild(el);sleep(2400).then(()=>el.remove());}
 // sözünü artık tutması imkânsız mı (left: kalan el sayısı)
