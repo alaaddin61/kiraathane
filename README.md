@@ -4,7 +4,9 @@
 
 <p align="center"><a href="https://alaaddin61.github.io/kiraathane/"><b>▶ Hemen oyna</b></a></p>
 
-![Batak açılış ekranı](ekran.png)
+<p align="center">🚧 Yeni oyunlar ekleniyor.</p>
+
+![Kıraathane oyun seçme ekranı](ekran.png)
 
 ## Özellikler
 
