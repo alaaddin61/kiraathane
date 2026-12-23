@@ -1,21 +1,21 @@
-<h1 align="center">♠ Batak</h1>
+<h1 align="center">♠ Kıraathane</h1>
 
-<p align="center">3 bilgisayara karşı oynanan klasik Türk kâğıt oyunu. Kurulum yok, tarayıcıda açılır.</p>
+<p align="center">Bilgisayara karşı oynanan Türk kart oyunları: Batak ve Pişti. Kurulum yok, tarayıcıda açılır.</p>
 
-<p align="center"><a href="https://alaaddin61.github.io/batak/"><b>▶ Hemen oyna</b></a></p>
+<p align="center"><a href="https://alaaddin61.github.io/kiraathane/"><b>▶ Hemen oyna</b></a></p>
 
 ![Batak açılış ekranı](ekran.png)
 
 ## Özellikler
 
-- **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
-- **Pişti:** aynı sayfadan açılan ikinci oyun; ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
+- **Batak:** İhaleli, Koz Maça, Eşli ve Gömmeli modları
+- **Pişti:** ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
 - **Günün Eli:** iki oyunda da var; o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
 - **Seviyeler:** iki oyun aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
 - 4, 8 veya 12 ellik oyun
-- İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
+- İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır, kodla başka cihaza taşınır)
 - Telefona uygulama gibi kurulur, internetsiz de oynanır
 - Ayarlar: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz)
 - Kart resimli "Nasıl oynanır?" anlatımı

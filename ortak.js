@@ -1,5 +1,5 @@
 // Batak ve Pişti'nin ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?4" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?5" sayısı artırılır, yoksa telefon eskisini kullanır.
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>
@@ -176,7 +176,15 @@ function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelector
   try{localStorage.setItem('batak-opt',JSON.stringify(OPT));}catch{}}
 document.querySelectorAll('.seg button').forEach(b=>b.type='button');
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;OPT[s.dataset.k]=b.dataset.v;syncOpts();render();});
-$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Batak ve Pişti aynı seviyeye yazar.</p><ul class="odul"></ul></details>`);
+$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Batak ve Pişti aynı seviyeye yazar.</p><ul class="odul"></ul><p>Telefon değiştirirken ya da uygulamayı yeniden kurarken ilerlemeni kodla taşıyabilirsin.</p><button id="kodAl">Kodu kopyala</button><button id="kodVer">Kod yapıştır</button></details>`);
+// ilerlemeyi taşıma: yarım kalan oyun dışında saklananlar tek satır koda çevrilir
+const TASI=['oyun-puan','batak-stat','batak-rozet','batak-gun','pisti-stat','pisti-rozet','pisti-gun','batak-opt'];
+$('kodAl').onclick=async()=>{const v={};for(const k of TASI)try{const x=JSON.parse(localStorage.getItem(k));if(x!==null)v[k]=x;}catch{}
+  const t=btoa(JSON.stringify(v));try{await navigator.clipboard.writeText(t);alert('Kod kopyalandı. Yeni yerde "Kod yapıştır"a basıp yapıştır.');}catch{prompt('Kodu buradan kopyala:',t);}};
+$('kodVer').onclick=()=>{const t=prompt('Kopyaladığın kodu yapıştır:');if(!t)return;let v;
+  try{v=JSON.parse(atob(t.trim()));if(!(v['oyun-puan']>=0)||/[<>&"']/.test(Object.values(v).map(function f(x){return x&&typeof x==='object'?Object.entries(x).flat().map(f).join():x;}).join()))throw 0;}catch{return alert('Bu kod okunamadı. Baştan sona kopyaladığından emin ol.');} // başkasından gelen kod sayfaya HTML sokamasın
+  if(!confirm(`Bu cihazdaki seviye, istatistik ve rozetlerin yerine koddakiler (seviye ${sevNo(v['oyun-puan'])}) gelecek. Devam edilsin mi?`))return;
+  try{for(const k of TASI)if(k in v)localStorage.setItem(k,JSON.stringify(v[k]));else localStorage.removeItem(k);}catch{}location.reload();};
 seviyeCiz();syncOpts();
 
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));

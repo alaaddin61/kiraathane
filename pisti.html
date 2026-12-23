@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Pişti</title>
+<meta name="apple-mobile-web-app-title" content="Kıraathane">
+<title>Kıraathane · Pişti</title>
 <meta name="description" content="Bilgisayara karşı ikili veya eşli Pişti">
 <meta name="theme-color" content="#062417">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-192.png">
-<link rel="stylesheet" href="ortak.css?3">
+<link rel="stylesheet" href="ortak.css?4">
 <style>
 /* yerdeki kartlar üst üste durur */
 #trick{display:block;position:relative;width:calc(var(--w)*2.6);height:calc(var(--w)*2);padding:0}
@@ -112,7 +113,7 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?4"></script>
+<script src="ortak.js?5"></script>
 <script>
 if(!['51','101','151'].includes(OPT.hedef))OPT.hedef='101';
 let G={kisi:2,hands:[[],[],[],[]],yer:[],kapali:0,deste:null,alinan:[[],[]],pisti:[[],[]],scores:[0,0],hist:[],dealer:0,turn:null};

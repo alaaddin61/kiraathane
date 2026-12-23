@@ -1,7 +1,7 @@
 {
-  "name": "Batak",
-  "short_name": "Batak",
-  "description": "3 bilgisayara karşı klasik Türk kâğıt oyunu",
+  "name": "Kıraathane",
+  "short_name": "Kıraathane",
+  "description": "Bilgisayara karşı Batak ve Pişti",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
