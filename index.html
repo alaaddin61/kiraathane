@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
-<title>Kıraathane · Batak</title>
-<meta name="description" content="3 bilgisayara karşı klasik Türk kâğıt oyunu">
+<title>Kıraathane</title>
+<meta name="description" content="Bilgisayara karşı Türk kart oyunları: Batak ve Pişti">
 <!-- WhatsApp ve benzeri yerlerde bağlantı önizlemesi -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -22,35 +22,23 @@
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-192.png">
 <link rel="stylesheet" href="ortak.css?4">
+<style>
+#intro h1{font-size:clamp(40px,11vw,80px)}
+a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
+.mini{--w:46px;display:flex;flex:none;width:78px;padding:4px 0}.mini .c{margin:0;rotate:-7deg}.mini .c+.c{margin-left:-20px;rotate:8deg}
+.mode small{display:block;margin-top:6px;color:var(--gold)}
+</style>
 </head>
 <body>
 <div id="intro">
   <div class="fan" id="fan"></div>
-  <h1>♠ Batak <span>♥</span></h1>
-  <p class="sub">3 bilgisayara karşı klasik Türk kâğıt oyunu</p>
-  <button id="resume" hidden></button>
+  <h1>Kıraathane</h1>
+  <p class="sub">Hangi oyunu oynayalım?</p>
+  <span id="resume" hidden></span>
   <div class="modes">
-    <button class="mode" data-v="ihale"><b>İhaleli</b>En yüksek sözü veren kozu seçer. En az 5.</button>
-    <button class="mode" data-v="koz"><b>Koz Maça</b>Koz hep maça. Herkes kaç el alacağını söyler.</button>
-    <button class="mode" data-v="esli"><b>Eşli</b>Karşındaki eşin. İhaleli oynanır, en az 7.</button>
-    <button class="mode" data-v="gomme"><b>Gömmeli</b>İhaleyi alan yerdeki 4 kartı alır, 4 kart gömer. En az 5.</button>
-    <button class="mode" id="gun"></button>
-    <a class="mode" href="pisti.html"><b>🃏 Pişti oyna</b>Yerdeki kartın aynısını at, hepsini topla. İkili veya eşli.</a>
+    <a class="mode" href="batak.html"><span class="mini" data-k="0-14 1-13"></span><span><b>Batak</b>Kaç el alacağını söyle, sözünü tut. İhaleli, Koz Maça, Eşli, Gömmeli.<small id="batakD"></small></span></a>
+    <a class="mode" href="pisti.html"><span class="mini" data-k="2-7 3-7"></span><span><b>Pişti</b>Yerdeki kartın aynısını at, hepsini topla. İkili veya eşli.<small id="pistiD"></small></span></a>
   </div>
-  <div class="opts">
-    <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
-    <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="len"><button data-v="4">4 el</button><button data-v="8">8 el</button><button data-v="12">12 el</button></span></div>
-  </div>
-  <details>
-    <summary>İstatistiklerim</summary>
-    <div id="statBox"></div>
-  </details>
-  <details>
-    <summary id="rozetH">Rozetlerim</summary>
-    <ul id="rozetBox" class="rozet"></ul>
-  </details>
-  <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
   <details id="kur">
     <summary>Telefona uygulama gibi kur</summary>
     <button id="kurBtn" hidden>📲 Şimdi kur</button>
@@ -62,9 +50,6 @@
   </details>
 </div>
 <div id="bar">
-  <button id="homeBtn" hidden title="Ana sayfa" aria-label="Ana sayfa">🏠</button>
-  <button id="hintBtn" hidden title="İpucu" aria-label="İpucu">💡</button>
-  <button id="lastBtn" hidden title="Son eli gör" aria-label="Son eli gör">↺</button>
   <button id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
   <button id="mute" aria-label="Sesi aç/kapat">🔊</button>
 </div>
@@ -72,383 +57,22 @@
     <h2 id="ayarH">Ayarlar</h2>
     <div>Masa<span class="seg secim" data-k="felt"></span></div>
     <div>Kart arkası<span class="seg secim" data-k="back"></span></div>
-    <div>Elindeki kartlar<span class="seg" data-k="hand"><button data-v="yelpaze">Yelpaze</button><button data-v="iki">İki sıra</button><button data-v="duz">Düz</button></span></div>
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
-    <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
     <button>Tamam</button>
 </form></dialog>
-<dialog id="nasil" aria-labelledby="nasilH">
-  <h2 id="nasilH">Batak nasıl oynanır?</h2>
-  <p>Herkese 13 kart dağıtılır, sırayla birer kart atılır. En büyük kartı atan o dört kartı toplar, buna "el almak" denir. Oyun, kaç el alacağını önceden bilmek üzerinedir. En büyük kart as, en küçük ikili.</p>
-  <h3>1. Yerdeki renge uy</h3>
-  <p>İlk atılan kart kupaysa sen de kupa atarsın. Yerdekini geçen kupan varsa onu atmak zorundasın.</p>
-  <div class="ornek" data-k="Yerde:1-10;Elinde:1-12* 1-5 0-3"></div>
-  <h3>2. O renk yoksa koz at</h3>
-  <p>Koz, o elin en güçlü rengidir. Burada koz maça, elinde karo yok, maça atman gerekir. Koz da yoksa istediğini atarsın.</p>
-  <div class="ornek" data-k="Yerde:2-13;Elinde:0-4* 1-9 3-8"></div>
-  <h3>3. Koz her rengi alır</h3>
-  <p>Kozun küçüğü bile başka rengin asını geçer. İki koz atılırsa büyük olan alır.</p>
-  <div class="ornek" data-k="Yerde:1-14 1-6 0-3* 1-9"></div>
-  <p>İlk koz yere düşmeden ele kozla başlayamazsın. Atabileceğin kartlar zaten yukarı kalkar, takılırsan 💡 düğmesine bas.</p>
-  <h3>Modlar</h3>
-  <details data-m="ihale"><summary>İhaleli</summary><ul>
-    <li>Herkes sırayla kaç el alacağını söyler ya da pas geçer. En az 5 denir.</li>
-    <li>En yüksek sözü veren kozu seçer.</li>
-    <li>Sözünü tutarsa aldığı her el 10 puan. Tutamazsa sözünün 10 katı eksi yazar.</li>
-    <li>Diğerleri aldıkları her el için 10 puan alır.</li></ul></details>
-  <details data-m="koz"><summary>Koz Maça</summary><ul>
-    <li>İhale yok, koz hep maça. Herkes kendi sözünü verir.</li>
-    <li>Sözünü tutarsan sözün × 10, fazladan her el 1 puan. 3 deyip 5 alırsan 32.</li>
-    <li>Tutamazsan sözün × 10 eksi.</li></ul></details>
-  <details data-m="esli"><summary>Eşli</summary><ul>
-    <li>Karşında oturan eşin. İkinizin aldığı eller birlikte sayılır.</li>
-    <li>İhaleli gibi oynanır, söz en az 7'den başlar.</li>
-    <li>Eşinin aldığı el de sizin sayılır.</li></ul></details>
-  <details data-m="gomme"><summary>Gömmeli</summary><ul>
-    <li>Herkese 12 kart dağıtılır, 4 kart yerde kapalı kalır. İhale en az 5'ten başlar.</li>
-    <li>İhaleyi alan önce kozu seçer, sonra yerdeki 4 kartı eline alır.</li>
-    <li>Elinden istemediği 4 kartı gömer. Gömülenler kimseye sayılmaz.</li>
-    <li>Puanı İhaleli gibidir.</li></ul></details>
-  <details><summary>Günün Eli</summary><ul>
-    <li>O gün oynayan herkese aynı kartlar gelir. Koz Maça, tek el, botlar zor.</li>
-    <li>Günde bir kez oynanır, sonucunu paylaşabilirsin.</li></ul></details>
-  <p>Klavyede Tab ile seç, Enter ile at.</p>
-  <form method="dialog"><button>Anladım</button></form>
-</dialog>
-<div id="lastPop" hidden></div>
-<div id="trumpBadge" hidden><small>KOZ</small><b></b></div>
-<div id="over" hidden><div class="box"><h2></h2><p id="yeniRozet"></p><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
-<div id="table">
-  <div class="seat" id="s2"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
-  <div class="seat" id="s3"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
-  <div id="mid"><div id="status"></div><div id="trick"></div><div id="msg"></div><div id="panel"></div></div>
-  <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
-  <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
-</div>
-<script src="ortak.js?5"></script>
+<script src="ortak.js?6"></script>
 <script>
-const MODES={ihale:'İhaleli',koz:'Koz Maça',esli:'Eşli (ihaleli)',gomme:'Gömmeli'};
-const LEN=['4','8','12'];if(!LEN.includes(OPT.len))OPT.len='8'; // bir oyun kaç el sürer
-let G={mode:null,scores:[0,0,0,0],dealer:3,hands:[[],[],[],[]],taken:[0,0,0,0],bids:[null,null,null,null],trick:[]};
-
-
-const names=()=>{const [r,k,l]=G.names||['Sağ','Karşı','Sol'];return ['Sen',r,G.mode==='esli'?'Eşin '+k:k,l];};
-
-// ---- kurallar ----
-const sortH=h=>h.sort((a,b)=>a.s-b.s||b.r-a.r);
-
-function winner(trick,trump){let best=trick[0];
-  for(const t of trick){if((t.c.s===best.c.s&&t.c.r>best.c.r)||(t.c.s===trump&&best.c.s!==trump))best=t;}
-  return best;}
-
-// Batak kuralı: renge uy ve yükselt; renk yoksa koz at (yükseltebiliyorsan yükselt); koz açılmadan koz ile başlanmaz
-function legal(hand,trick,trump,broken){
-  if(!trick.length){const non=hand.filter(c=>c.s!==trump);return (broken||!non.length)?hand:non;}
-  const led=trick[0].c.s, win=winner(trick,trump).c;
-  const same=hand.filter(c=>c.s===led);
-  if(same.length){if(win.s!==led)return same;const hi=same.filter(c=>c.r>win.r);return hi.length?hi:same;}
-  const tr=hand.filter(c=>c.s===trump);
-  if(tr.length){if(win.s!==trump)return tr;const hi=tr.filter(c=>c.r>win.r);return hi.length?hi:tr;}
-  return hand;}
-
-// ---- botlar ----
-// ponytail: kaba el tahmini, daha akıllı bot gerekirse buradan geliştir
-function est(h,trump){let e=0;const trumps=h.filter(c=>c.s===trump).length;
-  for(let s=0;s<4;s++){const cs=h.filter(c=>c.s===s),has=r=>cs.some(c=>c.r===r);
-    if(has(14))e++; if(has(13)&&cs.length>=2)e+=.7; if(has(12)&&cs.length>=3)e+=.4;
-    if(s===trump)e+=Math.max(0,cs.length-3);
-    else if(trumps>=3&&cs.length<=1)e+=cs.length?.5:1;}
-  return e;}
-const bestTrump=h=>[0,1,2,3].reduce((a,b)=>est(h,b)>est(h,a)?b:a);
-function botBidIhale(p,cur,holder){
-  if(G.mode==='esli'&&holder===(p+2)%4)return 0;
-  const h=G.hands[p];let e=est(h,bestTrump(h));if(G.mode==='esli')e+=2;if(G.mode==='gomme')e+=GOMME;
-  return Math.floor(e)>=cur+1&&cur<h.length?cur+1:0;}
-const GOMME=3; // yerdeki 4 kartın ve gömmenin beklenen katkısı (ölçümle seçildi)
-// Gömme: 16 karttan 4'ünü ayırmanın 1820 yolunu dener, kalan eli en güçlü olanı seçer; eşitse küçük kartlar gider
-function botBury(h,T=G.trump){let best=null,bv=-1e9;const n=h.length;
-  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++){const out=[h[a],h[b],h[c],h[d]];
-    const v=est(h.filter(x=>!out.includes(x)),T)-out.reduce((t,x)=>t+x.r+(x.s===T?50:0),0)/1000;if(v>bv){bv=v;best=out;}}
-  return best;}
-// Koz Maça sözü: batmak fazla elden çok daha pahalı, o yüzden tahminin yarım el altı (ölçümle seçildi)
-const botBidKoz=h=>Math.max(1,Math.round(est(h,0)-.5));
-const lowest=a=>a.slice().sort((x,y)=>(x.s===G.trump)-(y.s===G.trump)||x.r-y.r)[0];
-// Dost: eşli modda karşıdaki; ihalelide ihaleyi almayan üç kişi birbirinin dostu (ihaleyi batırmak için)
-const ally=(p,q)=>p===q||(G.mode==='esli'&&q===(p+2)%4)
-  ||((G.mode==='ihale'||G.mode==='gomme')&&G.bidder!=null&&p!==G.bidder&&q!==G.bidder);
-// Kart sayma: kendinden büyük kartların hepsi oynandıysa ya da elindeyse "usta" karttır
-const buried=h=>G.bury&&h===G.hands[G.bidder]?G.bury:[]; // gömülenleri yalnızca gömen bilir
-function isMaster(c,h){const b=buried(h);for(let r=c.r+1;r<=14;r++)
-  if(!G.played.some(x=>x.s===c.s&&x.r===r)&&!h.some(x=>x.s===c.s&&x.r===r)&&!b.some(x=>x.s===c.s&&x.r===r))return false;return true;}
-// rakip bu renkte boşsa ve elinde koz olabilirse çakar
-const canRuff=(q,s)=>s!==G.trump&&G.void[q][s]&&!G.void[q][G.trump];
-// Atılacak kart: koz ve usta kartları sakla, en kısa renkten en küçüğü at (renk boşaltıp sonra koz çakmak için)
-function dump(p,opts){const h=G.hands[p],len=s=>h.filter(c=>c.s===s).length;
-  const pool=opts.filter(c=>c.s!==G.trump&&!isMaster(c,h)),a=pool.length?pool:opts;
-  return a.slice().sort((x,y)=>(x.s===G.trump)-(y.s===G.trump)||len(x.s)-len(y.s)||x.r-y.r)[0];}
-function lead(p,opts){const h=G.hands[p],T=G.trump;
-  const foes=[1,2,3].map(k=>(p+k)%4).filter(q=>!ally(p,q));
-  const trumpsOut=13-G.played.filter(c=>c.s===T).length-h.filter(c=>c.s===T).length-buried(h).filter(c=>c.s===T).length;
-  const mt=opts.find(c=>c.s===T&&isMaster(c,h));
-  // ihaleyi alan taraf (veya koz maçada herkes) usta kozla rakibin kozlarını çeker
-  if(mt&&trumpsOut>0&&(G.mode==='koz'||ally(p,G.bidder)))return mt;
-  const safe=opts.filter(c=>c.s!==T&&!foes.some(q=>canRuff(q,c.s)));
-  const ms=safe.filter(c=>isMaster(c,h));if(ms.length)return ms[0];
-  return safe.length?dump(p,safe):lowest(opts);}
-function botPlay(p,opts){const h=G.hands[p],T=G.trump,n=G.trick.length;
-  if(!n)return lead(p,opts);
-  const led=G.trick[0].c.s,w=winner(G.trick,T);
-  const foes=[1,2,3].slice(0,3-n).map(k=>(p+k)%4).filter(q=>!ally(p,q));
-  const sure=c=>isMaster(c,h)&&(c.s===T||!foes.some(q=>canRuff(q,led)));
-  if(w.p!==p&&ally(p,w.p)&&(!foes.length||sure(w.c)))return dump(p,opts); // eşin alıyor, kart harcama
-  const beats=opts.filter(c=>winner([...G.trick,{p,c}],T).p===p);
-  if(!beats.length)return dump(p,opts);
-  if(!foes.length)return lowest(beats);                 // son oyuncu: en ucuz kazanan
-  const s=beats.filter(sure);if(s.length)return lowest(s); // kesin kazanan
-  if(led!==T&&beats[0].s===T)return lowest(beats);      // koz çak
-  return n>=2?lowest(beats):dump(p,opts);}
-// zorluğa göre bazen rastgele geçerli kart (botPlay saf kalır: ipucu ve testler onu kullanır)
-const botMove=(p,opts)=>Math.random()<(G.gun?0:RAND[OPT.diff])?opts[Math.random()*opts.length|0]:botPlay(p,opts);
-
-// ---- oyuncu girişi ----
-// klavyeyle oynayan için sıradaki seçeneğe odaklan (ekran yeniden çizilince odak kaybolur)
-let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
-const focusKb=sel=>{if(kb)document.querySelector(sel)?.focus();};
-function panel(html,on){const el=$('panel');el.innerHTML=html;
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.innerHTML='';on(b);});focusKb('#panel button');}
-const askBid=(min,max,canPass,label)=>new Promise(res=>{let h=`<div>${label}</div>`;
-  for(let i=min;i<=max;i++)h+=`<button data-v="${i}">${i}</button>`;
-  if(canPass)h+='<button data-v="0">Pas</button>';panel(h,b=>res(+b.dataset.v));});
-const askTrump=()=>new Promise(res=>{let h='<div>Kozu seç</div>';
-  S.forEach((s,i)=>h+=`<button data-v="${i}" style="font-size:20px;${i===1||i===2?'color:#c0392b':''}">${s}</button>`);
-  panel(h,b=>res(+b.dataset.v));});
-const askCard=opts=>new Promise(res=>{sfx('turn');G.legal=opts;$('hintBtn').hidden=false;
-  G.pick=c=>{G.legal=null;G.pick=null;G.hint=null;$('hintBtn').hidden=true;res(c);};render();focusKb('#s0 .ok');});
-// Gömmeli: 16 karttan 4'ünü seç
-const askBury=()=>new Promise(res=>{const el=$('panel');G.sel=[];$('hintBtn').hidden=false;
-  G.draw=()=>{const n=G.sel.length;el.innerHTML=`<div>Gömeceğin 4 kartı seç (${n}/4)</div><button ${n<4?'disabled':''}>Göm</button>`;render();
-    el.querySelector('button').onclick=()=>{const k=G.sel.map(cardKey);G.sel=null;el.innerHTML='';$('hintBtn').hidden=true;res(k);};};
-  G.toggle=(c,i)=>{if(G.sel.includes(c))G.sel=G.sel.filter(x=>x!==c);else if(G.sel.length<4)G.sel.push(c);G.draw();if(kb)$('s0').querySelectorAll('.c')[i].focus();};
-  G.draw();focusKb('#s0 .c');});
-const cardKey=c=>c.s*100+c.r;
-$('hintBtn').onclick=()=>{if(G.sel){G.sel=botBury(G.hands[0]);G.draw();}else if(G.legal){G.hint=botPlay(0,G.legal);render();focusKb('#s0 .hint');}};
-$('lastBtn').onclick=()=>{const pop=$('lastPop');if(!pop.hidden||!G.last){pop.hidden=true;return;}
-  pop.innerHTML='';G.last.forEach(t=>{const el=cardEl(t.c);el.style.gridArea='t'+t.p;if(t.p===G.lastW)el.classList.add('best');pop.appendChild(el);});
-  pop.hidden=false;};
-$('lastPop').onclick=()=>$('lastPop').hidden=true;
-// sayfayı yenilemek süren oyun akışını da durdurur; kayıttan "Devam Et" ile dönülür
-$('homeBtn').onclick=()=>{if(!$('over').hidden||loadGame()||confirm('Oyun kaydedilemedi, çıkarsan kaybolur. Çıkılsın mı?'))location.reload();};
+// Oyun seçme ekranı. Yeni oyun eklenince: yukarıya bir <a class="mode">, aşağıdaki listeye kayıt adı, sw.js'e dosya adı.
+const render=()=>{}; // ortak.js ayar değişince masayı çizdirir, burada masa yok
+document.querySelectorAll('.mini').forEach(m=>m.dataset.k.split(' ').forEach(k=>{const [s,r]=k.split('-').map(Number);m.append(cardEl({s,r}));}));
+const oku2=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
+for(const o of ['batak','pisti'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
+addEventListener('pageshow',e=>{if(e.persisted)location.reload();}); // geri tuşuyla dönünce seviye ve yarım oyun yenilensin
 $('ayarBtn').onclick=()=>$('ayar').showModal();
-$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();}; // pencerenin dışına dokununca kapanır
-// sözünü artık tutması imkânsız mı (left: kalan el sayısı)
-const isBust=(p,left)=>G.mode==='koz'?G.taken[p]+left<G.bids[p]:p===G.bidder&&G.taken[p]+(G.mode==='esli'?G.taken[(p+2)%4]:0)+left<G.bid;
-// Elin ekrandaki sırası: siyah ve kırmızı renkler dönüşümlü, biri bitince yeniden dizilir (iki tür de aynı renkse mecburen yan yana)
-function showOrder(h){const has=a=>a.filter(s=>h.some(c=>c.s===s)),b=has([0,3]),r=has([1,2]),[x,y]=r.length>b.length?[r,b]:[b,r];
-  const o=[x[0],y[0],x[1],y[1]];return h.slice().sort((a,c)=>o.indexOf(a.s)-o.indexOf(c.s)||c.r-a.r);}
-const V=[[0,150],[170,0],[0,-150],[-170,0]]; // masada her koltuğun yönü (animasyon için)
-function render(){const N=names();
-  for(let p=0;p<4;p++){const s=$('s'+p),nm=s.querySelector('.name');
-    nm.textContent=(G.bidder===p?'⭐ ':'')+N[p];nm.className='name'+(G.turn===p?' turn':'');
-    s.querySelector('.info').innerHTML=`<span>Puan ${G.scores[p]}</span><i> · </i><span>Söz ${G.bids[p]??'-'}</span><i> · </i><span>Aldı ${G.taken[p]}</span>`;
-    const hd=s.querySelector('.hand'),n=G.hands[p].length;
-    if(p&&!G.anim&&hd.children.length>=n){while(hd.children.length>n)hd.lastChild.remove();continue;} // botun kapalı kartları baştan kurulmaz
-    hd.innerHTML='';const row=!p&&OPT.hand==='iki'&&n>7?Math.ceil(n/2):n;
-    if(!p){hd.className='hand '+OPT.hand;hd.style.setProperty('--n',Math.max(2,row));}
-    (p?G.hands[p]:showOrder(G.hands[p])).forEach((c,i)=>{if(i&&i===row)hd.appendChild(Object.assign(document.createElement('i'),{className:'brk'}));
-      const el=p?Object.assign(document.createElement('div'),{className:'c'}):cardEl(c);
-      if(!p)el.style.setProperty('--k',i-(n-1)/2);
-      if(G.anim){el.classList.add('deal');el.style.setProperty('--i',i);}
-      const press=fn=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',SN[c.s]+' '+(RN[c.r]||c.r));el.onclick=fn;
-        el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();el.click();}};};
-      if(!p&&G.mark?.includes(c))el.classList.add('yeni'); // yerden gelen kart
-      if(!p&&G.sel){const on=G.sel.includes(c);el.classList.add('sec');if(on)el.classList.add('hint');press(()=>G.toggle(c,i));el.setAttribute('aria-pressed',on);}
-      else if(!p&&G.legal){if(G.legal.includes(c)){el.classList.add('ok');if(G.hint===c)el.classList.add('hint');
-        press(()=>{G.from=el.getBoundingClientRect();G.pick(c);});}else el.classList.add('no');}
-      hd.appendChild(el);});}
-  // masadaki kartlar yeniden çizilmez, yoksa uçuş animasyonu yarıda kesilir
-  const tr=$('trick');if(!G.trick.length)tr.innerHTML='';
-  G.trick.forEach(t=>{let el=t.c._el;const st=(k,v)=>el.style.setProperty(k,v+'px');
-    if(!el){el=t.c._el=cardEl(t.c);el.style.gridArea='t'+t.p;el.style.rotate=Math.random()*10-5+'deg';tr.appendChild(el);
-      // yeni kart: oyuncunun elinden masadaki yerine uçar
-      const to=el.getBoundingClientRect(),from=(!t.p&&G.from)||$('s'+t.p).querySelector('.hand').getBoundingClientRect();
-      st('--fx',from.left+from.width/2-to.left-to.width/2);st('--fy',from.top+from.height/2-to.top-to.height/2);
-      el.style.setProperty('--rot',(t.p%2?90:0)+Math.random()*24-12+'deg');
-      el.classList.add('play');if(t.p)el.classList.add('flip');}
-    if(G.collect!=null){const w=G.collect;if(t.p===w)el.classList.add('best');el.classList.add('go');st('--tx',V[w][0]*1.4);st('--ty',V[w][1]*1.4);}});
-  const tb=$('trumpBadge'),tbb=tb.querySelector('b');tb.hidden=G.trump==null;
-  if(G.trump!=null){tbb.textContent=S[G.trump];tbb.className=G.trump===1||G.trump===2?'red':'';}
-  $('status').textContent=G.mode?`${G.gun?'Günün Eli':MODES[G.mode]} · Koz: ${G.trump==null?'?':S[G.trump]}`+(G.bid?` · İhale: ${G.bid}`:'')+` · El ${G.hand}/${G.total}`:'';}
-
-// ---- akış ----
-async function auction(start){
-  const min=G.mode==='esli'?7:5;let cur=min-1,who=null;const out=[0,0,0,0];let p=start;
-  for(;;){const active=[0,1,2,3].filter(i=>!out[i]);
-    if(!active.length||(who!==null&&active.length===1))break;
-    if(!out[p]&&p!==who){
-      G.turn=p;render();
-      const b=p===0?await answer(()=>askBid(cur+1,G.hands[0].length,true,'İhale: kaç el alırsın?')):(await sleep(500),botBidIhale(p,cur,who));
-      if(b){cur=b;who=p;G.bids[p]=b;}else{out[p]=1;G.bids[p]='Pas';}
-      render();}
-    p=(p+1)%4;}
-  if(who===null){who=G.dealer;cur=min;G.bids[who]=min;msg(`Herkes pas, ${names()[who]} ${min} ile zorunlu aldı${ek(who)}`);}
-  G.bidder=who;G.bid=cur;
-  G.trump=who===0?await answer(askTrump):bestTrump(G.hands[who]);
-  msg(`${names()[who]} ${cur} ile aldı${ek(who)}, koz ${S[G.trump]}`);render();say(who,'aldim',.6);await sleep(900);}
-
-async function buryPhase(){const p=G.bidder,h=sortH([...G.hands[p],...G.kitty]);G.hands[p]=h;msg(`${names()[p]} yerdeki 4 kartı aldı${ek(p)}`);G.turn=p;
-  if(p){render();await sleep(1200);G.bury=botBury(h);}
-  else{G.mark=G.kitty;const k=await answer(askBury);G.bury=h.filter(c=>k.includes(cardKey(c)));G.mark=null;}
-  G.hands[p]=h.filter(c=>!G.bury.includes(c));msg(`${names()[p]} 4 kart gömdü${ek(p)}`);render();await sleep(700);}
-
-// ---- kayıt: her karttan ve verdiğin her sözden sonra durum saklanır; çıkıp dönünce hamle ya da söz geri alınamaz ----
-const saveKey=()=>G.gun?'batak-gun-save':'batak-save'; // günün eli, yarım kalan normal oyunu silmesin
-function saveGame(extra){try{localStorage.setItem(saveKey(),JSON.stringify(
-  {mode:G.mode,gun:G.gun,names:G.names,scores:G.scores,hist:G.hist,hand:G.hand,total:G.total,dealer:G.dealer,...extra},(k,v)=>k==='_el'||k==='_p'?undefined:v));}catch{}}
-function loadGame(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(s)s.total??=8; // eski kayıtlarda yok
-  return s&&s.mode in MODES&&s.hand>=1&&s.hand<=s.total?s:null;}catch{return null;}}
-const clearSave=()=>{try{localStorage.removeItem(saveKey());}catch{}};
-
-// Söz ve koz cevapların sırayla saklanır; dönüşte botlar aynı sözleri verdiği için (rastgelelik yok) ihale aynen tekrarlanır
-async function answer(ask){const i=G.ansI++;if(i>=G.ans.length){G.ans.push(await ask());saveGame({phase:'bid',...G.deal,ans:G.ans});}return G.ans[i];}
-
-async function round(rs){let lead,t0=0;const N=G.mode==='gomme'?12:13;G.sel=G.mark=null;
-  if(rs?.phase==='play'){Object.assign(G,{hands:rs.hands,taken:rs.taken,bids:rs.bids,trump:rs.trump,bidder:rs.bidder,bid:rs.bid,
-      broken:rs.broken,played:rs.played,void:rs.void,trick:rs.trick||[],last:rs.last,lastW:rs.lastW,bury:rs.bury,turn:null});lead=rs.lead;t0=rs.t;$('lastBtn').hidden=!G.last;
-    msg('Kaldığın yerden devam');G.anim=true;render();G.anim=false;sfx('deal');await sleep(900);
-  }else{
-  const d=deck(G.gun?rng(G.gun):Math.random);G.hands=rs?rs.hands:[0,1,2,3].map(i=>sortH(d.slice(i*N,i*N+N)));G.kitty=rs?rs.kitty:d.slice(4*N);G.bury=null;
-  Object.assign(G,{ans:rs?.ans||[],ansI:0,taken:[0,0,0,0],bids:[null,null,null,null],trump:null,bidder:null,bid:null,trick:[],broken:false,played:[],void:[0,1,2,3].map(()=>[0,0,0,0])});
-  if(!rs)G.dealer=(G.dealer+1)%4;lead=(G.dealer+1)%4;msg('');G.deal={hands:G.hands.map(h=>[...h]),kitty:G.kitty};saveGame({phase:'bid',...G.deal,ans:G.ans});G.anim=true;render();G.anim=false;sfx('deal');await sleep(900);
-  if(G.mode==='koz'){G.trump=0;
-    for(let k=0;k<4;k++){const p=(lead+k)%4;G.turn=p;render();
-      G.bids[p]=p===0?await answer(()=>askBid(1,13,false,'Koz maça: kaç el alırsın?')):(await sleep(500),botBidKoz(G.hands[p]));}
-  }else{await auction(lead);lead=G.bidder;if(G.mode==='gomme')await buryPhase();}}
-  for(let t=t0;t<N;t++){
-    const save=()=>saveGame({phase:'play',t,lead,hands:G.hands,taken:G.taken,bids:G.bids,trump:G.trump,bidder:G.bidder,bid:G.bid,broken:G.broken,played:G.played,void:G.void,trick:G.trick,last:G.last,lastW:G.lastW,bury:G.bury});
-    if(t>t0)G.trick=[]; // dönüşte yarım kalan tur masada durur
-    save();
-    for(let k=G.trick.length;k<4;k++){const p=(lead+k)%4;G.turn=p;render();
-      const opts=legal(G.hands[p],G.trick,G.trump,G.broken);
-      // son kart kendiliğinden gider
-      const c=p===0?(G.hands[0].length>1?await askCard(opts):(G.from=null,await sleep(500),opts[0])):(await sleep(650),botMove(p,opts));
-      if(c.s===G.trump&&!G.broken){const tb=$('trumpBadge');tb.classList.remove('flash');void tb.offsetWidth;tb.classList.add('flash');}
-      if(G.trick.length&&c.s!==G.trick[0].c.s){G.void[p][G.trick[0].c.s]=1;if(c.s!==G.trump)G.void[p][G.trump]=1;}
-      G.hands[p].splice(G.hands[p].indexOf(c),1);G.trick.push({p,c});G.played.push(c);if(c.s===G.trump)G.broken=true;save();
-      if(G.trick.length>1&&c.s===G.trump&&G.trick[0].c.s!==G.trump&&winner(G.trick,G.trump).p===p)say(p,'cak');
-      sfx(c.s===G.trump&&G.trick[0].c.s!==G.trump?'trump':'card');render();}
-    await sleep(400);
-    const w=winner(G.trick,G.trump).p,ok=[0,1,2,3].filter(p=>!isBust(p,N-t));G.taken[w]++;
-    const foe=G.mode==='esli'?1+2*(Math.random()*2|0):1+(Math.random()*3|0),bust=ok.find(p=>isBust(p,N-t-1));
-    if(bust!=null)say(bust||foe,bust?'battim':'battin',1);else if(!w)G.mode==='esli'?say(2,'es',.25):say(foe,'aferin',.2);
-    G.turn=null;G.collect=w;msg(`${names()[w]} eli aldı${ek(w)}`);if(w===0||(G.mode==='esli'&&w===2))sfx('win');sfx('topla');render();G.last=G.trick.slice();G.lastW=w;$('lastBtn').hidden=false;await sleep(1100);G.collect=null;lead=w;}
-  G.trick=[];const add=score();render();return add;}
-
-// Koz Maça: söz tutarsa söz ×10 + fazla her el 1 (yoksa hep 1 demek en kârlısı olur). İhaleli/Eşli: tutarsa alınan el ×10, diğerleri aldığı el ×10. Batan: −söz ×10
-function score(){const t=G.taken,add=[0,0,0,0];
-  if(G.mode==='koz')for(let p=0;p<4;p++)add[p]=t[p]>=G.bids[p]?G.bids[p]*10+t[p]-G.bids[p]:-G.bids[p]*10;
-  else if(G.mode!=='esli')for(let p=0;p<4;p++)add[p]=p!==G.bidder?t[p]*10:t[p]>=G.bid?t[p]*10:-G.bid*10;
-  else{const team=p=>t[p]+t[(p+2)%4],bt=G.bidder%2;
-    for(let p=0;p<4;p++)add[p]=p%2!==bt?team(p)*10:team(p)>=G.bid?team(p)*10:-G.bid*10;}
-  add.forEach((a,p)=>G.scores[p]+=a);
-  return add;}
-
-// ---- istatistik: mod başına; söz yalnızca senin verdiğin söz ----
-const STAT='batak-stat',loadStat=()=>{try{return JSON.parse(localStorage.getItem(STAT))||{};}catch{return {};}};
-function addStat(last){const all=loadStat(),s=all[G.mode]={oyun:0,galip:0,soz:0,tutan:0,rekor:null,...all[G.mode]};
-  if(G.mode==='koz'||G.bidder===0){s.soz++;if(G.hist.at(-1).add[0]>0)s.tutan++;}
-  if(last){s.oyun++;if(G.scores[0]===Math.max(...G.scores))s.galip++;if(!s.rekor||G.scores[0]>s.rekor[0])s.rekor=[G.scores[0],G.total];}
-  try{localStorage.setItem(STAT,JSON.stringify(all));}catch{}}
-function showStat(){const all=loadStat(),yuz=(a,b)=>b?`%${Math.round(a/b*100)}<small>${a}/${b}</small>`:'-',ms=Object.keys(MODES).filter(m=>all[m]);
-  $('statBox').innerHTML=ms.length?'<table class="tbl"><tr><th>Mod</th><th>Oyun</th><th>Kazanma</th><th>Tutan söz</th><th>Rekor</th></tr>'+ms.map(m=>{const s=all[m];
-    return `<tr><td>${MODES[m].split(' (')[0]}</td><td>${s.oyun}</td><td>${yuz(s.galip,s.oyun)}</td><td>${yuz(s.tutan,s.soz)}</td><td>${s.rekor?`${s.rekor[0]}<small>${s.rekor[1]} elde</small>`:'-'}</td></tr>`;}).join('')+'</table><button id="statDel">Sıfırla</button>':'Henüz oynanmış el yok.';
-  const d=$('statDel');if(d)d.onclick=()=>{if(confirm('İstatistiklerin silinecek, geri alınamaz. Silinsin mi?')){try{localStorage.removeItem(STAT);}catch{}showStat();}};}
-
-// ---- rozetler ----
-const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],
-  temiz:['✨','Eksisiz','Hiç eksi yazmadan bir oyun kazan'],seri:['🔥','Sözünün eri','5 sözünü üst üste tut'],sekiz:['🎯','Büyük söz','8 veya daha büyük bir sözü tut'],
-  tam:['📏','Tam isabet','Koz Maça\'da 3 veya daha büyük sözünü tam tuttur'],hepsi:['👑','Hepsi benim','Bir elde bütün elleri al'],gomme:['🕳️','Gömücü','Gömmeli\'de ihaleyi alıp sözünü tut'],
-  gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
-const loadRz=()=>{try{return {al:{},seri:0,gun:0,...JSON.parse(localStorage.getItem('batak-rozet'))};}catch{return {al:{},seri:0,gun:0};}};
-function addRozet(last){const z=loadRz(),e=G.hist.at(-1),soz=G.mode==='koz'||G.bidder===0,tut=soz&&e.add[0]>0,win=last&&!G.gun&&G.scores[0]===Math.max(...G.scores);
-  if(soz)z.seri=tut?z.seri+1:0;if(G.gun)z.gun++;
-  const ol={ilk:last&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',temiz:win&&G.hist.every(x=>x.add[0]>=0),seri:z.seri>=5,sekiz:tut&&e.bids[0]>=8,
-    tam:G.mode==='koz'&&e.bids[0]>=3&&e.taken[0]===e.bids[0],hepsi:e.taken[1]+e.taken[2]+e.taken[3]===0,gomme:G.mode==='gomme'&&tut,gun:z.gun>=7};
-  const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=dayKey());
-  try{localStorage.setItem('batak-rozet',JSON.stringify(z));}catch{}return yeni;}
-function showRozet(){const al=loadRz().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>al[k]).length}/${ks.length})`;
-  $('rozetBox').innerHTML=ks.map(k=>`<li class="${al[k]?'var':''}">${al[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
-
-// ---- günün eli: tarih tohum olur, botlar rastgele oynamaz; aynı gün herkes aynı eli oynar ----
-const loadGun=()=>{try{const g=JSON.parse(localStorage.getItem('batak-gun'));return g?.d===dayKey()?g:null;}catch{return null;}};
-function showGun(){const g=loadGun();$('gun').innerHTML=`<b>📅 Günün Eli · ${dayText(dayKey())}</b>`+(g?`Bugün ${+g.puan} puan aldın: ${+g.soz} dedin, ${+g.aldi} aldın. Paylaşmak için dokun.`:'Bugün herkese aynı kartlar gelir. Koz Maça, tek el.');}
-function shareGun(g){const t=`♠ Batak Günün Eli, ${dayText(g.d)}\n${g.soz} dedim, ${g.aldi} aldım: ${g.puan} puan\nAynı kartlarla sen kaç yaparsın?\n${location.href.split(/[?#]/)[0]}`;
-  paylas(t);}
-
-// El sonu puan tablosu; son elde kazananı ilan eder
-function showTable(last,yeni=[],puan=''){const N=names(),o=$('over');
-  let h='<tr><th>El</th>'+N.map(n=>`<th>${n}</th>`).join('')+'</tr>';
-  G.hist.forEach((r,i)=>{h+=`<tr><td>${i+1}</td>`+r.add.map((a,p)=>
-    `<td class="${a<0?'neg':'pos'}">${a>0?'+':''}${a}<small>söz ${r.bids[p]??'-'} · aldı ${r.taken[p]}</small></td>`).join('')+'</tr>';});
-  $('tbl').innerHTML=h+'<tr class="tot"><td>Toplam</td>'+G.scores.map(s=>`<td>${s}</td>`).join('')+'</tr>';
-  let title=`El ${G.hand}/${G.total} bitti`;
-  if(last){const best=Math.max(...G.scores),ws=[0,1,2,3].filter(p=>G.scores[p]===best),me=ws.includes(0);
-    title=me?(G.mode==='esli'?'🏆 Takımınız kazandı!':'🏆 Kazandın!'):`${ws.map(p=>N[p]).join(' & ')} kazandı`;sfx(me?'end':'fail');}
-  if(G.gun)title=`Günün Eli: ${G.scores[0]} puan`;
-  $('yeniRozet').textContent=[yeni.length?'Yeni rozet: '+yeni.map(k=>ROZET[k][0]+' '+ROZET[k][1]).join(', '):'',puan].filter(x=>x).join('\n');
-  o.querySelector('h2').textContent=title;
-  o.querySelector('.btns').innerHTML=(G.gun?'<button data-v="s">Paylaş</button>':last?'<button data-v="y">Yeni Oyun</button>':'<button data-v="n">Sonraki El</button>')+'<button data-v="m">Ana Sayfa</button>';
-  o.hidden=false;focusKb('#over .btns button');
-  return new Promise(res=>o.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='s')return shareGun(loadGun()||G.gunSon);o.hidden=true;res(b.dataset.v);}));}
-
-async function game(res,gun=null){$('homeBtn').hidden=false;if(!res){G.gun=gun;if(gun)G.dealer=3;G.names=pickNames(gun?rng(gun+'isim'):undefined);G.total=gun?1:+OPT.len;G.hist=[];G.scores=[0,0,0,0];clearSave();}
-  if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{for(const p of [1,2,3]){await bekle(1500);await yukle(sesi(p));}})(); // dağıtım sürerken değil, sırayla
-  for(G.hand=res?res.hand:1;G.hand<=G.total;G.hand++){
-    const add=await round(res&&res.phase!=='next'?res:null);res=null;
-    G.hist.push({bids:[...G.bids],taken:[...G.taken],add});
-    const last=G.hand===G.total;
-    if(G.gun){G.gunSon={d:G.gun,soz:G.bids[0],aldi:G.taken[0],puan:add[0]};try{localStorage.setItem('batak-gun',JSON.stringify(G.gunSon));}catch{}}else addStat(last); // tek ellik oyun istatistiği bozmasın
-    const yeni=addRozet(last),puan=kazan(last,G.scores[0]===Math.max(...G.scores),{4:.5,12:1.5}[G.total]||1,G.gun,yeni.length);if(last)clearSave();else saveGame({phase:'next',hand:G.hand+1}); // eller arasında: sonraki el yeni dağıtımla başlar
-    const v=await showTable(last,yeni,puan);
-    if(v==='m')return start();
-    if(v==='y')return game();}}
-function start(){G.gun=null;showStat();showRozet();showGun();G.scores=[0,0,0,0];G.mode=null;G.trump=null;G.last=null;
-  ['homeBtn','lastBtn','hintBtn','lastPop'].forEach(id=>$(id).hidden=true);
-  const s=loadGame(),rb=$('resume');rb.hidden=!s;
-  if(s)rb.innerHTML=`▶ Devam Et<small>${MODES[s.mode]} · El ${s.hand}/${s.total} · Puanın ${s.scores[0]}</small>`;G.hands=[[],[],[],[]];G.trick=[];render();$('over').hidden=true;$('intro').hidden=false;}
-const devam=s=>{Object.assign(G,{mode:s.mode,gun:s.gun||null,names:s.names?.length===3&&s.names.every(n=>NAMES.includes(n))?s.names:pickNames(),total:s.total,scores:s.scores,hist:s.hist||[],dealer:s.dealer});$('intro').hidden=true;game(s);};
-$('resume').onclick=()=>{const s=loadGame();s?devam(s):start();};
-$('gun').onclick=()=>{const g=loadGun();if(g)return shareGun(g);
-  G.gun=dayKey();const s=loadGame();if(s?.gun===G.gun)return devam(s);
-  $('intro').hidden=true;G.mode='koz';game(null,G.gun);};
-document.querySelectorAll('.mode[data-v]').forEach(b=>b.onclick=()=>{if(loadGame()&&!confirm('Kayıtlı oyunun silinecek. Yeni oyun başlasın mı?'))return;
-  $('intro').hidden=true;G.mode=b.dataset.v;game();});
-
-// ---- uygulama gibi kurma ve internetsiz açılma (sw.js); dosya diskten açılınca çalışmaz, oyun yine oynanır ----
+$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};
 if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('kur').hidden=true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('kurBtn');b.hidden=false;b.onclick=()=>{b.hidden=true;e.prompt();};});
 addEventListener('appinstalled',()=>$('kur').hidden=true);
-
-// ---- kendi kendine test (konsolda hata yoksa kurallar sağlam) ----
-(function selfTest(){const C=(s,r)=>({s,r});const tr=[{p:1,c:C(1,10)}];
-  let o=legal([C(1,5),C(1,12),C(0,3)],tr,0,false);console.assert(o.length===1&&o[0].r===12,'renge uy + yükselt');
-  o=legal([C(2,5),C(0,3)],tr,0,false);console.assert(o.length===1&&o[0].s===0,'renk yoksa koz');
-  console.assert(legal([C(0,14),C(1,2)],[],0,false).length===1,'koz açılmadan kozla başlanmaz');
-  console.assert(winner([{p:0,c:C(1,14)},{p:1,c:C(0,2)}],0).p===1,'koz alır');
-  G.mode='esli';G.taken=[3,1,4,5];G.bidder=0;G.bid=7;const a=score();console.assert(a[0]===70&&a[2]===70&&a[1]===60,'eşli puan');
-  G.mode='gomme';G.taken=[5,3,1,3];G.bidder=0;G.bid=5;console.assert(score().join()==='50,30,10,30','gömmeli puanı ihaleli gibi');G.taken=[4,3,2,3];console.assert(score()[0]===-50,'gömmelide batan');
-  G.mode='koz';G.taken=[5,2,1,5];G.bids=[3,3,1,5];console.assert(score().join()==='32,-30,10,50','koz maça puan');
-  console.assert(showOrder([C(1,5),C(2,9),C(0,3),C(1,8)]).map(c=>c.s+'-'+c.r).join()==='1-8,1-5,0-3,2-9','renkler dönüşümlü');
-  console.assert(cardKey(deck(rng('2026-12-23'))[0])===cardKey(deck(rng('2026-12-23'))[0])&&deck(rng('a')).map(cardKey).join()!==deck(rng('b')).map(cardKey).join(),'günün eli hep aynı');
-  // bot: son oyuncu en ucuz kazananı oynar; eşi kesin alıyorsa küçük atar
-  Object.assign(G,{mode:'ihale',trump:0,played:[],void:[0,1,2,3].map(()=>[0,0,0,0])});
-  G.trick=[{p:0,c:C(1,10)},{p:1,c:C(1,3)},{p:2,c:C(1,4)}];G.hands[3]=[C(1,11),C(1,14),C(2,2)];
-  console.assert(botPlay(3,legal(G.hands[3],G.trick,0,false)).r===11,'ucuz kazanan');
-  G.mode='esli';G.trick=[{p:0,c:C(2,14)},{p:1,c:C(1,14)}];G.hands[2]=[C(3,13),C(3,2)];
-  console.assert(botPlay(2,G.hands[2]).r===2,'eş alırken küçük at');
-  G.mode='ihale';G.bidder=1;console.assert(botPlay(2,G.hands[2]).r===2,'ihalede ihaleye karşı olan dost');G.bidder=null;
-  G.trick=[];G.hands[3]=[];G.hands[2]=[];
-  G.mode=null;G.scores=[0,0,0,0];G.taken=[0,0,0,0];G.bids=[null,null,null,null];G.bidder=null;G.bid=null;})();
-start();
 </script>
 </body>
 </html>

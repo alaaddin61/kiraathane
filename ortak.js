@@ -1,5 +1,5 @@
 // Batak ve Pişti'nin ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, pisti.html ve sw.js içindeki "ortak.js?5" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, batak.html, pisti.html ve sw.js içindeki "ortak.js?6" sayısı artırılır, yoksa telefon eskisini kullanır.
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>
@@ -168,7 +168,7 @@ document.querySelectorAll('.ornek').forEach(e=>{e.setAttribute('role','img');con
     ad.push(b+': '+k.split(' ').map(x=>{const [s,r]=x.split('-').map(y=>parseInt(y)),el=cardEl({s,r});if(x.endsWith('*'))el.classList.add('iyi');d.append(el);return SN[s]+' '+(RN[r]||r);}).join(', '));e.append(d);});
   e.setAttribute('aria-label',ad.join('. '));});
 document.querySelectorAll('.nasilAc').forEach(b=>b.onclick=()=>{$('ayar').close();document.querySelectorAll('#nasil details').forEach(d=>d.open=d.dataset.m===G.mode);$('nasil').showModal();$('nasil').scrollTop=0;});
-$('nasil').onclick=e=>{if(e.target===$('nasil'))$('nasil').close();};
+if($('nasil'))$('nasil').onclick=e=>{if(e.target===$('nasil'))$('nasil').close();};
 function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',OPT[s.dataset.k]===b.dataset.v)));
   const css=(k,v)=>document.documentElement.style.setProperty(k,v);css('--spd',SPD[OPT.spd]);
   FELT[OPT.felt].slice(0,4).forEach((c,i)=>css('--felt'+['0','','2','3'][i],c));css('--doku',doku(OPT.felt));css('--back',arka(OPT.back));
