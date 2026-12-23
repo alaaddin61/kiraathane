@@ -1,5 +1,5 @@
-// Batak ve Pişti'nin ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, batak.html, pisti.html ve sw.js içindeki "ortak.js?6" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Oyunların ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
+// Değişince index.html, batak.html, pisti.html, blof.html ve sw.js içindeki "ortak.js?7" sayısı artırılır, yoksa telefon eskisini kullanır.
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>
@@ -50,7 +50,7 @@ Object.assign(BACK,{
 const arka=v=>BACK[v].length>6?BACK[v]:BACKCSS.replaceAll('8f1d2c',BACK[v]);
 const AD={felt:{yesil:'Yeşil',mavi:'Mavi',bordo:'Bordo',gri:'Gri',gece:'Gece',ahsap:'Ahşap',mor:'Kadife'},back:{kirmizi:'Kırmızı',mavi:'Mavi',yesil:'Yeşil',siyah:'Altın',cini:'Çini',kilim:'Kilim'}};
 
-// ---- seviye: Batak ve Pişti aynı puana yazar, ödüller yalnızca görünüşü değiştirir ----
+// ---- seviye: bütün oyunlar aynı puana yazar, ödüller yalnızca görünüşü değiştirir ----
 const SON=20,ESIK=s=>25*s*(s-1),sevNo=n=>{let s=1;while(s<SON&&n>=ESIK(s+1))s++;return s;}; // 2. seviye 50, 5. 500, 10. 2250, 20. 9500 puan
 const UNVAN=[[16,'Kahvenin Kralı'],[10,'Usta'],[5,'Kalfa'],[1,'Çırak']],unvan=s=>UNVAN.find(u=>s>=u[0])[1];
 const ODUL=[[2,'felt','gece'],[4,'back','siyah'],[6,'felt','ahsap'],[8,'back','cini'],[11,'felt','mor'],[14,'back','kilim']],odulAd=o=>AD[o[1]][o[2]]+(o[1]==='felt'?' masa':' kart arkası');
@@ -103,7 +103,7 @@ function sfx(k,n=13){if(muted||!sesAc())return;const t=AC.currentTime,v=SPD[OPT.
 const muteBtn=$('mute');muteBtn.textContent=muted?'🔇':'🔊';
 // bot lafları hazır kayıt (sesler/, Supertonic 3 ile üretildi): e = erkek, k = kadın, her dosyada LAF'taki sırayla 18 laf
 // LAF değişirse kayıtlar da yeniden üretilmeli. Değerler: [başlangıç, süre] saniye
-const YER={"e0":[[0.2,0.72],[1.17,0.51],[1.93,0.92],[3.1,0.65],[4.01,0.93],[5.19,1.03],[6.47,0.88],[7.61,0.99],[8.85,0.83],[9.93,1.01],[11.19,0.78],[12.22,0.76],[13.22,0.97],[14.45,1.26],[15.96,1.12],[17.33,0.83],[18.41,0.91],[19.57,0.85]],"e1":[[0.2,0.71],[1.16,0.56],[1.97,0.85],[3.07,0.56],[3.88,0.83],[4.96,0.95],[6.16,0.69],[7.1,0.95],[8.29,0.72],[9.26,0.86],[10.38,0.65],[11.27,0.71],[12.24,0.82],[13.31,1.22],[14.78,1.04],[16.07,1.07],[17.39,0.84],[18.49,0.8]],"e2":[[0.2,0.64],[1.09,0.53],[1.88,0.73],[2.86,0.67],[3.78,0.89],[4.92,0.91],[6.08,0.79],[7.12,0.8],[8.17,0.74],[9.16,0.92],[10.33,0.62],[11.2,0.72],[12.18,0.84],[13.27,1.16],[14.68,1.03],[15.97,0.99],[17.2,0.74],[18.19,0.77]],"k0":[[0.2,0.74],[1.19,0.58],[2.01,0.81],[3.07,0.68],[4.0,0.74],[4.98,0.89],[6.12,0.87],[7.24,0.98],[8.47,0.84],[9.56,0.97],[10.79,0.7],[11.73,0.78],[12.76,0.83],[13.84,1.35],[15.44,1.08],[16.77,0.99],[18.01,0.81],[19.07,0.88]],"k1":[[0.2,0.65],[1.1,0.52],[1.87,0.84],[2.97,0.59],[3.8,0.84],[4.89,0.91],[6.05,0.78],[7.07,0.87],[8.2,0.72],[9.16,0.92],[10.33,0.66],[11.24,0.69],[12.17,0.78],[13.21,1.17],[14.63,1.04],[15.92,0.84],[17.01,0.74],[18.0,0.89]],"k2":[[0.2,0.76],[1.21,0.63],[2.09,0.81],[3.14,0.58],[3.98,0.93],[5.15,0.83],[6.23,0.85],[7.33,1.01],[8.59,0.85],[9.69,1.03],[10.96,0.62],[11.83,0.81],[12.9,0.77],[13.92,1.13],[15.3,1.0],[16.55,0.95],[17.75,0.87],[18.87,0.88]]};
+const YER={"e0":[[0.2,0.72],[1.17,0.51],[1.93,0.92],[3.1,0.65],[4.01,0.93],[5.19,1.03],[6.47,0.88],[7.61,0.99],[8.85,0.83],[9.93,1.01],[11.19,0.78],[12.22,0.76],[13.22,0.97],[14.45,1.26],[15.96,1.12],[17.33,0.83],[18.41,0.91],[19.57,0.85]],"e1":[[0.2,0.71],[1.16,0.56],[1.97,0.85],[3.07,0.56],[3.88,0.83],[4.96,0.95],[6.16,0.69],[7.1,0.95],[8.29,0.72],[9.26,0.86],[10.38,0.65],[11.27,0.71],[12.24,0.82],[13.31,1.22],[14.78,1.04],[16.07,1.07],[17.39,0.84],[18.49,0.8]],"e2":[[0.2,0.64],[1.09,0.53],[1.88,0.73],[2.86,0.67],[3.78,0.89],[4.92,0.91],[6.08,0.79],[7.12,0.8],[8.17,0.74],[9.16,0.92],[10.33,0.62],[11.2,0.72],[12.18,0.84],[13.27,1.16],[14.68,1.03],[15.97,0.99],[17.2,0.74],[18.19,0.77]],"k0":[[0.2,0.74],[1.19,0.58],[2.01,0.81],[3.07,0.68],[4.0,0.74],[4.98,0.89],[6.12,0.87],[7.24,0.98],[8.47,0.84],[9.56,0.97],[10.79,0.7],[11.73,0.78],[12.76,0.83],[13.84,1.35],[15.44,1.08],[16.77,0.99],[18.01,0.81],[19.07,0.88]],"k1":[[0.2,0.65],[1.1,0.52],[1.87,0.84],[2.97,0.59],[3.8,0.84],[4.89,0.91],[6.05,0.78],[7.07,0.87],[8.2,0.72],[9.16,0.92],[10.33,0.66],[11.24,0.69],[12.17,0.78],[13.21,1.17],[14.63,1.04],[15.92,0.84],[17.01,0.74],[18.0,0.89]],"k2":[[0.2,0.76],[1.21,0.63],[2.09,0.81],[3.14,0.58],[3.98,0.93],[5.15,0.83],[6.23,0.85],[7.33,1.01],[8.59,0.85],[9.69,1.03],[10.96,0.62],[11.83,0.81],[12.9,0.77],[13.92,1.13],[15.3,1.0],[16.55,0.95],[17.75,0.87],[18.87,0.88]],"b-e0":[[0.2,1.18],[1.63,1.17],[3.05,1.34],[4.64,1.13],[6.02,1.19],[7.46,1.2],[8.91,1.36],[10.52,0.98],[11.75,1.14],[13.14,1.39]],"b-e1":[[0.2,1.04],[1.49,1.13],[2.87,1.02],[4.14,1.13],[5.52,1.03],[6.79,1.11],[8.15,1.28],[9.68,0.92],[10.84,1.21],[12.3,1.38]],"b-e2":[[0.2,1.08],[1.53,1.05],[2.83,1.03],[4.1,1.06],[5.42,0.99],[6.66,1.02],[7.93,1.15],[9.34,0.99],[10.58,1.1],[11.92,1.26]],"b-k0":[[0.2,1.11],[1.56,1.11],[2.92,1.22],[4.39,1.14],[5.78,1.02],[7.05,1.08],[8.37,1.27],[9.9,0.96],[11.1,1.25],[12.61,1.24]],"b-k1":[[0.2,1.06],[1.51,1.19],[2.95,1.16],[4.36,1.01],[5.62,1.05],[6.91,1.0],[8.16,1.07],[9.48,0.84],[10.58,1.18],[12.01,1.22]],"b-k2":[[0.2,1.1],[1.55,1.19],[2.99,1.18],[4.42,1.24],[5.91,1.16],[7.32,1.09],[8.66,1.25],[10.17,0.98],[11.4,1.15],[12.8,1.19]]};
 Object.assign(YER,{"p-e0":[[0.2,0.96],[1.41,1.06],[2.72,1.22],[4.18,1.14],[5.58,1.35],[7.18,1.23],[8.66,0.98],[9.89,1.35],[11.49,1.18]],"p-e1":[[0.2,0.93],[1.38,0.97],[2.6,1.12],[3.97,1.1],[5.32,1.2],[6.77,1.25],[8.27,1.01],[9.53,1.21],[10.99,1.07]],"p-e2":[[0.2,0.92],[1.37,0.85],[2.46,1.1],[3.81,1.05],[5.11,1.21],[6.57,1.15],[7.97,0.97],[9.19,1.14],[10.58,0.99]],"p-k0":[[0.2,1.01],[1.46,1.04],[2.75,1.17],[4.17,1.25],[5.66,1.29],[7.2,1.29],[8.74,0.93],[9.92,1.39],[11.56,1.15]],"p-k1":[[0.2,0.93],[1.38,0.91],[2.54,1.03],[3.82,1.1],[5.16,1.22],[6.63,1.14],[8.02,0.93],[9.2,1.12],[10.57,0.99]],"p-k2":[[0.2,0.97],[1.42,0.96],[2.62,1.08],[3.96,1.24],[5.45,1.27],[6.97,1.27],[8.48,0.94],[9.67,1.35],[11.26,0.96]]}); // Pişti lafları (LAFP), ayrı dosyalarda
 const KADIN=['Ayşe','Derya','Elif','Fatma','Leyla','Nazlı','Selin','Zeynep'];
 const KSUR='.mp3?4'; // kayıtlar değişince sayı artar, yoksa telefon eski sesi çalar
@@ -111,8 +111,8 @@ const KON={};let konusan=null;
 // masadaki üç bot hep farklı ses alır: aynı cinsiyettekiler sırayla 0, 1, 2
 const sesi=p=>{const k=n=>KADIN.includes(n),ad=G.names[p-1];return (k(ad)?'k':'e')+G.names.slice(0,p-1).filter(n=>k(n)===k(ad)).length;};
 const yukle=v=>KON[v]??=fetch('sesler/'+v+KSUR).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>AC.decodeAudioData(b)).catch(()=>{delete KON[v];}); // inmezse yazı yeter
-async function oku(p,t){if(muted||!sesAc())return;const pl=Object.values(LAFP).flat().includes(t),v=(pl?'p-':'')+sesi(p),t0=Date.now(),b=await yukle(v);
-  if(!b||muted||Date.now()-t0>1500)return;const [bas,sure]=YER[v][Object.values(pl?LAFP:LAF).flat().indexOf(t)];
+async function oku(p,t){if(muted||!sesAc())return;const on=Object.keys(LAFLAR).find(x=>Object.values(LAFLAR[x]).flat().includes(t)),v=on+sesi(p),t0=Date.now(),b=await yukle(v);
+  if(!b||muted||Date.now()-t0>1500)return;const [bas,sure]=YER[v][Object.values(LAFLAR[on]).flat().indexOf(t)];
   konusan=AC.createBufferSource();konusan.buffer=b;konusan.connect(AC.destination);konusan.start(0,bas-.04,sure+.12);}
 muteBtn.onclick=()=>{muted=!muted;if(muted)konusan?.stop();muteBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('batak-mute',muted?'1':'0');}catch{}};
 
@@ -127,8 +127,10 @@ function deck(rnd=Math.random){const d=[];for(let s=0;s<4;s++)for(let r=2;r<=14;
 const LAF={cak:['Koz bende!','Çaktım!','Kozum vardı.'],aldim:['Bu el benim.','Alırım ben bunu.','Var bir bildiğim.'],aferin:['Güzel oynadın.','Bunu beklemiyordum.','Çok iyi attın.'],
   es:['Helal olsun eşim.','Böyle devam!','Güzel aldın.'],battin:['Bu elde battın.','O söz tutmaz artık.','Fazla söz verdin.'],battim:['Eyvah, battım.','Olmadı bu el.','Hesap tutmadı.']};
 const LAFP={yaptim:['Ben pişti yaptım.','Buna pişti derler.','İşte pişti böyle olur.'],yedim:['Bana pişti yaptın ya.','Nereden buldun o kartı?','O pişti canımı yaktı.'],topla:['Hepsini topladım.','Yerdekiler benim oldu.'],vale:['Vale işe yaradı.']}; // yalnız Pişti
+const LAFB={blof:['Hiç inanmadım buna.','Aç bakalım kartları.','Yalan söylüyorsun sen.'],yakala:['Yakaladım seni işte!'],dogru:['Doğru söylemiştim ben.','Bana güvenmiyor musun?'],yandim:['Eyvah, yakalandım yine.','Bu sefer tutmadı.'],az:['Az kaldı, bitiriyorum.'],bitti:['Bu kartlar benden gitti.']};
+const LAFLAR={'':LAF,'p-':LAFP,'b-':LAFB}; // önek: ses dosyasının adı
 function say(p,k,olasilik=.4){if(!p||OPT.laf==='kapali'||Math.random()>olasilik||Date.now()-(G.sayAt||0)<Math.max(3500,4000*SPD[OPT.spd]))return; // laf yarıda kesilmesin
-  G.sayAt=Date.now();const el=document.createElement('div');el.className='laf';el.setAttribute('aria-hidden','true');const l=LAF[k]||LAFP[k];el.textContent=l[Math.random()*l.length|0];
+  G.sayAt=Date.now();const el=document.createElement('div');el.className='laf';el.setAttribute('aria-hidden','true');const l=LAF[k]||LAFP[k]||LAFB[k];el.textContent=l[Math.random()*l.length|0];
   oku(p,el.textContent);$('s'+p).appendChild(el);sleep(2400).then(()=>el.remove());}
 
 // ---- günün eli ----
@@ -176,9 +178,9 @@ function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelector
   try{localStorage.setItem('batak-opt',JSON.stringify(OPT));}catch{}}
 document.querySelectorAll('.seg button').forEach(b=>b.type='button');
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;OPT[s.dataset.k]=b.dataset.v;syncOpts();render();});
-$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Batak ve Pişti aynı seviyeye yazar.</p><ul class="odul"></ul><p>Telefon değiştirirken ya da uygulamayı yeniden kurarken ilerlemeni kodla taşıyabilirsin.</p><button id="kodAl">Kodu kopyala</button><button id="kodVer">Kod yapıştır</button></details>`);
+$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Bütün oyunlar aynı seviyeye yazar.</p><ul class="odul"></ul><p>Telefon değiştirirken ya da uygulamayı yeniden kurarken ilerlemeni kodla taşıyabilirsin.</p><button id="kodAl">Kodu kopyala</button><button id="kodVer">Kod yapıştır</button></details>`);
 // ilerlemeyi taşıma: yarım kalan oyun dışında saklananlar tek satır koda çevrilir
-const TASI=['oyun-puan','batak-stat','batak-rozet','batak-gun','pisti-stat','pisti-rozet','pisti-gun','batak-opt'];
+const TASI=['oyun-puan','batak-stat','batak-rozet','batak-gun','pisti-stat','pisti-rozet','pisti-gun','blof-stat','blof-rozet','blof-gun','batak-opt'];
 $('kodAl').onclick=async()=>{const v={};for(const k of TASI)try{const x=JSON.parse(localStorage.getItem(k));if(x!==null)v[k]=x;}catch{}
   const t=btoa(JSON.stringify(v));try{await navigator.clipboard.writeText(t);alert('Kod kopyalandı. Yeni yerde "Kod yapıştır"a basıp yapıştır.');}catch{prompt('Kodu buradan kopyala:',t);}};
 $('kodVer').onclick=()=>{const t=prompt('Kopyaladığın kodu yapıştır:');if(!t)return;let v;
@@ -194,8 +196,8 @@ const bekle=ms=>new Promise(r=>setTimeout(r,ms));
   for(const s of [0,1,2,3])for(const r of [11,12,13]){const m=new Image();m.src=`kartlar/${s}${r}.svg`;await m.decode().catch(()=>{});await bekle(60);}
   if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
   await bekle(1500);await navigator.serviceWorker.register('sw.js').catch(()=>{});await navigator.serviceWorker.ready;
-  const pisti=/pisti/.test(location.pathname); // Pişti sesleri Batak sayfasında inmez
-  for(const v of Object.keys(YER).filter(v=>pisti||v[1]!=='-').sort((a,b)=>(b[1]==='-')-(a[1]==='-'))){await bekle(2000);if(!await caches.match('sesler/'+v+KSUR))await fetch('sesler/'+v+KSUR).then(r=>r.blob()).catch(()=>{});}
+  const oz=/pisti/.test(location.pathname)?'p-':/blof/.test(location.pathname)?'b-':''; // her sayfada yalnızca o oyunun sesleri iner, sonra Batak'ınkiler
+  for(const v of Object.keys(YER).filter(v=>v[1]!=='-'||oz&&v.startsWith(oz)).sort((a,b)=>(b[1]==='-')-(a[1]==='-'))){await bekle(2000);if(!await caches.match('sesler/'+v+KSUR))await fetch('sesler/'+v+KSUR).then(r=>r.blob()).catch(()=>{});}
 })();
 
 // ana ekrandan açılan uygulama günlerce bellekte kalabiliyor: ana sayfadayken geri dönülünce yeni sürüm alınır

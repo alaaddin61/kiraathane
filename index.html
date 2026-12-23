@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
 <title>Kıraathane</title>
-<meta name="description" content="Bilgisayara karşı Türk kart oyunları: Batak ve Pişti">
+<meta name="description" content="Bilgisayara karşı Türk kart oyunları: Batak, Pişti ve Blöf">
 <!-- WhatsApp ve benzeri yerlerde bağlantı önizlemesi -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Kıraathane: Batak ve Pişti">
+<meta property="og:title" content="Kıraathane: Batak, Pişti ve Blöf">
 <meta property="og:description" content="Bilgisayara karşı kart oyunları. Kurulum yok, bağlantıya dokununca açılıyor.">
 <meta property="og:url" content="https://alaaddin61.github.io/kiraathane/">
 <meta property="og:image" content="https://alaaddin61.github.io/kiraathane/onizleme.jpg">
@@ -26,6 +26,7 @@
 #intro h1{font-size:clamp(40px,11vw,80px)}
 a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
 .mini{--w:46px;display:flex;flex:none;width:78px;padding:4px 0}.mini .c{margin:0;rotate:-7deg}.mini .c+.c{margin-left:-20px;rotate:8deg}
+.arka{background:var(--back) center/100% 100%}
 .mode small{display:block;margin-top:6px;color:var(--gold)}
 </style>
 </head>
@@ -38,6 +39,7 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
   <div class="modes">
     <a class="mode" href="batak.html"><span class="mini" data-k="0-14 1-13"></span><span><b>Batak</b>Kaç el alacağını söyle, sözünü tut. İhaleli, Koz Maça, Eşli, Gömmeli.<small id="batakD"></small></span></a>
     <a class="mode" href="pisti.html"><span class="mini" data-k="2-7 3-7"></span><span><b>Pişti</b>Yerdeki kartın aynısını at, hepsini topla. İkili veya eşli.<small id="pistiD"></small></span></a>
+    <a class="mode" href="blof.html"><span class="mini"><i class="c arka"></i><i class="c arka"></i></span><span><b>Blöf</b>Kartı kapalı at, ne olduğunu söyle. Yalanı yakalayan kazanır.<small id="blofD"></small></span></a>
   </div>
   <details id="kur">
     <summary>Telefona uygulama gibi kur</summary>
@@ -60,13 +62,13 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
     <button>Tamam</button>
 </form></dialog>
-<script src="ortak.js?6"></script>
+<script src="ortak.js?7"></script>
 <script>
 // Oyun seçme ekranı. Yeni oyun eklenince: yukarıya bir <a class="mode">, aşağıdaki listeye kayıt adı, sw.js'e dosya adı.
 const render=()=>{}; // ortak.js ayar değişince masayı çizdirir, burada masa yok
-document.querySelectorAll('.mini').forEach(m=>m.dataset.k.split(' ').forEach(k=>{const [s,r]=k.split('-').map(Number);m.append(cardEl({s,r}));}));
+document.querySelectorAll('.mini[data-k]').forEach(m=>m.dataset.k.split(' ').forEach(k=>{const [s,r]=k.split('-').map(Number);m.append(cardEl({s,r}));}));
 const oku2=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
-for(const o of ['batak','pisti'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
+for(const o of ['batak','pisti','blof'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();}); // geri tuşuyla dönünce seviye ve yarım oyun yenilensin
 $('ayarBtn').onclick=()=>$('ayar').showModal();
 $('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};

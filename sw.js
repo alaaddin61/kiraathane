@@ -1,6 +1,6 @@
 // Sayfa: önce internet (yeni sürüm hemen gelsin), 3 saniyede gelmezse ya da bağlantı yoksa saklanan kopya.
 // Ses ve kart dosyaları: saklanan kopya varsa hiç indirilmez. Bot sesleri burada yok, sayfa onları sonra sırayla indirir.
-const C = 'kiraathane-1', FILES = ['./', 'batak.html', 'pisti.html', 'ortak.js?6', 'ortak.css?4', 'manifest.webmanifest', 'simge-192.png', 'sesler/kart.js',
+const C = 'kiraathane-1', FILES = ['./', 'batak.html', 'pisti.html', 'blof.html', 'ortak.js?7', 'ortak.css?4', 'manifest.webmanifest', 'simge-192.png', 'sesler/kart.js',
   ...[0, 1, 2, 3].flatMap(s => [11, 12, 13].map(r => `kartlar/${s}${r}.svg`))];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(async c => { for (const f of FILES) await c.add(f); }).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(a => Promise.all(a.filter(k => /^(batak|kiraathane)-/.test(k) && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));

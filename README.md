@@ -1,6 +1,6 @@
 <h1 align="center">♠ Kıraathane</h1>
 
-<p align="center">Bilgisayara karşı oynanan Türk kart oyunları: Batak ve Pişti. Kurulum yok, tarayıcıda açılır.</p>
+<p align="center">Bilgisayara karşı oynanan Türk kart oyunları: Batak, Pişti ve Blöf. Kurulum yok, tarayıcıda açılır.</p>
 
 <p align="center"><a href="https://alaaddin61.github.io/kiraathane/"><b>▶ Hemen oyna</b></a></p>
 
@@ -12,11 +12,12 @@
 
 - **Batak:** İhaleli, Koz Maça, Eşli ve Gömmeli modları
 - **Pişti:** ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
-- **Günün Eli:** iki oyunda da var; o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
-- **Seviyeler:** iki oyun aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
+- **Blöf:** kartı kapalı at, ne olduğunu söyle; yalanı yakalanan yerdeki bütün kartları alır. Kendi rozetleri ve sesli lafları var
+- **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
+- **Seviyeler:** bütün oyunlar aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
-- 4, 8 veya 12 ellik oyun
+- Batak'ta 4, 8 veya 12 ellik oyun
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır, kodla başka cihaza taşınır)
 - Telefona uygulama gibi kurulur, internetsiz de oynanır
 - Ayarlar: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz)
@@ -27,7 +28,7 @@
 
 ## Teknoloji
 
-Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
+Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html`, Blöf `blof.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
 Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0). Bot sesleri yapay, [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ile üretildi.
 
