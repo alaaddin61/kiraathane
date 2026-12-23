@@ -18,13 +18,13 @@
 - Ayarlar: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz)
 - İpucu ve son eli görme
 - Sayfa kapansa da kaldığın yerden devam
-- Ses efektleri; hareket azaltma ayarına uyum
+- Gerçek kart sesleri; hareket azaltma ayarına uyum
 
 ## Teknoloji
 
 Oyunun tamamı tek bir `index.html`: HTML, CSS ve JavaScript. `sw.js`, `manifest.webmanifest` ve simgeler yalnızca telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
-Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0).
+Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0).
 
 ---
 
