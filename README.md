@@ -15,7 +15,7 @@
 - 4, 8 veya 12 ellik oyun
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
 - Telefona uygulama gibi kurulur, internetsiz de oynanır
-- Görünüm seçenekleri: masa rengi, kart arkası, oyuncu isimleri
+- Görünüm seçenekleri: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz), oyuncu isimleri
 - İpucu ve son eli görme
 - Sayfa kapansa da kaldığın yerden devam
 - Ses efektleri; hareket azaltma ayarına uyum

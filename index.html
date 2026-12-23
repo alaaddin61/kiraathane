@@ -2,7 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Batak</title>
 <meta name="description" content="3 bilgisayara karşı klasik Türk kâğıt oyunu">
 <meta name="theme-color" content="#062417">
@@ -10,11 +12,13 @@
 <link rel="icon" href="simge-192.png">
 <link rel="apple-touch-icon" href="simge-192.png">
 <style>
-:root{--back:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 142%22%3E%3Cdefs%3E%3Cpattern id=%22l%22 width=%2210%22 height=%2210%22 patternUnits=%22userSpaceOnUse%22 patternTransform=%22rotate(45 50 71)%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%238f1d2c%22/%3E%3Cpath d=%22M0 0H10M0 0V10%22 stroke=%22%23e9c9a0%22 stroke-width=%221.1%22/%3E%3Ccircle cx=%225%22 cy=%225%22 r=%221.5%22 fill=%22%23e9c9a0%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22100%22 height=%22142%22 fill=%22%23fbf7ec%22/%3E%3Crect x=%226%22 y=%226%22 width=%2288%22 height=%22130%22 rx=%224%22 fill=%22url(%23l)%22 stroke=%22%238f1d2c%22 stroke-width=%222%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2280%22 height=%22122%22 rx=%222%22 fill=%22none%22 stroke=%22%23fbf7ec%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%238f1d2c%22 stroke=%22%23fbf7ec%22 stroke-width=%221.5%22%3E%3Ccircle cx=%2250%22 cy=%2271%22 r=%2220%22/%3E%3Cpath d=%22M50 53Q55 66 68 71Q55 76 50 89Q45 76 32 71Q45 66 50 53Z%22 fill=%22%23e9c9a0%22/%3E%3Ccircle cx=%2250%22 cy=%2271%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E");--w:clamp(58px,min(6.4vw,10.5vh),88px);--felt0:#1b7a4b;--felt:#0f5132;--felt2:#0a3521;--felt3:#062417;--ink:#f3f1e8;--card:#fffdf7;--red:#c0392b;--blk:#1d1d1d;--gold:#e7b84b}
+:root{--back:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 142%22%3E%3Cdefs%3E%3Cpattern id=%22l%22 width=%2210%22 height=%2210%22 patternUnits=%22userSpaceOnUse%22 patternTransform=%22rotate(45 50 71)%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%238f1d2c%22/%3E%3Cpath d=%22M0 0H10M0 0V10%22 stroke=%22%23e9c9a0%22 stroke-width=%221.1%22/%3E%3Ccircle cx=%225%22 cy=%225%22 r=%221.5%22 fill=%22%23e9c9a0%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22100%22 height=%22142%22 fill=%22%23fbf7ec%22/%3E%3Crect x=%226%22 y=%226%22 width=%2288%22 height=%22130%22 rx=%224%22 fill=%22url(%23l)%22 stroke=%22%238f1d2c%22 stroke-width=%222%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2280%22 height=%22122%22 rx=%222%22 fill=%22none%22 stroke=%22%23fbf7ec%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%238f1d2c%22 stroke=%22%23fbf7ec%22 stroke-width=%221.5%22%3E%3Ccircle cx=%2250%22 cy=%2271%22 r=%2220%22/%3E%3Cpath d=%22M50 53Q55 66 68 71Q55 76 50 89Q45 76 32 71Q45 66 50 53Z%22 fill=%22%23e9c9a0%22/%3E%3Ccircle cx=%2250%22 cy=%2271%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E");--w:clamp(50px,min(6.4vw,9.4vh),88px);--felt0:#1b7a4b;--felt:#0f5132;--felt2:#0a3521;--felt3:#062417;--ink:#f3f1e8;--card:#fffdf7;--red:#c0392b;--blk:#1d1d1d;--gold:#e7b84b}
 *{box-sizing:border-box}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html{background:var(--felt3)}
 body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 50% 45%,var(--felt0) 0,var(--felt) 45%,var(--felt3) 100%);color:var(--ink);min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 30% 30%,#ffffff06 0 1px,transparent 1px 3px)}
-#table{display:grid;grid-template-areas:"top top top" "left mid right" "bottom bottom bottom";grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;gap:8px;padding:12px 16px}
+#table{display:grid;grid-template-areas:"top top top" "left mid right" "bottom bottom bottom";grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;gap:8px;padding:calc(12px + var(--st)) 16px calc(12px + var(--sb))}
 .seat{text-align:center}
 #s0{grid-area:bottom}#s1{grid-area:right;align-self:center}#s2{grid-area:top}#s3{grid-area:left;align-self:center}
 #mid{grid-area:mid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -22,7 +26,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:re
 .name.turn{background:var(--gold);color:#222;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #e7b84b33}}
 .info{font-size:13px;opacity:.85}
-.hand{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px;padding-top:12px}
+.hand{display:flex;justify-content:center;flex-wrap:nowrap;margin-top:8px;padding-top:12px}
 .c{position:relative;isolation:isolate;flex:none;width:var(--w);height:calc(var(--w)*1.4);background:linear-gradient(150deg,#fff,#fdfcf8 60%,#f4f1e8);border-radius:calc(var(--w)*.07);color:#17171a;box-shadow:0 0 0 .5px #0005,inset 0 0 0 1px #fff9,0 1px 1px #0004,0 4px 9px #0005;margin-left:calc(var(--w)*-.36);user-select:none;transition:transform .15s,box-shadow .15s,filter .2s;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--w)*.25)}
 .c:first-child{margin-left:0}
 .c.red{color:#d4141c}
@@ -60,10 +64,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:re
 #status{font-size:14px;text-align:center}
 #msg{min-height:20px;color:var(--gold);font-weight:600;text-align:center}
 #panel{background:#0007;padding:10px 14px;border-radius:10px;text-align:center;max-width:440px}
-#panel:empty{display:none}
+#panel:empty,#trick:has(~ #panel:not(:empty)){display:none}
 button{background:var(--gold);color:#222;border:0;border-radius:6px;padding:7px 11px;margin:3px;font-weight:700;cursor:pointer;font-size:15px}
 button:focus-visible{outline:2px solid #fff}
-#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:16px;background:radial-gradient(circle at 50% 35%,var(--felt),var(--felt2));overflow:auto}
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb));background:radial-gradient(circle at 50% 35%,var(--felt),var(--felt2));overflow:auto}
 #intro[hidden]{display:none}
 #intro>*{flex-shrink:0}#kurBtn[hidden]{display:none}
 #intro h1{margin:0;font-size:clamp(48px,12vw,88px);letter-spacing:2px}
@@ -87,17 +91,17 @@ button:focus-visible{outline:2px solid #fff}
 .tbl small{display:block;opacity:.6;font-size:11px}
 .tbl .pos{color:#8fe3a8}.tbl .neg{color:#ff8a80}
 .tbl .tot td{font-weight:700;font-size:16px;border-bottom:0}
-#bar{position:fixed;top:8px;right:8px;z-index:6;display:flex;gap:6px}
+#bar{position:fixed;top:calc(8px + var(--st));right:8px;z-index:6;display:flex;gap:6px}
 #bar button{background:#0006;color:var(--ink);font-size:18px;border-radius:50%;width:40px;height:40px;padding:0;margin:0}
 #bar button[hidden]{display:none}
-#trumpBadge{position:fixed;top:8px;left:8px;z-index:3;background:#0007;border:1px solid #ffffff22;border-radius:12px;padding:5px 12px;text-align:center;line-height:1}
+#trumpBadge{position:fixed;top:calc(8px + var(--st));left:8px;z-index:3;background:#0007;border:1px solid #ffffff22;border-radius:12px;padding:5px 12px;text-align:center;line-height:1}
 #trumpBadge[hidden]{display:none}
 #trumpBadge small{display:block;font-size:10px;letter-spacing:2px;opacity:.7}
 #trumpBadge b{font-size:30px;color:#fff}#trumpBadge b.red{color:#ff6b5e}
 #trumpBadge.flash{animation:flash 1s}
 @keyframes flash{30%{transform:scale(1.35);box-shadow:0 0 24px var(--gold)}}
 .c.hint{box-shadow:0 0 0 3px #7fd3ff,0 0 18px #7fd3ff;transform:translateY(-24px)}
-#lastPop{position:fixed;top:56px;right:8px;z-index:6;background:#000c;border-radius:12px;padding:10px;display:grid;grid-template-areas:". t2 ." "t3 . t1" ". t0 .";gap:2px;animation:fade .2s}
+#lastPop{position:fixed;top:calc(56px + var(--st));right:8px;z-index:6;background:#000c;border-radius:12px;padding:10px;display:grid;grid-template-areas:". t2 ." "t3 . t1" ". t0 .";gap:2px;animation:fade .2s}
 #lastPop[hidden]{display:none}
 #lastPop{--w:56px}#lastPop .c{margin:0}
 #lastPop .best{box-shadow:0 0 0 2px var(--gold)}
@@ -112,23 +116,30 @@ button:focus-visible{outline:2px solid #fff}
 .look .bk{display:inline-block;width:24px;height:34px;margin-left:8px;border-radius:2px;vertical-align:middle;background:var(--back) center/100% 100%}
 .nms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .nms input{display:block;width:100%;font:16px system-ui,sans-serif;padding:7px 9px;border-radius:6px;border:1px solid #ffffff33;background:#0006;color:var(--ink)}
-/* telefon: elindeki 13 kart tek sıraya sığar, yan oyuncular küçülür */
+/* elin: --n sıradaki kart sayısı, --k kartın ortadan uzaklığı; kartlar azaldıkça aralık açılır */
+#s0 .hand{--step:min(var(--w)*.64,(100vw - 40px - var(--w))/(var(--n) - 1))}
+#s0 .c{margin-left:calc(var(--step) - var(--w))}
+#s0 .c:first-child,#s0 .brk+.c{margin-left:0}
+#s0 .yelpaze{padding-bottom:calc(var(--step)*(var(--n) - 1)*(var(--n) - 1)*.0048 + var(--w)*.1)}
+#s0 .yelpaze .c{rotate:calc(var(--k)*2.2deg);translate:0 calc(var(--k)*var(--k)*var(--step)*.0192)}
+#s0 .iki{flex-wrap:wrap}
+#s0 .brk{flex-basis:100%}
+#s0 .brk~.c{margin-top:calc(var(--w)*-.55)}
+/* telefon: yan oyuncular küçülür */
 @media (max-width:600px){
-  #table{grid-template-columns:minmax(0,.6fr) minmax(0,2fr) minmax(0,.6fr);padding:60px 8px 8px;gap:4px} /* üst boşluk: düğmeler ve koz rozeti */
-  .hand{flex-wrap:nowrap}
-  :root{--w:clamp(44px,14vw,64px)}
+  #table{grid-template-columns:minmax(0,.6fr) minmax(0,2fr) minmax(0,.6fr);padding:calc(60px + var(--st)) 8px calc(8px + var(--sb));gap:4px} /* üst boşluk: düğmeler ve koz rozeti */
+  :root{--w:clamp(44px,min(17vw,9vh),76px)}
   .ix{stroke-width:135}
-  #s0 .c{margin-left:min(-10px,calc((100vw - 32px - var(--w))/12 - var(--w)))}#s0 .c:first-child{margin-left:0}
   .backs{--w:19px}.backs .c{margin-left:-15px}.backs .c:first-child{margin-left:0}
-  #s1 .info,#s3 .info{font-size:11px}
+  #s2 .backs{--w:30px}#s2 .backs .c{margin-left:-21px}#s2 .backs .c:first-child{margin-left:0}
+  #s1 .info,#s3 .info{font-size:12px}#s1 .info span,#s3 .info span{display:block}#s1 .info i,#s3 .info i{display:none}
   .name{padding:2px 8px;font-size:14px}
   #s1 .name,#s3 .name{padding:2px 5px;font-size:12px;white-space:normal;overflow-wrap:anywhere;border-radius:10px}
   /* kısa ekran: boşluklar kısılır, söz/koz sorulurken boş masa yer kaplamaz */
   .fan{--w:66px;height:118px;padding-left:28px}.fan .c{margin-left:-28px}
   .hand{margin-top:2px}#s2 .hand,#s1 .hand,#s3 .hand{padding-top:2px}
   #mid{gap:4px}#trick{padding:calc(var(--w)*.27) 2px}
-  #trick:has(~ #panel:not(:empty)){display:none}
-  button{padding:8px 10px}}
+  button{padding:8px 10px}#panel{padding:8px 6px}#panel button{margin:2px;padding:7px 5px;min-width:38px}}
 </style>
 </head>
 <body>
@@ -184,6 +195,7 @@ button:focus-visible{outline:2px solid #fff}
     <div class="look">
       <div>Masa<span class="seg" data-k="felt"><button data-v="yesil">Yeşil</button><button data-v="mavi">Mavi</button><button data-v="bordo">Bordo</button><button data-v="gri">Gri</button></span></div>
       <div>Kart arkası<span class="seg" data-k="back"><button data-v="kirmizi">Kırmızı</button><button data-v="mavi">Mavi</button><button data-v="yesil">Yeşil</button></span><span class="bk"></span></div>
+      <div>Elindeki kartlar<span class="seg" data-k="hand"><button data-v="yelpaze">Yelpaze</button><button data-v="iki">İki sıra</button><button data-v="duz">Düz</button></span></div>
       <div class="nms">
         <label>Senin adın<input maxlength="10" placeholder="Sen" autocomplete="off"></label>
         <label>Sağdaki<input maxlength="10" placeholder="Sağ" autocomplete="off"></label>
@@ -247,6 +259,7 @@ if(!(OPT.spd in SPD))OPT.spd='normal';if(!(OPT.diff in RAND))OPT.diff='orta';if(
 const FELT={yesil:['#1b7a4b','#0f5132','#0a3521','#062417'],mavi:['#2a6299','#1a4470','#112e4d','#0a1c30'],bordo:['#8f3346','#64202f','#43131e','#270a11'],gri:['#4f5761','#353b43','#23272d','#131619']};
 const BACK={kirmizi:'8f1d2c',mavi:'1d3f8f',yesil:'1c6b3f'},BACKCSS=getComputedStyle(document.documentElement).getPropertyValue('--back');
 if(!(OPT.felt in FELT))OPT.felt='yesil';if(!(OPT.back in BACK))OPT.back='kirmizi';
+if(!['yelpaze','iki','duz'].includes(OPT.hand))OPT.hand='yelpaze';
 OPT.names=[0,1,2,3].map(i=>String(OPT.names?.[i]??'').slice(0,10));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPD[OPT.spd]));
 let G={mode:null,scores:[0,0,0,0],dealer:3,hands:[[],[],[],[]],taken:[0,0,0,0],bids:[null,null,null,null],trick:[]};
@@ -384,14 +397,20 @@ function artSVG(c){const pip=(x,y,z,a='')=>`<use href="#p${c.s}" x="${x-z/2}" y=
     :twice(PIPS[c.r].map(([x,y])=>pip(x,y,58)).join(''))+(MIDPIPS[c.r]||[]).map(([x,y])=>pip(x,y,58)).join('');
   // köşe yazısı dört köşede: üst üste dururken sol alt da okunur
   return `<svg class="art" viewBox="-120 -168 240 336" fill="currentColor" aria-hidden="true">${body}${twice(ix+`<g transform="translate(198)">${ix}</g>`)}</svg>`;}
+// Elin ekrandaki sırası: siyah ve kırmızı renkler dönüşümlü, biri bitince yeniden dizilir (iki tür de aynı renkse mecburen yan yana)
+function showOrder(h){const has=a=>a.filter(s=>h.some(c=>c.s===s)),b=has([0,3]),r=has([1,2]),[x,y]=r.length>b.length?[r,b]:[b,r];
+  const o=[x[0],y[0],x[1],y[1]];return h.slice().sort((a,c)=>o.indexOf(a.s)-o.indexOf(c.s)||c.r-a.r);}
 const V=[[0,150],[170,0],[0,-150],[-170,0]]; // masada her koltuğun yönü (animasyon için)
 function render(){const N=names();
   for(let p=0;p<4;p++){const s=$('s'+p),nm=s.querySelector('.name');
     nm.textContent=(G.bidder===p?'⭐ ':'')+N[p];nm.className='name'+(G.turn===p?' turn':'');
-    s.querySelector('.info').textContent=`Puan ${G.scores[p]} · Söz ${G.bids[p]??'-'} · Aldı ${G.taken[p]}`;
+    s.querySelector('.info').innerHTML=`<span>Puan ${G.scores[p]}</span><i> · </i><span>Söz ${G.bids[p]??'-'}</span><i> · </i><span>Aldı ${G.taken[p]}</span>`;
     const hd=s.querySelector('.hand');hd.innerHTML='';
-    G.hands[p].forEach((c,i)=>{
+    const n=G.hands[p].length,row=!p&&OPT.hand==='iki'&&n>7?Math.ceil(n/2):n;
+    if(!p){hd.className='hand '+OPT.hand;hd.style.setProperty('--n',Math.max(2,row));}
+    (p?G.hands[p]:showOrder(G.hands[p])).forEach((c,i)=>{if(i&&i===row)hd.appendChild(Object.assign(document.createElement('i'),{className:'brk'}));
       const el=p?Object.assign(document.createElement('div'),{className:'c'}):cardEl(c);
+      if(!p)el.style.setProperty('--k',i-(n-1)/2);
       if(G.anim){el.classList.add('deal');el.style.setProperty('--i',i);}
       if(!p&&G.legal){if(G.legal.includes(c)){el.classList.add('ok');if(G.hint===c)el.classList.add('hint');
         el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',SN[c.s]+' '+(RN[c.r]||c.r));
@@ -542,6 +561,7 @@ addEventListener('appinstalled',()=>$('kur').hidden=true);
   console.assert(winner([{p:0,c:C(1,14)},{p:1,c:C(0,2)}],0).p===1,'koz alır');
   G.mode='esli';G.taken=[3,1,4,5];G.bidder=0;G.bid=7;const a=score();console.assert(a[0]===70&&a[2]===70&&a[1]===60,'eşli puan');
   G.mode='koz';G.taken=[5,2,1,5];G.bids=[3,3,1,5];console.assert(score().join()==='32,-30,10,50','koz maça puan');
+  console.assert(showOrder([C(1,5),C(2,9),C(0,3),C(1,8)]).map(c=>c.s+'-'+c.r).join()==='1-8,1-5,0-3,2-9','renkler dönüşümlü');
   // bot: son oyuncu en ucuz kazananı oynar; eşi kesin alıyorsa küçük atar
   Object.assign(G,{mode:'ihale',trump:0,played:[],void:[0,1,2,3].map(()=>[0,0,0,0])});
   G.trick=[{p:0,c:C(1,10)},{p:1,c:C(1,3)},{p:2,c:C(1,4)}];G.hands[3]=[C(1,11),C(1,14),C(2,2)];
