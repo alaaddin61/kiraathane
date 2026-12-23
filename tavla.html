@@ -242,7 +242,7 @@ function dokun(h){if(!G.sor)return;const he=hedefler(),v=h===26?0:h;
   G.sec=h;const y=hedefler();if(y.size===1)return oyna([...y.values()][0]);sfx2('tik');msg('Gideceği yere dokun');render();if(kb)document.querySelector('.dok.hed')?.focus();}
 async function oyna(yol){G.sec=null;G.ipucu=null;const s=G.sor;G.sor=null;for(const a of yol){G.geri.push({b:G.b,kalan:G.kalan,kir:G.kir[0]});hamle(a.f,a.z);render();if(yol.length>1)await sleep(260);}G.sor=s&&adimlar(G.b,G.kalan);sorCiz();}
 // f hanesinden z kadar oynar (sıradaki oyuncunun gözünden)
-function hamle(f,z){const b=bak(),y=adim(b,f,z),kir=y[0]<b[0];G.b=G.sira?cevir(y):y;G.kalan=haric(G.kalan,G.kalan.indexOf(z));if(kir){G.kir[G.sira]++;sfx2('kir');}else sfx2(f-z<1?'topla':'pul');return kir;}
+function hamle(f,z){const b=bak(),y=adim(b,f,z),kir=y[0]<b[0];G.b=G.sira?cevir(y):y;G.kalan=haric(G.kalan,G.kalan.indexOf(z));if(kir){G.kir[G.sira]++;sfx2('kir');}else sfx2(f-z<1?'top':'pul');return kir;}
 let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
 function sorCiz(){const p=$('panel'),bit=!G.sor.length;$('hintBtn').hidden=bit;p.innerHTML=(G.geri.length?'<button data-t="g" class="sade">↶ Geri al</button>':'')+(bit?'<button data-t="t">Tamam</button>':'');
   p.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='g'){const e=G.geri.pop();G.b=e.b;G.kalan=e.kalan;G.kir[0]=e.kir;G.sec=null;G.sor=adimlar(G.b,G.kalan);sorCiz();}else G.cevap();});
@@ -250,10 +250,14 @@ function sorCiz(){const p=$('panel'),bit=!G.sor.length;$('hintBtn').hidden=bit;p
 const sorHamle=()=>new Promise(res=>{G.geri=[];G.sec=null;G.sor=adimlar(G.b,G.kalan);G.cevap=()=>{G.sor=G.cevap=null;G.geri=[];$('panel').innerHTML='';$('hintBtn').hidden=true;res();};sorCiz();});
 const sorZar=()=>new Promise(res=>{const p=$('panel');p.innerHTML='<button class="zarAt">🎲 Zar at</button>';msg('');render();const b=p.querySelector('button');b.onclick=()=>{p.innerHTML='';G.zarAt=null;res();};G.zarAt=b;if(kb)b.focus();});
 $('hintBtn').onclick=()=>{if(!G.sor?.length)return;const y=botOyna(G.b,G.kalan,'zor')[0],v=Math.max(0,y.f-y.z);G.sec=y.f;render();msg(`💡 Bence ${y.f===25?'kırık pulu '+v+'. haneye sok':y.f+'. haneden '+(v?v+'. haneye':'topla')}`);};
-// sesler: gerçek kart kaydının kısa ve ince hâli tahtaya vuran pul gibi duyuluyor
-function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime;if(k==='zar')[0,.07,.13,.2,.31,.38].forEach((d,i)=>kart('koy',t+.05+d,.7-i*.08,2.1+Math.random()*.7));
-  else if(k==='pul')kart('koy',t+.16*SPD[OPT.spd],.9,1.7);else if(k==='kir'){kart('koy',t+.14*SPD[OPT.spd],1,1.3);kart('koy',t+.24*SPD[OPT.spd],.8,1.9);}else if(k==='topla')kart('kay',t+.12,.6,1.4);else tone(1400,t,.04,'sine',.04);}
-
+// sesler: gerçek zar ve pul vuruşları (Kenney Casino Audio, CC0), ahşap tınısıyla; batak-oda/tavla-egitim/ses.py üretir. [başlangıç, süre]
+const TS={"zar":[[0.15,0.77],[1.07,0.783],[2.003,0.719],[2.872,0.728]],"pul":[[3.75,0.153],[4.054,0.162],[4.366,0.14],[4.656,0.159],[4.965,0.139]],"kir":[[5.253,0.25],[5.653,0.25]],"top":[[6.053,0.166],[6.369,0.144]]};
+const TDOSYA=bekle(600).then(()=>fetch('sesler/tavla.mp3?1')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson={};
+async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=3.68*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-3.752));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
+function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime,v=SPD[OPT.spd];if(k==='tik')return tone(1400,t,.04,'sine',.04);if(!TB)return void sesHazir();
+  const l=TS[k];let i=Math.random()*(l.length-1)|0;if(i>=tson[k])i++;tson[k]=i; // aynı kayıt art arda gelmesin
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=TB;s.playbackRate.value=.95+Math.random()*.1;g.gain.value={zar:.95,pul:.75+Math.random()*.2,kir:1,top:.7}[k];s.connect(g).connect(AC.destination);
+  s.start(t+{zar:0,pul:.24,kir:.17,top:.24}[k]*v,l[i][0]+TK-.004,l[i][1]+.03);}
 // ---- kayıt: zar atılınca ve sıra bitince; dönüşte aynı zar gelir ----
 const ALAN=['gun','names','hedef','skor','b','sira','zar','no','kir','asama','geride','seri','cift'];
 const saveKey=()=>G.gun?'tavla-gun-save':'tavla-save',sil=()=>{try{localStorage.removeItem(saveKey());}catch{}};
@@ -285,7 +289,7 @@ const shareGun=g=>paylas(`🎲 Tavla Günün Eli, ${dayText(g.d)}\n${gunYazi(g)[
 const zarAt=()=>{const r=NO('z');return [1+(r()*6|0),1+(r()*6|0)];};
 function yeniParti(kim){Object.assign(G,{b:BAS.slice(),sira:kim,zar:null,kalan:null,kir:[0,0],geride:0,seri:0,cift:0,asama:'oyna'});}
 function yeniMac(gun=null){Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),hedef:gun?1:+OPT.tavla,skor:[0,0],no:0});yeniParti(null);}
-async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');
+async function oyunBasla(devam){$('intro').hidden=true;if(!muted)sesHazir();$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');
   if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{await bekle(1500);await yukle('t-'+sesi(1));})();
   G.anlik=true;render();G.anlik=false;await sleep(600);
   for(;;){
