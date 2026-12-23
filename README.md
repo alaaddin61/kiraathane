@@ -10,7 +10,7 @@
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
 - **Günün Eli:** o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
-- Rozetler ve ara sıra sesli laf atan botlar (cihazda Türkçe ses varsa)
+- Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
 - 4, 8 veya 12 ellik oyun
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
@@ -24,7 +24,7 @@
 
 Oyunun tamamı tek bir `index.html`: HTML, CSS ve JavaScript. `sw.js`, `manifest.webmanifest` ve simgeler yalnızca telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
-Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0).
+Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0). Bot sesleri yapay, [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ile üretildi.
 
 ---
 
