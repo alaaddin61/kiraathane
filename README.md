@@ -9,7 +9,7 @@
 ## Özellikler
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
-- **Pişti:** aynı sayfadan açılan ikinci oyun; ikili veya eşli, 51, 101 veya 151 puana kadar
+- **Pişti:** aynı sayfadan açılan ikinci oyun; ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
 - **Günün Eli:** o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
