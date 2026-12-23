@@ -303,7 +303,17 @@ function sfx(k){if(muted)return;try{AC=AC||new AudioContext();if(AC.state==='sus
   else if(k==='end')[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.35));
   else if(k==='fail')[392,330,262].forEach((f,i)=>tone(f,t+i*.15,.4,'triangle',.12));}
 const muteBtn=$('mute');muteBtn.textContent=muted?'🔇':'🔊';
-muteBtn.onclick=()=>{muted=!muted;muteBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('batak-mute',muted?'1':'0');}catch{}};
+// bot lafını cihazın kendi Türkçe sesi okur; Türkçe ses yoksa yalnızca yazı kalır
+const TTS=window.speechSynthesis;
+const trSes=()=>TTS.getVoices().filter(v=>/^tr/i.test(v.lang));
+if(TTS){TTS.getVoices(); // liste sonradan dolar, ilk çağrı doldurmayı başlatır
+  addEventListener('click',()=>TTS.speak(new SpeechSynthesisUtterance('')),{once:true});} // iPhone ilk sesi dokunuşla ister
+const KADIN=['Ayşe','Derya','Elif','Fatma','Leyla','Nazlı','Selin','Zeynep'];
+function oku(p,t){if(muted||!TTS||(TTS.getVoices().length&&!trSes().length))return;
+  const u=new SpeechSynthesisUtterance(t),v=trSes(),k=KADIN.includes(G.names?.[p-1]);
+  const uygun=v.find(x=>(k?/emel|yelda|filiz/i:/ahmet|tolga|cem/i).test(x.name));u.lang='tr-TR';if(uygun||v[0])u.voice=uygun||v[0];
+  u.pitch=(uygun?1:k?1.5:.7)+(p-2)*.08;u.rate=1.1;TTS.cancel();TTS.speak(u);}
+muteBtn.onclick=()=>{muted=!muted;if(muted)TTS?.cancel();muteBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('batak-mute',muted?'1':'0');}catch{}};
 
 // botlar her yeni oyunda rastgele isim alır; isimler kayıtta durur, devam edince değişmez
 const NAMES=['Ahmet','Ayşe','Burak','Cem','Derya','Elif','Emre','Fatma','Hakan','Kemal','Leyla','Mehmet','Murat','Nazlı','Orhan','Selin','Serkan','Zeynep'];
@@ -426,7 +436,7 @@ const LAF={cak:['Koz bende!','Çaktım!','Kozum vardı.'],aldim:['Bu el benim.',
   es:['Helal eşim!','Böyle devam!','Güzel aldın.'],battin:['Bu el battın!','O söz tutmaz artık.','Fazla söz verdin.'],battim:['Eyvah, battım.','Olmadı bu el.','Hesap tutmadı.']};
 function say(p,k,olasilik=.4){if(!p||OPT.laf==='kapali'||Math.random()>olasilik||Date.now()-(G.sayAt||0)<4000*SPD[OPT.spd])return;
   G.sayAt=Date.now();const el=document.createElement('div');el.className='laf';el.setAttribute('aria-hidden','true');el.textContent=LAF[k][Math.random()*LAF[k].length|0];
-  $('s'+p).appendChild(el);sleep(2400).then(()=>el.remove());}
+  oku(p,el.textContent);$('s'+p).appendChild(el);sleep(2400).then(()=>el.remove());}
 // sözünü artık tutması imkânsız mı (left: kalan el sayısı)
 const isBust=(p,left)=>G.mode==='koz'?G.taken[p]+left<G.bids[p]:p===G.bidder&&G.taken[p]+(G.mode==='esli'?G.taken[(p+2)%4]:0)+left<G.bid;
 const ek=p=>p?'':'n'; // "Ayşe aldı", "Sen aldın"

@@ -10,7 +10,7 @@
 
 - **Dört mod:** İhaleli, Koz Maça, Eşli, Gömmeli
 - **Günün Eli:** o gün oynayan herkese aynı kartlar gelir, sonucu paylaşılır
-- Rozetler ve ara sıra laf atan botlar
+- Rozetler ve ara sıra sesli laf atan botlar (cihazda Türkçe ses varsa)
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
 - 4, 8 veya 12 ellik oyun
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır)
