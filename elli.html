@@ -125,7 +125,7 @@
   <div id="panel"></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?10"></script>
+<script src="ortak.js?11"></script>
 <script>
 let G={hands:[[],[],[],[]],yer:[],atik:[],deste:[],acti:[0,0,0,0],scores:[0,0,0,0]};
 
@@ -147,7 +147,7 @@ function isle(m,c){const n=m.k.length;if(jok(c)&&m.k.some(jok))return null;
   return son<14&&c.r===son+1?{...m,k:[...m.k,c]}:m.bas>1&&(c.r===m.bas-1||c.r===14&&m.bas===2)?{...m,bas:m.bas-1,k:[c,...m.k]}:null;}
 // eldeki bütün perler: m kartların bit kümesi, v açarken sayılan değer, z elden çıkan ceza
 function perler(h){const ix={},J=[],out=[];h.forEach((c,i)=>jok(c)?J.push(i):(ix[c.s*20+c.r]??=[]).push(i));
-  const ekle=(m,v,p)=>{let z=0;for(const i of p.y)z+=ceza(h[i]);out.push({m,v,z,p});};
+  const ekle=(m,v,p)=>{let z=0;for(const i of p.y)z+=ceza(h[i]);out.push({m,v,z,t:z*1000+v,p});};
   for(let r=2;r<=14;r++){const a=[0,1,2,3].map(s=>ix[s*20+r]).filter(x=>x);if(a.length+(J.length?1:0)<3)continue;const v=deger(r);
     const gez=(i,m,y,jk)=>{if(i===a.length){if(y.length>2)ekle(m,v*y.length,{r,y});return;}
       gez(i+1,m,y,jk);for(const x of a[i])gez(i+1,m|1<<x,[...y,x],jk);};
@@ -163,12 +163,12 @@ function perler(h){const ix={},J=[],out=[];h.forEach((c,i)=>jok(c)?J.push(i):(ix
 function coz(h,ne='v',sart=null){const tum=(1<<h.length)-1,P=perler(h),alt=h.map(()=>[]),si=sart?h.indexOf(sart):-1;for(const x of P)alt[31-Math.clz32(x.m&-x.m)].push(x);
   const bul=dis=>{const mem=new Map(),f=m=>{if(!m)return 0;const e=mem.get(m);if(e)return e.v;const i=31-Math.clz32(m&-m);let v=i===si?-1e6:f(m&~(1<<i)),s=null;
       for(const x of alt[i])if((x.m&m)===x.m){const y=x[ne]+f(m&~x.m);if(y>v){v=y;s=x;}}mem.set(m,{v,s});return v;};
-    const v=f(tum&~dis),a=[];let m=tum&~dis;while(m){const e=mem.get(m);if(e.s){a.push(e.s);m&=~e.s.m;}else m&=m-1;}return {v,a,kul:a.reduce((t,x)=>t|x.m,0)};};
+    const v=f(tum&~dis),a=[];let m=tum&~dis;while(m){const e=mem.get(m);if(!e)break;if(e.s){a.push(e.s);m&=~e.s.m;}else m&=m-1;}return {v,a,kul:a.reduce((t,x)=>t|x.m,0)};};
   let e=bul(0);if(P.length&&e.kul===tum){let b=null;h.forEach((c,i)=>{if(i===si)return;const x=bul(1<<i);if(!b||x.v>b.v)b=x;});e=b;}
   if(e.v<0)return {v:0,z:0,per:[],kul:0};
   return {v:e.a.reduce((t,x)=>t+x.v,0),z:e.a.reduce((t,x)=>t+x.z,0),kul:e.kul,per:e.a.map(x=>({...x.p,y:undefined,k:x.p.y.map(i=>h[i])}))};}
-// seçilen kartların hepsi perlere ayrılıyor mu
-function ayir(k){if(k.length<3)return null;const x={s:9,r:99,d:9},e=coz([...k,x]);return e.per.reduce((t,p)=>t+p.k.length,0)===k.length?e:null;}
+// seçilen kartların hepsi perlere ayrılıyor mu ('t': önce en çok kart, sonra en yüksek açış)
+function ayir(k){if(k.length<3)return null;const x={s:9,r:99,d:9},e=coz([...k,x],'t');return e.per.reduce((t,p)=>t+p.k.length,0)===k.length?e:null;}
 
 // ---- oyunun ilerleyişi ----
 function yeniEl(rnd){const d=deste(rnd);Object.assign(G,{hands:[0,1,2,3].map(p=>d.splice(0,p===G.bas?15:14)),yer:[],atik:[],acti:[0,0,0,0],baraj:BARAJ,sira:G.bas,asama:'oyna',yerden:null,geri:null,biten:null,elden:false,acTur:false});G.deste=d;}

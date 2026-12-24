@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
 <title>Kıraathane</title>
-<meta name="description" content="Bilgisayara karşı Türk kart oyunları: Batak, Pişti, Blöf, King, Tavla ve 51">
+<meta name="description" content="Bilgisayara karşı Türk kart oyunları: Batak, Pişti, Blöf, King, Tavla, 51 ve Okey">
 <!-- WhatsApp ve benzeri yerlerde bağlantı önizlemesi -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Kıraathane: Batak, Pişti, Blöf, King, Tavla ve 51">
+<meta property="og:title" content="Kıraathane: Batak, Pişti, Blöf, King, Tavla, 51 ve Okey">
 <meta property="og:description" content="Bilgisayara karşı kart oyunları. Kurulum yok, bağlantıya dokununca açılıyor.">
 <meta property="og:url" content="https://alaaddin61.github.io/kiraathane/">
 <meta property="og:image" content="https://alaaddin61.github.io/kiraathane/onizleme.jpg">
@@ -43,6 +43,7 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
     <a class="mode" href="king.html"><span class="mini" data-k="0-12 1-13"></span><span><b>King</b>Cezalardan kaç, kozda el topla. Rıfkı'yı alan yandı.<small id="kingD"></small></span></a>
     <a class="mode" href="tavla.html"><span class="mini"><img src="tavla/ak1.webp" alt="" width="56" height="56"><img src="tavla/z5.webp" alt="" width="54" height="54" style="margin:-10px 0 0 -26px"></span><span><b>Tavla</b>Zar at, pul kır, mars et. Tek parti ya da maç.<small id="tavlaD"></small></span></a>
     <a class="mode" href="elli.html"><span class="mini" data-k="1-14 1-13"></span><span><b>51</b>Perleri diz, 51'i geç, elini ilk sen bitir.<small id="elliD"></small></span></a>
+    <a class="mode" href="okey.html"><span class="mini"><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?1) 100.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;rotate:-6deg"></i><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?1) 0.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:3px;rotate:5deg"></i></span><span><b>Okey</b>Taşlarını diz, okeyi yakala, elini ilk sen bitir.<small id="okeyD"></small></span></a>
   </div>
   <details id="kur">
     <summary>Telefona uygulama gibi kur</summary>
@@ -65,13 +66,13 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
     <button>Tamam</button>
 </form></dialog>
-<script src="ortak.js?10"></script>
+<script src="ortak.js?11"></script>
 <script>
 // Oyun seçme ekranı. Yeni oyun eklenince: yukarıya bir <a class="mode">, aşağıdaki listeye kayıt adı, sw.js'e dosya adı.
 const render=()=>{}; // ortak.js ayar değişince masayı çizdirir, burada masa yok
 document.querySelectorAll('.mini[data-k]').forEach(m=>m.dataset.k.split(' ').forEach(k=>{const [s,r]=k.split('-').map(Number);m.append(cardEl({s,r}));}));
 const oku2=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
-for(const o of ['batak','pisti','blof','king','tavla','elli'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
+for(const o of ['batak','pisti','blof','king','tavla','elli','okey'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();}); // geri tuşuyla dönünce seviye ve yarım oyun yenilensin
 $('ayarBtn').onclick=()=>$('ayar').showModal();
 $('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};
