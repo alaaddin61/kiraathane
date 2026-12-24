@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="as-192.png">
 <link rel="stylesheet" href="ortak.css?7">
 <script src="okey/yan.js?2"></script>
-<link rel="stylesheet" href="okey/tas.css?3">
+<link rel="stylesheet" href="okey/tas.css?4">
 <style>
 #table{--y:calc(37*var(--u))}
 #saha{grid-area:orta;display:flex;justify-content:center;gap:calc(5*var(--u));min-height:0;min-width:0}
@@ -23,7 +23,7 @@
 #yer:empty::before{content:"Açılan perler buraya gelir";position:absolute;inset:0;display:grid;place-items:center;opacity:.5;font-size:max(11px,calc(13*var(--u)))}
 #kolon{flex:none;width:calc(66*var(--u));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:calc(3*var(--u));--t:calc(23*var(--u))}#orta{flex-wrap:wrap;gap:calc(9*var(--u)) calc(3*var(--u))}#kolon #gos,#kolon #okeyT{padding:calc(1.5*var(--u))}#orta small{display:none}#deste{order:3}#kolon .rz{gap:calc(2*var(--u))}#kolon .rz span{padding:calc(1*var(--u)) 0;line-height:1.15;font-size:max(8px,calc(9.5*var(--u)))}
 #trumpBadge#trumpBadge{position:static;display:flex;align-items:center;justify-content:center;gap:calc(4*var(--u));padding:calc(1*var(--u));border-radius:calc(3*var(--u));background:#0006;border-color:#ffffff26}#trumpBadge[hidden]{display:none!important}#trumpBadge small{font-size:max(7px,calc(8*var(--u)))}#trumpBadge b{font-size:calc(14*var(--u));color:#ffdc7a}
-.per{position:absolute;display:flex;border-radius:2px}.per .tas{box-shadow:0 .6px 0 #8f8770,0 1.5px 2px #0009}.per[role=button]{cursor:pointer}.per.olur{z-index:1;box-shadow:0 0 0 2px #8ee04a,0 0 12px #8ee04a}
+.per{position:absolute;display:flex;border-radius:2px}.per .tas{box-shadow:0 .6px 0 #8f8770,0 1.5px 2px #0009}.per[role=button]{cursor:pointer}.per.hedef{z-index:1}.per.olur{z-index:1;box-shadow:0 0 0 2px #8ee04a,0 0 12px #8ee04a}
 .yerOkey::after{content:attr(data-r);position:absolute;left:0;right:0;top:calc(min(var(--rh),var(--t)*1.393) - var(--t)*.48);text-align:center;font:800 calc(var(--t)*.44)/1.1 system-ui;color:#fff;background:#d98200}.yerOkey:not([data-r])::after{content:"★"}
 .isler::before{content:"";position:absolute;left:6%;bottom:7%;width:24%;aspect-ratio:1;border-radius:50%;background:#2f8fe8;box-shadow:0 0 0 1.5px #fff}
 /* eldeki sayı */
@@ -82,7 +82,7 @@
   <h3>2. Okey</h3>
   <p>Ortadaki göstergenin aynı renkten bir büyüğü okeydir, istediğin taşın yerine geçer. Çiçekli taş (sahte okey) yalnızca okey olan taşın sayısı sayılır.</p>
   <h3>3. Sıran gelince</h3>
-  <p>Ortadan bir taş çek ya da soldakinin attığı taşı al, varsa per indir, sonra bir taş at. Yerden aldığın taşı o sırada kullanmak zorundasın, kullanamazsan geri verip ortadan çekersin. Atılan okey alınamaz.</p>
+  <p>Ortadan bir taş çek ya da soldakinin attığı taşı al, varsa per indir, sonra bir taş at. Yerden aldığın taşı o sırada kullanmak zorundasın, kullanamazsan geri verip ortadan çekersin. Atılan okey alınamaz. Taşı desteden tutup ıstakada istediğin yere bırakabilirsin. Atmak için taşı seçip "At"a bas, iki kez dokun ya da sağ alttaki yere sürükle. Elini açmadan önce yukarı sürükleyip bırakman yeter.</p>
   <h3>4. El açmak</h3>
   <p>İlk indirişinde perlerindeki sayıların toplamı en az 101 olmalı. Okey, yerine geçtiği taş kadar sayılır.</p>
   <div class="tasOrnek" data-k="0-11 0-12 0-13;1-12 2-12 3-12;2-9 2-10 2-11"></div>
@@ -127,7 +127,7 @@
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
 <script src="ortak.js?13"></script>
-<script src="okey/tas.js?3"></script>
+<script src="okey/tas.js?4"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],yer:[],deste:[],acti:[0,0,0,0],cift:[],ceza:[0,0,0,0],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -236,10 +236,13 @@ function yerCiz(ben){const y=$('yer'),tek=ben&&G.asama==='oyna'&&G.acti[0]&&G.se
   for(const [k,sat] of [[y,i=>i>>1],[C,i=>i/3|0]]){const l=[...k.children],n=l.length?sat(l.length-1):0,rh=Math.max(h*.6,Math.min(h+1,(k.clientHeight-h-2)/(n||1)));k.style.setProperty('--rh',rh+'px');
     l.forEach((d,i)=>{const m=G.yer[d.dataset.y];d.style.top=sat(i)*rh+1+'px';d.style.left=c*(m.cift?i%3*2:i%2*13.4+(m.dizi?m.bas-1:Math.max(0,m.r-m.k.length)))+'px';});}}
 const isaretle=(t,e)=>{if(yardim()&&G.yer.length&&!okeyMi(t)&&isler(t))e.classList.add('isler');};
-function birak(t,alt,e,v){if(G.turn!==0||!G.bit||G.asama!=='oyna')return;// taşlar küçük: parmağın altındaki ya da en yakınındaki per
-  const uz=x=>{const r=x.getBoundingClientRect();return Math.hypot(Math.max(r.left-v.clientX,0,v.clientX-r.right),Math.max(r.top-v.clientY,0,v.clientY-r.bottom));},p=v&&alt.some(x=>x.id==='yer')?[...$('yer').children].map(x=>[uz(x),x]).filter(x=>x[0]<26).sort((a,b)=>a[0]-b[0])[0]?.[1]:null;
-  if(alt.some(x=>x.id==='a0')){G.sec=t;atarim(e.getBoundingClientRect());return true;}
-  if(p){const i=+p.dataset.y;if(!G.acti[0])msg('Önce elini açmalısın');else if(G.hands[0].length<2)msg('Son taşını atarak bitir');else if(isle(G.yer[i],t)){islerim(t,i,e.getBoundingClientRect());return true;}else msg('Bu taş oraya işlemiyor');}}
+// elini açtıktan sonra taş yalnızca kendi atma yerine bırakılınca atılır: pere işlerken elin kayarsa ceza yeme
+function birak(t,v){if(G.turn!==0||!G.bit||G.asama!=='oyna')return null;const at={e:$('a0'),f:r=>{G.sec=t;hizliAt(r);return true;}};if(icinde($('a0'),v))return at;
+  // taşlar küçük: parmağın altındaki ya da en yakınındaki per
+  const uz=x=>{const r=x.getBoundingClientRect();return Math.hypot(Math.max(r.left-v.clientX,0,v.clientX-r.right),Math.max(r.top-v.clientY,0,v.clientY-r.bottom));},p=icinde($('yer'),v)?[...$('yer').children].map(x=>[uz(x),x]).filter(x=>x[0]<26).sort((a,b)=>a[0]-b[0])[0]?.[1]:null;
+  if(!p)return G.acti[0]?null:at;const i=+p.dataset.y,h=G.hands[0],u=G.acti[0]&&h.length>1&&isle(G.yer[i],t);
+  return {e:u&&yardim()?p:null,f:r=>{if(u){islerim(t,i,r);return true;}msg(!G.acti[0]?'Önce elini açmalısın':h.length<2?'Son taşını atarak bitir':'Bu taş oraya işlemiyor');}};}
+const hizliAt=r=>atarim(r);
 
 // ---- senin sıran ----
 // açarken ya da indirirken ıstakada yan yana dizili perler kullanılır; en az bir taş atmak için kalır
@@ -253,7 +256,6 @@ function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const
     b(h.length===1?'At ve bitir':'At',()=>atarim(),!!G.sec||h.length===1,h.length===1?'bitir':'');if(G.yerden)b('Geri ver',geriVer,true,'sade');}
   else b('At',()=>{},false);}
 const inecek=()=>{const p=hazirPer(G.cift[0]);return G.sec&&p.some(m=>m.k.includes(G.sec))?p.filter(m=>m.k.includes(G.sec)):p;};
-function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('cek');kaydet();msg(yardim()&&okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
 function alirim(){const t=G.atik[3].at(-1);if(G.turn!==0||!G.bit||G.asama!=='cek'||!t||okeyMi(t))return;kalk(t,0);yerdenAl(0);G.yeniT=t;sfx2('cek');kaydet();msg('Aldığın taşı bu sırada kullanmalısın');render();odak('#istaka .yeni');}
 function geriVer(){const t=G.yerden;if(!t)return;kalk(t,0);G.hands[0].splice(G.hands[0].indexOf(t),1);G.atik[3].push(t);G.yerden=G.yeniT=G.sec=null;G.asama='cek';sfx2('cek');kaydet();msg('Taşı geri verdin');render();}
 const yerdenKaldi=per=>G.yerden&&!per.some(m=>m.k.includes(G.yerden))&&(msg('Önce yerden aldığın taşı bir pere koy ya da geri ver'),true);
@@ -310,10 +312,10 @@ function tablo(son,yeni,puan,hand){const N=names(),o=$('over'),ws=kazanan(),b=G.
   return new Promise(r=>o.querySelectorAll('.btns button').forEach(d=>d.onclick=()=>{if(d.dataset.v==='s')return shareGun(G.gunSon);o.hidden=true;r(d.dataset.v);}));}
 const elKur=rnd=>{yeniEl(rnd);G.raf=null;rafla();};
 function yeniOyun(gun=null){Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),total:gun?1:+OPT.yEl,hand:1,bas:gun?0:Math.random()*4|0,katla:!!gun||OPT.yKat==='katla',es:!gun&&OPT.yEs==='es',scores:[0,0,0,0],hist:[]});elKur(gun?rng(gun+'yuzbir'):undefined);kaydet();}
-async function botOyna(p){G.turn=p;render();await sleep(450);const N=names()[p],z=duzey();
+async function botOyna(p){G.turn=p;render();await sleep(220);const N=names()[p],z=duzey();
   if(G.asama==='cek'){if(botAlir(p,z)){const t=oncekiAtik(p).at(-1),e=el2(tasNo(t))?.getBoundingClientRect();yerdenAl(p);msg(N+' yerden aldı');await ucur(e,p,t);say(p,'yAl',.4);}else{cek(p);await ucur($('deste').getBoundingClientRect(),p,null);}}
-  for(let i;i=botIs(p,z);){if(i.indir){const ilk=!G.acti[p];i.indir.flatMap(m=>m.k).forEach(t=>kalk(t,p));indir(p,i.indir);sfx2('per');if(ilk){msg(G.cift[p]?`${N} ${G.acti[p]} çift açtı`:`${N} ${G.acti[p]} ile açtı`);say(p,G.cift[p]?'yCift':'yAc',.8);}}else{kalk(i.isle[0],p);islet(p,...i.isle);sfx2('tas');say(p,'yIsle',.2);}render();await sleep(i.indir?900:520);}
-  const t=botAt(p,z);kalk(t,p);const c=at(p,t);sfx2('tas');kaydet();msg(c?`${N} ${c==='okey'?'okey':'işleyen taş'} attı, 101 ceza yazıldı`:'');render();if(c)say(p,'yCeza',1);else if(G.biten)say(p,G.biten.elden?'yElden':'yBitti',1);else if(G.acti[p]&&G.hands[p].length<4)say(p,'yAz',.6);else if(p===2&&G.es)say(p,'yEs',.06);await sleep(450);}
+  for(let i;i=botIs(p,z);){if(i.indir){const ilk=!G.acti[p];i.indir.flatMap(m=>m.k).forEach(t=>kalk(t,p));indir(p,i.indir);sfx2('per');if(ilk){msg(G.cift[p]?`${N} ${G.acti[p]} çift açtı`:`${N} ${G.acti[p]} ile açtı`);say(p,G.cift[p]?'yCift':'yAc',.8);}}else{kalk(i.isle[0],p);islet(p,...i.isle);sfx2('tas');say(p,'yIsle',.2);}render();await sleep(i.indir?750:420);}
+  const t=botAt(p,z);kalk(t,p);const c=at(p,t);sfx2('tas');kaydet();msg(c?`${N} ${c==='okey'?'okey':'işleyen taş'} attı, 101 ceza yazıldı`:'');render();if(c)say(p,'yCeza',1);else if(G.biten)say(p,G.biten.elden?'yElden':'yBitti',1);else if(G.acti[p]&&G.hands[p].length<4)say(p,'yAz',.6);else if(p===2&&G.es)say(p,'yEs',.06);await sleep(400);}
 async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');sesHazir();
   if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{for(const p of [1,2,3]){await bekle(1500);await yukle('y-'+sesi(p));}})();
   for(;;){G.turn=G.bit=G.sec=G.yeniT=null;G.anim=true;render();G.anim=false;sfx2('dagit');await sleep(900);if(!devam)msg(G.bas?`${names()[G.bas]} başlıyor`:'Sen başlıyorsun, bir taş at');devam=false;

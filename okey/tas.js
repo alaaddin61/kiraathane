@@ -1,5 +1,5 @@
-// Okey ve 101'in ortak kısmı: taşlar, ıstaka, sürükleme, taş sesleri. Değişince okey.html, yuzbir.html ve sw.js içindeki "tas.js?3" sayısı artırılır.
-// Sayfa şunları verir: G (oyun), isaretle(t,e): ıstakadaki taşa işaret koyar, birak(t,alt,e): sürüklenen taş masaya bırakılınca çalışır, iş yaptıysa true döner
+// Okey ve 101'in ortak kısmı: taşlar, ıstaka, sürükleme, taş sesleri. Değişince okey.html, yuzbir.html ve sw.js içindeki "tas.js?4" sayısı artırılır.
+// Sayfa şunları verir: G (oyun), isaretle(t,e): ıstakadaki taşa işaret koyar, birak(t,v): sürüklenen taşın masada gideceği yer, hizliAt(): seçili taşı atar, alirim(): yerden alır
 // taş {s,r,d}: s renk (0 sarı, 1 mavi, 2 siyah, 3 kırmızı, 4 sahte okey), r 1-13, d takım (0-1). Göstergenin bir büyüğü okeydir, her taşın yerine geçer; sahte okey okeyin sayısı sayılır
 const tasNo=t=>t.d*100+(t.s===4?90:t.s*20+t.r),sonraki=p=>(p+1)%4;
 const okeyMi=t=>t.s===G.okey.s&&t.r===G.okey.r,kim=t=>t.s===4?G.okey:t,tip=t=>{const k=kim(t);return k.s*13+k.r-1;};
@@ -29,7 +29,7 @@ function yerlestir(b,kalan){const T=SIRA*KOL;for(const ara of [()=>1,k=>k.length
 const sayiSira=(a,b)=>kim(a).s-kim(b).s||kim(a).r-kim(b).r;
 function ciftDiz(h){const {p,tek,j}=ciftler(h);return yerlestir(p,[...j,...tek.sort((a,b)=>kim(a).r-kim(b).r||kim(a).s-kim(b).s)]);}
 function koyYer(t,i){const a=G.raf,f=a.indexOf(t);if(f<0||f===i)return;if(!a[i]){a[f]=null;a[i]=t;return;}
-  const s=i/KOL|0,ic=j=>(j/KOL|0)===s;a[f]=null;let j=-1;if(ic(f))j=f;else for(let u=1;u<KOL&&j<0;u++)for(const k of [i+u,i-u])if(k>=0&&k<SIRA*KOL&&ic(k)&&!a[k]){j=k;break;}
+  const s=i/KOL|0,ic=j=>(j/KOL|0)===s;a[f]=null;let j=-1;/* aradaki yerler doluysa taşın kendi yeri, değilse en yakın boş yer kapanır */if(ic(f)&&a.slice(Math.min(f,i)+1,Math.max(f,i)).every(x=>x))j=f;else for(let u=1;u<KOL&&j<0;u++)for(const k of [i+u,i-u])if(k>=0&&k<SIRA*KOL&&ic(k)&&!a[k]){j=k;break;}
   if(j<0){a[f]=a[i];a[i]=t;return;}for(let k=j;k!==i;k+=Math.sign(i-j))a[k]=a[k+Math.sign(i-j)];a[i]=t;}
 // eldeki taşlarla ıstakayı eşitler: giden taş kalkar, gelen taş sondaki boş yere konur. Yardımsızda oyun per aramaz, taşlar geldiği gibi durur
 function rafla(){const h=G.hands[0],T=SIRA*KOL;if(!G.raf||G.raf.length!==T)G.raf=h.length&&yardim()?seriDiz(h):Array.from({length:T},(_,i)=>h[i]||null);G.raf=G.raf.map((t,i,a)=>t&&h.includes(t)&&a.indexOf(t)===i?t:null);
@@ -48,35 +48,54 @@ const el2=no=>document.querySelector(`#table [data-no="${no}"]`);
 let UCUS=new Map();const kalk=(t,p)=>{const e=!p&&el2(tasNo(t));UCUS.set(tasNo(t),(e||$('s'+p).querySelector('.tahta')||$('s'+p)).getBoundingClientRect());};
 function ucusCiz(){for(const [no,r] of UCUS){const e=el2(no);if(!e)continue;const t=e.getBoundingClientRect();e.style.setProperty('--fx',r.left+r.width/2-t.left-t.width/2+'px');e.style.setProperty('--fy',r.top+r.height/2-t.top-t.height/2+'px');e.style.setProperty('--rot','0deg');e.classList.add('ucus');}UCUS.clear();}
 const dugme=(el,f,ad)=>{el.tabIndex=0;el.setAttribute('role','button');if(ad)el.setAttribute('aria-label',ad);el.onclick=f;};
-function desteCiz(cekilir){const d=$('deste'),n=G.deste.length,kat=Math.ceil(n/9);d.className=cekilir&&yardim()?'al':'';d.disabled=!cekilir;d.innerHTML='';if(n){const e=tasEl(null);e.style.boxShadow=[...Array(kat)].flatMap((_,i)=>[`0 ${i*4+3}px 0 #eee7d6`,`0 ${i*4+4}px 0 #8f8871`]).concat(`0 ${kat*4+5}px 9px #000a`).join();e.style.marginTop=-kat*4+'px';d.append(e);d.insertAdjacentHTML('beforeend',`<b style="margin-top:${-kat*2}px">${n}</b>`);}d.onclick=cekerim;
+function desteCiz(cekilir){const d=$('deste'),n=G.deste.length,kat=Math.ceil(n/9);d.className=cekilir&&yardim()?'al':'';d.disabled=!cekilir&&!TUT;d.innerHTML='';if(n){const e=tasEl(null);e.style.boxShadow=[...Array(kat)].flatMap((_,i)=>[`0 ${i*4+3}px 0 #eee7d6`,`0 ${i*4+4}px 0 #8f8871`]).concat(`0 ${kat*4+5}px 9px #000a`).join();e.style.marginTop=-kat*4+'px';d.append(e);d.insertAdjacentHTML('beforeend',`<b style="margin-top:${-kat*2}px">${n}</b>`);}d.onclick=cekerim;
   for(const [id,t] of [['gos',G.gos],['okeyT',yardim()&&G.okey]]){const e=$(id);e.innerHTML='';e.hidden=!t;if(G.asama&&t){e.append(tasEl({s:t.s,r:t.r}));e.append(Object.assign(document.createElement('small'),{textContent:id==='gos'?'Gösterge':'Okey'}));e.setAttribute('aria-label',(id==='gos'?'Gösterge: ':'Okey: ')+tasAd(t));}}}
 // atılan taşlar masada hafif dağınık durur, taşın eğimi hep aynıdır
 function yigin(a,l,n=3){a.innerHTML='';l.slice(-n).forEach((t,i,x)=>{const e=tasEl(t),k=tasNo(t),son=i===x.length-1;e.style.rotate=(k*37%11-5)*(son?.7:1.8)+'deg';if(!son)e.style.translate=`${k*13%9-4}px ${k*7%7-3}px`;a.append(e);});}
 function atilanlar(){if(!G.asama)return;const N=names(),b=$('atilanB');b.innerHTML='';G.atik.forEach((a,p)=>{const d=document.createElement('div');d.append(Object.assign(document.createElement('h3'),{textContent:N[p]}));if(!a.length)d.append('Henüz taş atmadı.');for(const t of a){const e=tasEl(t);e.setAttribute('role','img');e.setAttribute('aria-label',tasAd(t));d.append(e);}b.append(d);});$('atilan').showModal();}
-let TUT=null;
-function istaka(){rafla();for(const i of ['seriB','ciftB']){$(i).disabled=!G.asama;$(i).hidden=!yardim();}const el=$('istaka'),iyi=new Set(G.asama&&yardim()?perler(G.raf).flatMap(m=>m.k):[]);el.innerHTML='';el.style.setProperty('--kol',KOL);el.style.setProperty('--sira',SIRA);
+let TUT=null,TIK={};const ESKI=new Map(),SAKIN=matchMedia('(prefers-reduced-motion:reduce)'),orta=r=>[r.left+r.width/2,r.top+r.height/2];
+function istaka(){rafla();for(const e of document.querySelectorAll('#istaka .tas'))if(!ESKI.has(+e.dataset.no))ESKI.set(+e.dataset.no,e.getBoundingClientRect());for(const i of ['seriB','ciftB']){$(i).disabled=!G.asama;$(i).hidden=!yardim();}const el=$('istaka'),iyi=new Set(G.asama&&yardim()?perler(G.raf).flatMap(m=>m.k):[]);el.innerHTML='';el.style.setProperty('--kol',KOL);el.style.setProperty('--sira',SIRA);
   G.raf.forEach((t,i)=>{const y=Object.assign(document.createElement('div'),{className:'yuva'});y.dataset.i=i;if(!t){if(G.sec)y.onclick=()=>{koyYer(G.sec,i);G.sec=null;kaydet();render();};el.append(y);return;}
     const e=tasEl(t),on=G.sec===t;if(iyi.has(t))e.classList.add('hazir');if(okeyMi(t)&&yardim())e.classList.add('okey');if(G.yeniT===t)e.classList.add('yeni');if(on)e.classList.add('secili');if(G.anim){e.classList.add('deal');e.style.setProperty('--i',i);}isaretle(t,e);
-    dugme(e,()=>{G.sec=on?null:t;render();},tasAd(t)+(okeyMi(t)&&yardim()?', okey':''));e.setAttribute('aria-pressed',on);
+    dugme(e,()=>{const z=performance.now(),iki=!kb&&TIK.t===t&&z-TIK.z<350;TIK={t:iki?null:t,z};if(iki&&G.turn===0&&G.bit&&G.asama==='oyna'){G.sec=t;return void hizliAt();}G.sec=on?null:t;render();},tasAd(t)+(okeyMi(t)&&yardim()?', okey':''));e.setAttribute('aria-pressed',on);
     e.onkeydown=k=>{const g={ArrowLeft:-1,ArrowRight:1,ArrowUp:-KOL,ArrowDown:KOL}[k.key];if(k.key==='Enter'||k.key===' '){if(!k.repeat){k.preventDefault();e.click();el2(tasNo(t))?.focus();}}
       else if(g&&i+g>=0&&i+g<SIRA*KOL){k.preventDefault();koyYer(t,i+g);kaydet();render();el2(tasNo(t))?.focus();}};
-    e.onpointerdown=v=>surukle(v,e,t);y.append(e);el.append(y);});}
-// taşı parmakla ya da fareyle tutup taşımak
-function surukle(v,e,t){if(v.button||TUT)return;const x0=v.clientX,y0=v.clientY,id=v.pointerId;let ok=false;
-  const oy=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!ok&&Math.hypot(dx,dy)<7)return;if(!ok){ok=true;TUT=t;e.classList.add('tut');}e.style.translate=`${dx}px ${dy}px`;};
-  const son=v=>{if(v.pointerId!==id)return;removeEventListener('pointermove',oy);removeEventListener('pointerup',son);removeEventListener('pointercancel',son);if(!ok)return;TUT=null;
-    const alt=v.type==='pointerup'?document.elementsFromPoint(v.clientX,v.clientY):[],y=alt.find(x=>x.classList.contains('yuva'));
-    if(!y&&birak(t,alt,e,v))return;if(y){koyYer(t,+y.dataset.i);sfx2('tik');}G.sec=null;kaydet();render();};
+    e.onpointerdown=v=>surukle(v,e,t);y.append(e);el.append(y);});
+  // yeri değişen taş eski yerinden kayar
+  if(!G.anim&&!SAKIN.matches)for(const e of el.querySelectorAll('.tas')){const no=+e.dataset.no,r=ESKI.get(no);if(!r||UCUS.has(no))continue;const [a,b]=orta(r),[x,y]=orta(e.getBoundingClientRect());if(Math.hypot(a-x,b-y)>1)e.animate([{transform:`translate(${a-x}px,${b-y}px)`,zIndex:2},{transform:'none',zIndex:2}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});}ESKI.clear();}
+// taşı parmakla ya da fareyle taşımak. al: 'deste' (taş tutunca çekilir, bırakılan yere konur) ya da 'yer' (soldakinin attığı taş, ıstakaya bırakılınca alınır), yoksa taş ıstakadan tutulmuştur.
+// Taşırken öteki taşlar açılıp yer gösterir. Istakanın üstünde bırakınca sayfanın birak(t,v) işlevi {e: parlayacak yer, f: yapılacak iş} döner
+const icinde=(e,v)=>{const r=e.getBoundingClientRect();return v.clientX>=r.left&&v.clientX<=r.right&&v.clientY>=r.top&&v.clientY<=r.bottom;},cekebilir=()=>G.turn===0&&G.bit&&G.asama==='cek';
+function surukle(v,kay,t,al){if(v.button||TUT||al&&(!cekebilir()||al==='yer'&&$('a3').onclick!==alirim))return;const x0=v.clientX,y0=v.clientY,id=v.pointerId,A=$('a0');let e,Y,L,yer=-1,hdf=null,parla=null;
+  const basla=()=>{L=$('istaka').getBoundingClientRect();Y=[...document.querySelectorAll('.yuva')].map(y=>{const r=y.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
+    if(!al){TUT=t;e=kay;e.classList.add('tut');return;}
+    const r=(kay.querySelector('.tas:last-of-type')||kay).getBoundingClientRect(),w=document.querySelector('.yuva').clientWidth;if(al==='deste'){t=cekis();TUT=t;render();}else{t=G.atik[3].at(-1);TUT=t;kay.lastChild.style.visibility='hidden';}
+    e=tasEl(t);delete e.dataset.no;e.classList.add('tasinan');Object.assign(e.style,{width:w+'px',left:r.left+r.width/2-w/2+'px',top:r.top+r.height/2-w*.697+'px'});document.body.append(e);};
+  const goster=i=>{if(i===yer)return;yer=i;const a=G.raf;let b=a;if(i>=0){G.raf=a.slice();if(!a.includes(t))G.raf[a.lastIndexOf(null)]=t;koyYer(t,i);b=G.raf;G.raf=a;}
+    a.forEach((x,j)=>{if(!x||x===t)return;const k=b.indexOf(x);document.querySelector(`#istaka [data-no="${tasNo(x)}"]`)?.style.setProperty('translate',k===j?'':`${Y[k][0]-Y[j][0]}px ${Y[k][1]-Y[j][1]}px`);});};
+  const isik=x=>{if(x===parla)return;parla?.classList.remove('hedef');parla=x;x?.classList.add('hedef');};
+  const oy=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!e){if(Math.hypot(dx,dy)<7)return;basla();}e.style.translate=`${dx}px ${dy}px`;
+    const h=L.height/SIRA,at=al!=='yer'&&icinde(A,v);hdf=at||!al&&v.clientY<L.top-h*.55?birak(t,v):null;let i=-1;if(!at&&v.clientY>L.top-h*.25){let en=1/0;Y.forEach(([x,y],j)=>{const u=Math.hypot(x-v.clientX,y-v.clientY);if(u<en){en=u;i=j;}});}
+    goster(i);isik(hdf?.e||null);};
+  const son=v=>{if(v.pointerId!==id)return;for(const o of ['pointermove','pointerup','pointercancel'])removeEventListener(o,o==='pointermove'?oy:son);if(!e)return;
+    const sus=c=>{if(c.isTrusted){c.stopPropagation();c.preventDefault();}};addEventListener('click',sus,true);setTimeout(()=>removeEventListener('click',sus,true),60);isik(null);
+    const r=e.getBoundingClientRect(),i=v.type==='pointerup'?yer:-1;if(v.type!=='pointerup')hdf=null;
+    if(al==='yer'){if(i<0){Object.assign(e.style,{transition:'translate .18s,scale .18s',translate:'0 0',scale:1});return void setTimeout(()=>{e.remove();TUT=null;render();},180);}alirim();}
+    if(al)e.remove();TUT=null;rafla();G.sec=null;if(hdf?.f(r))return;
+    if(i>=0){koyYer(t,i);if(!al)sfx2('tik');}ESKI.set(tasNo(t),r);kaydet();render();};
   addEventListener('pointermove',oy);addEventListener('pointerup',son);addEventListener('pointercancel',son);}
+$('deste').onpointerdown=v=>surukle(v,$('deste'),null,'deste');$('a3').onpointerdown=v=>surukle(v,$('a3'),null,'yer');
+function cekis(){const t=cek(0);G.yeniT=t;sfx2('cek');kaydet();msg(yardim()&&okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');return t;}
+function cekerim(){if(!cekebilir())return;const r=$('deste').getBoundingClientRect();UCUS.set(tasNo(cekis()),r);render();odak('#istaka .yeni');}
 function dizerim(f){G.raf=f(G.hands[0]);G.sec=null;sfx2('tik');kaydet();render();}
 // botun çektiği taş masadan onun tahtasına uçar
 async function ucur(r,p,t){sfx2('cek');render();if(!r)return;const e=tasEl(t),k=$('s'+p),h=(k.querySelector('.tahta')||k).getBoundingClientRect();delete e.dataset.no;e.classList.add('giden');Object.assign(e.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(e);e.getBoundingClientRect();
-  e.style.translate=`${h.left+h.width/2-r.left-r.width/2}px ${h.top+h.height/2-r.top-r.height/2}px`;e.style.scale=.6;await sleep(420);e.remove();await sleep(250);}
+  e.style.translate=`${h.left+h.width/2-r.left-r.width/2}px ${h.top+h.height/2-r.top-r.height/2}px`;e.style.scale=.6;await sleep(300);e.remove();await sleep(80);}
 // sesler: gerçek domino ve mahjong taşı kayıtları (freesound.org, CC0). koy: masaya konan, tik: ıstakaya değen, cek: yığından alınan taş, kar: karıştırma
 const TS={koy:[[.15,.2],[.47,.2],[.79,.2],[1.11,.2],[1.43,.2],[1.75,.2],[2.07,.2]],tik:[[2.39,.13],[2.64,.13],[2.89,.13],[3.14,.13],[3.39,.13]],cek:[[3.64,.16],[3.92,.16],[4.2,.16]],kar:[[4.48,1.15],[5.75,1.15]]},TDOSYA=bekle(600).then(()=>fetch('sesler/tas.mp3?1')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson={};
 async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=.05*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-.1521));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
 function sfx2(k){if(muted||!sesAc())return;if(!TB)return void sesHazir();const v=SPD[OPT.spd],cal=(ad,g,vol)=>{const l=TS[ad];let i=Math.random()*(l.length-1)|0;if(i>=(tson[ad]??9))i++;tson[ad]=i;const s=AC.createBufferSource(),a=AC.createGain();s.buffer=TB;s.playbackRate.value=.97+Math.random()*.06;a.gain.value=vol*(.88+Math.random()*.12);s.connect(a).connect(AC.destination);s.start(AC.currentTime+g,Math.max(0,l[i][0]+TK),l[i][1]);};
-  if(k==='dagit'){cal('kar',0,.8);for(let i=0;i<9;i++)cal('tik',(.35+i*.06)*v+Math.random()*.02,.5+Math.random()*.4);}else if(k==='per')for(let i=0;i<3;i++)cal('koy',(.25+i*.1)*v+Math.random()*.02,.7);else if(k==='tik')cal('tik',0,.9);else if(k==='cek'){cal('cek',0,.9);cal('tik',.32*v,.9);}else cal('koy',.3*v,.95);}
+  if(k==='dagit'){cal('kar',0,.8);for(let i=0;i<9;i++)cal('tik',(.35+i*.06)*v+Math.random()*.02,.5+Math.random()*.4);}else if(k==='per')for(let i=0;i<3;i++)cal('koy',(.25+i*.1)*v+Math.random()*.02,.7);else if(k==='tik')cal('tik',0,.9);else if(k==='cek'){cal('cek',0,.9);cal('tik',.26*v,.9);}else cal('koy',.3*v,.95);}
 
 // ---- ortak küçük işler ----
 function coz(t){const m=new Map(taslar().map(c=>['k'+tasNo(c),c]));return JSON.parse(t,(k,v)=>{if(typeof v!=='string'||!/^k\d+$/.test(v))return v;if(!m.has(v))throw 0;return m.get(v);});} // taşlar "k12" diye yazılır, açılırken aynı taş hep aynı nesne olur

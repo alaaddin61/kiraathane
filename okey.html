@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="as-192.png">
 <link rel="stylesheet" href="ortak.css?7">
 <script src="okey/yan.js?2"></script>
-<link rel="stylesheet" href="okey/tas.css?3">
+<link rel="stylesheet" href="okey/tas.css?4">
 <style>
 #table{--y:calc(41*var(--u))}
 #saha{grid-area:orta;position:relative;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--u));min-height:0}#saha::before{content:"";position:absolute;inset:calc(-30*var(--u)) 0;z-index:-1;background:url(okey/gobek.webp) center/auto 100% no-repeat;opacity:.13}
@@ -75,7 +75,7 @@
   <p>Çiçekli taş sahte okeydir. Joker gibi kullanılmaz, okey olan taşın sayısı sayılır. Bu örnekte mavi 8 demektir. Elindeki gerçek okeyde yıldız görürsün.</p>
   <div class="tasOrnek" data-k="4-0"></div>
   <h3>3. Sıran gelince</h3>
-  <p>Ortadan bir taş çek ya da solundakinin attığı son taşı al, sonra bir taş at. Atmak için taşı seçip "At"a bas ya da sağ alttaki yere sürükle.</p>
+  <p>Ortadan bir taş çek ya da solundakinin attığı son taşı al, sonra bir taş at. Çekmek için desteye dokun ya da taşı tutup ıstakada istediğin yere bırak. Atmak için taşı ıstakadan yukarı sürükleyip bırak, iki kez dokun ya da seçip "At"a bas.</p>
   <h3>4. Istakanı dizmek</h3>
   <p>Taşı tutup istediğin yere sürükle. "Seri diz" perlere göre, "Çift diz" çiftlere göre kendisi dizer. Hazır perlerin altında yeşil çizgi çıkar.</p>
   <h3>5. Bitirmek</h3>
@@ -107,7 +107,7 @@
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
 <script src="ortak.js?13"></script>
-<script src="okey/tas.js?3"></script>
+<script src="okey/tas.js?4"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],deste:[],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -198,19 +198,20 @@ function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='
   if(!TUT)istaka();panel(ben);
   ucusCiz();}
 const isaretle=()=>{};
-function birak(t,alt,e){if(!alt.some(x=>x.id==='a0')||G.turn!==0||!G.bit||G.asama!=='oyna')return;G.sec=t;atarim(e.getBoundingClientRect());return true;}
+const birak=t=>G.turn===0&&G.bit&&G.asama==='oyna'?{e:$('a0'),f:r=>{G.sec=t;hizliAt(r);return true;}}:null;
 // ---- senin sıran ----
 const bitis=()=>G.asama==='oyna'?G.sec&&biter(G.hands[0],G.sec)||(yardim()?biter(G.hands[0]):null):null;
 function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const b=(ad,f,on=true,sinif='')=>{const x=document.createElement('button');x.textContent=ad;x.disabled=!on;x.className=sinif;x.onclick=f;el.append(x);};
   if(ben&&gosterir(0))b('Göstergeyi göster',gosteririm,true,'goster');
   if(ben&&G.asama==='cek'){b('Taş çek',cekerim);if(G.atik[3].length)b('Yerden al',alirim);}
   else{const s=ben&&bitis();if(ben&&!yardim())b('Bitir',()=>s&&G.sec?bitiririm(s):msg(G.sec?'Elin tamam değil':'Önce atacağın taşı seç'),true,'sade');else if(s)b(s.kat>1?`Bitir (${s.kat} katı)`:'Bitir',()=>bitiririm(s),true,'bitir');b('At',()=>atarim(),!!(ben&&G.sec));}}
-function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('cek');kaydet();msg(yardim()&&okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
 function alirim(){if(G.turn!==0||!G.bit||G.asama!=='cek'||!G.atik[3].length)return;const t=G.atik[3].at(-1);kalk(t,0);al(0);G.yeniT=t;sfx2('cek');kaydet();msg('');render();odak('#istaka .yeni');}
 function gosteririm(){G.gosterdi=0;sfx('win');msg('Göstergeyi gösterdin, ötekiler 1 puan kaybeder');kaydet();render();}
 const sirayiBitir=()=>{G.sec=G.yeniT=null;const f=G.bit;G.bit=null;$('hintBtn').hidden=true;msg('');render();f();};
 function atarim(r){const t=G.sec;if(!t||G.turn!==0||!G.bit||G.asama!=='oyna')return;if(yardim()&&okeyMi(t)&&!biter(G.hands[0],t)&&!confirm('Bu taş okey, her taşın yerine geçer. Yine de atılsın mı?')){G.sec=null;return render();}
   if(r?.width)UCUS.set(tasNo(t),r);else kalk(t,0);at(0,t);sfx2('tas');kaydet();sirayiBitir();}
+// sürükleyerek ya da iki kez dokunarak atınca, yardımlıda biten el boşa gitmesin
+function hizliAt(r){const b=yardim()&&biter(G.hands[0],G.sec);b?bitiririm(b):atarim(r);}
 function bitiririm(b){bitir(0,b);sfx2('tas');sirayiBitir();}
 const benOyna=()=>new Promise(res=>{G.turn=0;G.sec=null;G.bit=res;$('hintBtn').hidden=!yardim();sfx('turn');render();if(G.asama==='cek')odak('#deste');});
 $('hintBtn').onclick=()=>{if(!G.bit)return;if(G.asama==='cek')return msg(botAlir(0,'zor')?'💡 Yerdekini al, işine yarıyor':'💡 Desteden çek');
@@ -257,11 +258,11 @@ function tablo(son,yeni,puan,hand){const N=names(),o=$('over'),ws=kazanan(),b=G.
   return new Promise(r=>o.querySelectorAll('.btns button').forEach(d=>d.onclick=()=>{if(d.dataset.v==='s')return shareGun(G.gunSon);o.hidden=true;r(d.dataset.v);}));}
 const elKur=rnd=>{yeniEl(rnd);G.raf=null;rafla();};
 function yeniOyun(gun=null){const h=gun?2:+OPT.okey;Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),hedef:h,hand:1,bas:gun?0:Math.random()*4|0,scores:[h,h,h,h],hist:[]});elKur(gun?rng(gun+'okey'):undefined);kaydet();}
-async function botOyna(p){G.turn=p;render();await sleep(500);const N=names()[p],z=duzey();
+async function botOyna(p){G.turn=p;render();await sleep(220);const N=names()[p],z=duzey();
   if(gosterir(p)){G.gosterdi=p;msg(`${N} göstergeyi gösterdi, ötekiler 1 puan kaybeder`);sfx('win');say(p,'oGoster',1);render();await sleep(1300);}
   if(G.asama==='cek'){if(botAlir(p,z)){const t=oncekiAtik(p).at(-1),e=el2(tasNo(t))?.getBoundingClientRect();al(p);await ucur(e,p,t);say(p,'oAl',.35);}else{cek(p);await ucur($('deste').getBoundingClientRect(),p,null);}}
   const b=biter(G.hands[p]);if(b){bitir(p,b);sfx2('tas');render();say(p,'oBitti',1);return sleep(500);}
-  const t=botAt(p,z);kalk(t,p);at(p,t);sfx2('tas');kaydet();msg('');render();const u=mesafe(G.hands[p]);if(u===1&&!G.tekDedi?.[p]){(G.tekDedi??=[])[p]=1;say(p,'oTek',.35);}else if(p===3)say(p,'oAt',.05);await sleep(650);}
+  const t=botAt(p,z);kalk(t,p);at(p,t);sfx2('tas');kaydet();msg('');render();const u=mesafe(G.hands[p]);if(u===1&&!G.tekDedi?.[p]){(G.tekDedi??=[])[p]=1;say(p,'oTek',.35);}else if(p===3)say(p,'oAt',.05);await sleep(400);}
 async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');sesHazir();
   if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{for(const p of [1,2,3]){await bekle(1500);await yukle('o-'+sesi(p));}})();
   for(;;){G.turn=G.bit=G.sec=G.yeniT=G.tekDedi=null;G.anim=true;render();G.anim=false;sfx2('dagit');await sleep(900);if(!devam)msg(G.bas?`${names()[G.bas]} başlıyor`:'Sen başlıyorsun, bir taş at');devam=false;
