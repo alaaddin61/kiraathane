@@ -1,6 +1,6 @@
 <h1 align="center">♠ Kıraathane</h1>
 
-<p align="center">Bilgisayara karşı oynanan kahvehane oyunları: Batak, Pişti, Blöf, King, Tavla, 51 ve Okey. Kurulum yok, tarayıcıda açılır.</p>
+<p align="center">Bilgisayara karşı oynanan kahvehane oyunları: Batak, Pişti, Blöf, King, Tavla, 51, Okey ve 101. Kurulum yok, tarayıcıda açılır.</p>
 
 <p align="center"><a href="https://alaaddin61.github.io/kiraathane/"><b>▶ Hemen oyna</b></a></p>
 
@@ -17,6 +17,8 @@
 - **Tavla:** tek parti ya da 3 ve 5 sayılık maç, mars 2 sayı. Bot, kendi kendine on binlerce parti oynayarak öğrendi
 - **51:** iki deste, iki joker; düz ya da katlamalı, 3, 5 veya 7 el. Botlar çıkmamış kartları sayarak karar verir. Kendi rozetleri ve sesli lafları var
 - **Okey:** 6, 12 veya 20 puandan başlar, taşı ıstakada parmakla sürükleyerek dizersin. Göstergeyi gösterme, okey atarak ve yedi çiftle bitirme var. Kendi rozetleri ve sesli lafları var
+- **101:** katlamalı ya da katlamasız, tekli ya da eşli, 3, 5, 7 veya 11 el. Seri veya çift açılır, yerdeki perlere taş işlenir, yanlış açana ve işleyen taşı atana ceza yazılır. Kendi rozetleri ve sesli lafları var
+- Okey ve 101 yardımlı ya da yardımsız oynanır; yardımsızda ipucu ve işaret yok, perlerini kendin takip edersin
 - **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar ya da zarlar gelir, sonucu paylaşılır
 - **Seviyeler:** bütün oyunlar aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar
@@ -32,7 +34,7 @@
 
 ## Teknoloji
 
-Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html`, Blöf `blof.html`, King `king.html`, Tavla `tavla.html`, 51 `elli.html`, Okey `okey.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
+Oyun seçme ekranı `index.html`, Batak `batak.html`, Pişti `pisti.html`, Blöf `blof.html`, King `king.html`, Tavla `tavla.html`, 51 `elli.html`, Okey `okey.html`, 101 `yuzbir.html` dosyasında. Hepsinin ortak kısmı (kart çizimi, sesler, ayarlar, görünüm) `ortak.js` ve `ortak.css` içinde; Okey ile 101 taşları ve ıstakayı `okey/` klasöründen alır. Resimli kartlar `kartlar/`, sesler `sesler/` klasöründe; sayfa açıldıktan sonra sırayla iniyorlar. `sw.js`, `manifest.webmanifest` ve simgeler telefona kurma ve internetsiz açılma için. Dış kütüphane, sunucu ya da derleme adımı yok. Çalıştırmak için dosyayı tarayıcıda açmak yeterli.
 
 Kart desenleri: [Adrian Kennard](https://www.me.uk/cards/) (CC0). Kart sesleri: [Kenney](https://kenney.nl/assets/casino-audio) (CC0). Bot sesleri yapay, [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ile üretildi.
 

@@ -1,0 +1,87 @@
+// Okey ve 101'in ortak kısmı: taşlar, ıstaka, sürükleme, taş sesleri. Değişince okey.html, yuzbir.html ve sw.js içindeki "tas.js?1" sayısı artırılır.
+// Sayfa şunları verir: G (oyun), isaretle(t,e): ıstakadaki taşa işaret koyar, birak(t,alt,e): sürüklenen taş masaya bırakılınca çalışır, iş yaptıysa true döner
+// taş {s,r,d}: s renk (0 sarı, 1 mavi, 2 siyah, 3 kırmızı, 4 sahte okey), r 1-13, d takım (0-1). Göstergenin bir büyüğü okeydir, her taşın yerine geçer; sahte okey okeyin sayısı sayılır
+const tasNo=t=>t.d*100+(t.s===4?90:t.s*20+t.r),sonraki=p=>(p+1)%4;
+const okeyMi=t=>t.s===G.okey.s&&t.r===G.okey.r,kim=t=>t.s===4?G.okey:t,tip=t=>{const k=kim(t);return k.s*13+k.r-1;};
+const okeySay=h=>h.reduce((t,x)=>t+okeyMi(x),0);
+function taslar(rnd=Math.random){const d=[];for(const k of [0,1]){for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,d:k});d.push({s:4,r:0,d:k});}
+  for(let i=d.length-1;i>0;i--){const j=rnd()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]];}return d;}
+function ciftler(h){const c={};for(const t of h)if(!okeyMi(t))(c[tip(t)]??=[]).push(t);const p=[],tek=[];for(const a of Object.values(c)){while(a.length>1)p.push(a.splice(0,2));tek.push(...a);}return {p,tek,j:h.filter(okeyMi)};}
+
+// ---- ıstaka: SIRA kat, her katta KOL yer; G.raf hangi yerde hangi taş olduğunu tutar. UC: dizinin son sayısı (14 ise 12-13-1 olur) ----
+let KOL=9,SIRA=2,UC=14;
+// yan yana duran taşlar per mi (soldan sağa ya da sağdan sola sıralı, ya da aynı sayının farklı renkleri). Perse {k,dizi,s,bas,v} döner, v taşların toplamı
+function perCoz(k){if(k.length<3)return null;const y=k.map(t=>okeyMi(t)?null:kim(t)),v=y.filter(x=>x);if(!v.length)return null;let en=null;const aday=m=>{if(!en||m.v>en.v)en=m;};
+  if(k.length<5&&v.every(x=>x.r===v[0].r)&&new Set(v.map(x=>x.s)).size===v.length)aday({k,r:v[0].r,v:v[0].r*k.length});
+  if(k.length<=13&&v.every(x=>x.s===v[0].s))for(const [q,z] of [[k,y],[k.slice().reverse(),y.slice().reverse()]]){const i=z.findIndex(x=>x);
+    for(const b of z[i].r===1&&UC>13?[1-i,14-i]:[z[i].r-i])if(b>=1&&b+z.length-1<=UC&&z.every((x,j)=>!x||x.r===b+j||x.r===1&&b+j===14))aday({k:q,dizi:true,s:v[0].s,bas:b,v:z.reduce((t,_,j)=>t+(b+j===14?1:b+j),0)});}
+  return en;}
+// ıstakada yan yana duran perler: en çok taşı, eşitse en yüksek toplamı veren bölme
+function perler(raf){const out=[];for(let s=0;s<SIRA;s++){let k=[];for(let i=0;i<=KOL;i++){const t=i<KOL?raf[s*KOL+i]:null;if(t){k.push(t);continue;}
+    const en=[[0,null]];for(let b=1;b<=k.length;b++){en[b]=en[b-1];for(let a=0;a<=b-3;a++){const m=perCoz(k.slice(a,b));if(m){const v=en[a][0]+(b-a)*1000+m.v;if(v>en[b][0])en[b]=[v,{m,o:en[a][1]}];}}}
+    for(let x=en[k.length][1];x;x=x.o)out.push(x.m);k=[];}}
+  return out;}
+function yerlestir(b,kalan){const T=SIRA*KOL;for(const ara of [()=>1,k=>k.length>2,()=>0]){const r=Array(T).fill(null);let p=0,ok=true;
+    for(const k of b){if(p%KOL&&p%KOL+k.length>KOL)p+=KOL-p%KOL;if(k.length>KOL||p+k.length>T){ok=false;break;}k.forEach(t=>r[p++]=t);if(p%KOL&&ara(k))p++;}
+    if(!ok)continue;const bos=[...r.keys()].filter(i=>!r[i]),son=bos.filter(i=>i>=p),uc=bos.filter(i=>i<p&&(i%KOL===KOL-1||!r[i+1])),yer=[...son,...uc.reverse()];if(yer.length<kalan.length&&ara([0,0,0]))continue;
+    kalan.forEach((t,i)=>r[[...yer,...bos.filter(i=>!yer.includes(i))][i]]=t);return r;}
+  const d=[...b.flat(),...kalan];return Array.from({length:T},(_,i)=>d[i]||null);}
+const sayiSira=(a,b)=>kim(a).s-kim(b).s||kim(a).r-kim(b).r;
+function ciftDiz(h){const {p,tek,j}=ciftler(h);return yerlestir(p,[...j,...tek.sort((a,b)=>kim(a).r-kim(b).r||kim(a).s-kim(b).s)]);}
+function koyYer(t,i){const a=G.raf,f=a.indexOf(t);if(f<0||f===i)return;if(!a[i]){a[f]=null;a[i]=t;return;}
+  const s=i/KOL|0,ic=j=>(j/KOL|0)===s;a[f]=null;let j=-1;if(ic(f))j=f;else for(let u=1;u<KOL&&j<0;u++)for(const k of [i+u,i-u])if(k>=0&&k<SIRA*KOL&&ic(k)&&!a[k]){j=k;break;}
+  if(j<0){a[f]=a[i];a[i]=t;return;}for(let k=j;k!==i;k+=Math.sign(i-j))a[k]=a[k+Math.sign(i-j)];a[i]=t;}
+// eldeki taşlarla ıstakayı eşitler: giden taş kalkar, gelen taş sondaki boş yere konur
+function rafla(){const h=G.hands[0],T=SIRA*KOL;if(!G.raf||G.raf.length!==T)G.raf=h.length?seriDiz(h):Array(T).fill(null);G.raf=G.raf.map((t,i,a)=>t&&h.includes(t)&&a.indexOf(t)===i?t:null);
+  for(const t of h)if(!G.raf.includes(t))G.raf[G.raf.lastIndexOf(null)]=t;}
+
+// ---- çizim ----
+let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
+const odak=q=>{if(kb)document.querySelector(q)?.focus();};
+const names=()=>['Sen',...(G.names||['Sağ','Karşı','Sol'])],duzey=()=>G.gun?'zor':OPT.diff,yardim=()=>OPT.yardim!=='yok';
+const RENK=['Sarı','Mavi','Siyah','Kırmızı'],tasAd=t=>t.s===4?'Sahte okey':RENK[t.s]+' '+t.r;
+function tasEl(t,tur='div'){const e=Object.assign(document.createElement(tur),{className:'tas'}),[x,y]=!t?[1,4]:t.s===4?[0,4]:[t.r-1,t.s];e.style.backgroundPosition=`${x/12*100}% ${y/4*100}%`;if(t?.d!=null)e.dataset.no=tasNo(t);return e;}
+const el2=no=>document.querySelector(`#table [data-no="${no}"]`);
+let UCUS=new Map();const kalk=(t,p)=>{const e=!p&&el2(tasNo(t));UCUS.set(tasNo(t),(e||$('s'+p).querySelector('.tahta')||$('s'+p)).getBoundingClientRect());};
+function ucusCiz(){for(const [no,r] of UCUS){const e=el2(no);if(!e)continue;const t=e.getBoundingClientRect();e.style.setProperty('--fx',r.left+r.width/2-t.left-t.width/2+'px');e.style.setProperty('--fy',r.top+r.height/2-t.top-t.height/2+'px');e.style.setProperty('--rot','0deg');e.classList.add('ucus');}UCUS.clear();}
+const dugme=(el,f,ad)=>{el.tabIndex=0;el.setAttribute('role','button');if(ad)el.setAttribute('aria-label',ad);el.onclick=f;};
+function desteCiz(cekilir){const d=$('deste'),n=G.deste.length,kat=Math.ceil(n/9);d.className=cekilir?'al':'';d.disabled=!cekilir;d.innerHTML='';if(n){const e=tasEl(null);e.style.boxShadow=[...Array(kat)].flatMap((_,i)=>[`0 ${i*4+3}px 0 #e6d8b4`,`0 ${i*4+4}px 0 #93805a`]).concat(`0 ${kat*4+5}px 9px #000a`).join();e.style.marginTop=-kat*4+'px';d.append(e);d.insertAdjacentHTML('beforeend',`<b style="margin-top:${-kat*2}px">${n}</b>`);}d.onclick=cekerim;
+  for(const [id,t] of [['gos',G.gos],['okeyT',G.okey]]){const e=$(id);e.innerHTML='';if(G.asama&&t){e.append(tasEl({s:t.s,r:t.r}));e.append(Object.assign(document.createElement('small'),{textContent:id==='gos'?'Gösterge':'Okey'}));e.setAttribute('aria-label',(id==='gos'?'Gösterge: ':'Okey: ')+tasAd(t));}}}
+// atılan taşlar masada hafif dağınık durur, taşın eğimi hep aynıdır
+function yigin(a,l,n=3){a.innerHTML='';l.slice(-n).forEach((t,i,x)=>{const e=tasEl(t),k=tasNo(t),son=i===x.length-1;e.style.rotate=(k*37%11-5)*(son?.7:1.8)+'deg';if(!son)e.style.translate=`${k*13%9-4}px ${k*7%7-3}px`;a.append(e);});}
+function atilanlar(){if(!G.asama)return;const N=names(),b=$('atilanB');b.innerHTML='';G.atik.forEach((a,p)=>{const d=document.createElement('div');d.append(Object.assign(document.createElement('h3'),{textContent:N[p]}));if(!a.length)d.append('Henüz taş atmadı.');for(const t of a){const e=tasEl(t);e.setAttribute('role','img');e.setAttribute('aria-label',tasAd(t));d.append(e);}b.append(d);});$('atilan').showModal();}
+let TUT=null;
+function istaka(){rafla();const el=$('istaka'),iyi=new Set(G.asama&&yardim()?perler(G.raf).flatMap(m=>m.k):[]);el.innerHTML='';el.style.setProperty('--kol',KOL);el.style.setProperty('--sira',SIRA);
+  G.raf.forEach((t,i)=>{const y=Object.assign(document.createElement('div'),{className:'yuva'});y.dataset.i=i;if(!t){if(G.sec)y.onclick=()=>{koyYer(G.sec,i);G.sec=null;kaydet();render();};el.append(y);return;}
+    const e=tasEl(t),on=G.sec===t;if(iyi.has(t))e.classList.add('hazir');if(okeyMi(t)&&yardim())e.classList.add('okey');if(G.yeniT===t)e.classList.add('yeni');if(on)e.classList.add('secili');if(G.anim){e.classList.add('deal');e.style.setProperty('--i',i);}isaretle(t,e);
+    dugme(e,()=>{G.sec=on?null:t;render();},tasAd(t)+(okeyMi(t)&&yardim()?', okey':''));e.setAttribute('aria-pressed',on);
+    e.onkeydown=k=>{const g={ArrowLeft:-1,ArrowRight:1,ArrowUp:-KOL,ArrowDown:KOL}[k.key];if(k.key==='Enter'||k.key===' '){if(!k.repeat){k.preventDefault();e.click();el2(tasNo(t))?.focus();}}
+      else if(g&&i+g>=0&&i+g<SIRA*KOL){k.preventDefault();koyYer(t,i+g);kaydet();render();el2(tasNo(t))?.focus();}};
+    e.onpointerdown=v=>surukle(v,e,t);y.append(e);el.append(y);});}
+// taşı parmakla ya da fareyle tutup taşımak
+function surukle(v,e,t){if(v.button||TUT)return;const x0=v.clientX,y0=v.clientY,id=v.pointerId;let ok=false;
+  const oy=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!ok&&Math.hypot(dx,dy)<7)return;if(!ok){ok=true;TUT=t;e.classList.add('tut');}e.style.translate=`${dx}px ${dy}px`;};
+  const son=v=>{if(v.pointerId!==id)return;removeEventListener('pointermove',oy);removeEventListener('pointerup',son);removeEventListener('pointercancel',son);if(!ok)return;TUT=null;
+    const alt=v.type==='pointerup'?document.elementsFromPoint(v.clientX,v.clientY):[],y=alt.find(x=>x.classList.contains('yuva'));
+    if(!y&&birak(t,alt,e))return;if(y){koyYer(t,+y.dataset.i);sfx2('tik');}G.sec=null;kaydet();render();};
+  addEventListener('pointermove',oy);addEventListener('pointerup',son);addEventListener('pointercancel',son);}
+function dizerim(f){G.raf=f(G.hands[0]);G.sec=null;sfx2('tik');kaydet();render();}
+// botun çektiği taş masadan onun tahtasına uçar
+async function ucur(r,p,t){sfx2('tas');render();if(!r)return;const e=tasEl(t),k=$('s'+p),h=(k.querySelector('.tahta')||k).getBoundingClientRect();delete e.dataset.no;e.classList.add('giden');Object.assign(e.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(e);e.getBoundingClientRect();
+  e.style.translate=`${h.left+h.width/2-r.left-r.width/2}px ${h.top+h.height/2-r.top-r.height/2}px`;e.style.scale=.6;await sleep(420);e.remove();await sleep(250);}
+// sesler: Tavla'nın gerçek pul kayıtları (Kenney Casino Audio, CC0)
+const TS=[[3.905,.16],[4.215,.145],[4.511,.173],[4.834,.152],[5.136,.166]],TDOSYA=bekle(600).then(()=>fetch('sesler/tavla.mp3?2')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson=0;
+async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=3.835*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-3.9083));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
+function sfx2(k){if(muted||!sesAc())return;if(!TB)return void sesHazir();const v=SPD[OPT.spd],cal=(g,vol,hiz)=>{let i=Math.random()*4|0;if(i>=tson)i++;tson=i;const s=AC.createBufferSource(),a=AC.createGain();s.buffer=TB;s.playbackRate.value=hiz+Math.random()*.12;a.gain.value=vol;s.connect(a).connect(AC.destination);s.start(AC.currentTime+g,TS[i][0]+TK-.004,TS[i][1]+.03);};
+  if(k==='dagit')for(let i=0;i<12;i++)cal(i*.05*v+Math.random()*.02,.3+Math.random()*.25,1.15);else if(k==='per')for(let i=0;i<4;i++)cal((.25+i*.07)*v,.55,1.08);else if(k==='tik')cal(0,.35,1.25);else cal(.3*v,.85,1.02);}
+
+// ---- ortak küçük işler ----
+function coz(t){const m=new Map(taslar().map(c=>['k'+tasNo(c),c]));return JSON.parse(t,(k,v)=>{if(typeof v!=='string'||!/^k\d+$/.test(v))return v;if(!m.has(v))throw 0;return m.get(v);});} // taşlar "k12" diye yazılır, açılırken aynı taş hep aynı nesne olur
+const yazT=a=>JSON.stringify(Object.fromEntries(a.map(k=>[k,G[k]])),(k,v)=>v&&v.d!=null&&v.r!=null?'k'+tasNo(v):v);
+const okut=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+function rozetCiz(R,a){const ks=Object.keys(R);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>a[k]).length}/${ks.length})`;$('rozetBox').innerHTML=ks.map(k=>`<li class="${a[k]?'var':''}">${a[k]?R[k][0]:'🔒'} <b>${R[k][1]}</b><small>${R[k][2]}</small></li>`).join('');}
+function vitrin(l){$('fan').innerHTML='';l.forEach(([s,r],i)=>{const e=tasEl({s,r});e.style.animationDelay=i*60+'ms';$('fan').append(e);});}
+document.querySelectorAll('.tasOrnek').forEach(e=>{const ad=[];e.setAttribute('role','img');for(const g of e.dataset.k.split(';')){const d=document.createElement('div');for(const x of g.split(' ')){const [s,r]=x.split('-').map(Number);d.append(tasEl({s,r}));ad.push(tasAd({s,r}));}e.append(d);}e.setAttribute('aria-label',ad.join(', '));});
+for(const i of ['ayar','atilan'])$(i).onclick=e=>{if(e.target===$(i))$(i).close();};
+$('ayarBtn').onclick=()=>$('ayar').showModal();
+if(OPT.yardim!=='yok')OPT.yardim='var';
