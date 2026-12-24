@@ -18,7 +18,7 @@
 - **51:** iki deste, iki joker; düz ya da katlamalı, 3, 5 veya 7 el. Botlar çıkmamış kartları sayarak karar verir. Kendi rozetleri ve sesli lafları var
 - **Okey:** 6, 12 veya 20 puandan başlar, taşı ıstakada parmakla sürükleyerek dizersin. Göstergeyi gösterme, okey atarak ve yedi çiftle bitirme var. Kendi rozetleri ve sesli lafları var
 - **101:** katlamalı ya da katlamasız, tekli ya da eşli, 3, 5, 7 veya 11 el. Seri veya çift açılır, yerdeki perlere taş işlenir, yanlış açana ve işleyen taşı atana ceza yazılır. Kendi rozetleri ve sesli lafları var
-- Okey ve 101 yardımlı ya da yardımsız oynanır; yardımsızda ipucu ve işaret yok, perlerini kendin takip edersin
+- Okey ve 101 yardımlı ya da yardımsız oynanır; yardımsızda ipucu ve işaret yok, perlerini kendin takip edersin. Telefonda ikisi de yan açılır, telefonu yan tutman yeterli
 - **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar ya da zarlar gelir, sonucu paylaşılır
 - **Seviyeler:** bütün oyunlar aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar

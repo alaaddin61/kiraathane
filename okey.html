@@ -13,14 +13,12 @@
 <link rel="icon" href="as-192.png">
 <link rel="apple-touch-icon" href="as-192.png">
 <link rel="stylesheet" href="ortak.css?6">
-<link rel="stylesheet" href="okey/tas.css?1">
+<script src="okey/yan.js?1"></script>
+<link rel="stylesheet" href="okey/tas.css?2">
 <style>
-#table{--t:clamp(34px,min(13vw,7.6vh),72px);--y:min(calc((100vw - 38px)/9),calc((100vh - 250px)*.125),72px);height:100vh;height:100dvh;grid-template-areas:"a2 s2 a1" "s3 orta s1" "a3 mid a0" "panel panel panel" "s0 s0 s0";grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:6px 4px;align-items:center;justify-items:center;padding-top:calc(58px + var(--st))}
-#s0{grid-area:s0}#s1{grid-area:s1}#s2{grid-area:s2}#s3{grid-area:s3}#a0{grid-area:a0}#a1{grid-area:a1}#a2{grid-area:a2}#a3{grid-area:a3}#mid{grid-area:mid;align-self:stretch;gap:2px}#orta{grid-area:orta}
-@media (min-width:601px){#table{max-width:1000px;margin:0 auto}}
-@media (max-height:480px){#table{--t:31px;--y:min(calc((100vw - 230px)/9),calc((100vh - 190px)*.235),60px);grid-template-areas:"a2 s2 a1 mid" "s3 orta s1 panel" "a3 s0 a0 panel" "ist ist ist panel";grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr) 170px;grid-template-rows:auto minmax(0,1fr) auto auto;padding-top:6px;padding-bottom:calc(6px + var(--sb));gap:2px 6px;max-width:none}#s0{display:contents}#s0 .kunye{grid-area:s0}#istaka{grid-area:ist}#mid{padding-top:46px}#panel{align-self:center}.atik{height:calc(var(--t)*1.393 + 9px);width:calc(var(--t) + 8px)}.atik .tas{left:4px;top:3px}}
-#panel{grid-area:panel}
-#mid{align-self:stretch;gap:2px}
+#table{--y:calc(41*var(--u))}
+#saha{grid-area:orta;position:relative;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--u));min-height:0}#saha::before{content:"";position:absolute;inset:calc(-30*var(--u)) 0;z-index:-1;background:url(okey/gobek.webp) center/auto 100% no-repeat;opacity:.13}
+#orta{--t:calc(42*var(--u));gap:calc(16*var(--u))}
 </style>
 </head>
 <body>
@@ -101,20 +99,15 @@
 <div id="trumpBadge" hidden><small></small><b></b></div>
 <div id="over" hidden><div class="box"><h2></h2><p id="yeniRozet"></p><div id="acilan"></div><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
 <div id="table">
-  <button class="atik" id="a2"></button>
-  <div class="seat" id="s2"><div class="name"></div><div class="info"></div><div class="tahta"></div></div>
-  <button class="atik" id="a1"></button>
-  <div class="seat" id="s3"><div class="name"></div><div class="info"></div><div class="tahta"></div></div>
-  <div id="orta"><button id="deste" aria-label="Ortadan taş çek"></button><div id="gos" role="img"></div><div id="okeyT" role="img"></div></div>
-  <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="tahta"></div></div>
-  <button class="atik" id="a3"></button>
-  <div id="mid"><small id="status"></small><div id="msg" role="status"></div></div>
-  <button class="atik" id="a0"></button>
-  <div id="panel"></div>
-  <div class="seat" id="s0"><div class="kunye"><div class="name"></div><div class="info"></div></div><div id="istaka"></div></div>
+  <div id="sol"><button class="atik" id="a2"></button><div class="seat" id="s3"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><button class="atik" id="a3"></button></div>
+  <div id="ust"><div class="seat" id="s2"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div></div>
+  <div id="sag"><button class="atik" id="a1"></button><div class="seat" id="s1"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><button class="atik" id="a0"></button></div>
+  <div id="saha"><div id="orta"><button id="deste" aria-label="Ortadan taş çek"></button><div id="gos" role="img"></div><div id="okeyT" role="img"></div></div><div class="rz"></div></div>
+  <div id="alt"><div id="mid"><div id="msg" role="status"></div></div><div class="seat" id="s0"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><div id="panel"></div></div>
+  <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
 <script src="ortak.js?12"></script>
-<script src="okey/tas.js?1"></script>
+<script src="okey/tas.js?2"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],deste:[],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -197,11 +190,11 @@ function seriDiz(h){const {tamlar,yarim}=enIyi(h),b=dok(h,tamlar);b.push(...yari
 if(!['6','12','20'].includes(OPT.okey))OPT.okey='6';
 const art=n=>n<0?'−'+-n:n?'+'+n:'0';
 function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='cek';
-  for(let p=0;p<4;p++){const s=$('s'+p),nm=s.querySelector('.name');nm.textContent=N[p];nm.className='name'+(G.turn===p?' turn':'');s.querySelector('.info').innerHTML=G.asama?`<b>${G.scores[p]}</b> puan`:'';
+  for(let p=0;p<4;p++){oturak(p,N[p]).innerHTML=G.asama?`<b>${G.scores[p]}</b> puan`:'';
     const a=$('a'+p),l=G.atik[p],al=cekilir&&p===3&&l.length;a.className='atik'+(al?' al':l.length?'':' bos');yigin(a,l);
     a.setAttribute('aria-label',al?'Yerdeki taşı al: '+tasAd(l.at(-1)):`${N[p]}: atılan taşlar`);a.onclick=al?alirim:p===0&&ben&&G.asama==='oyna'&&G.sec?atarim:atilanlar;}
   desteCiz(cekilir);
-  $('status').textContent=G.asama?(G.gun?'Günün Eli':`${G.hand}. el`):'';
+  $('table').querySelector('.rz').innerHTML=G.asama?`<span>${G.gun?'Günün Eli':G.hand+'. el'}</span><span class="${yardim()?'ye':'ki'}">${yardim()?'Yardımlı':'Yardımsız'}</span>`:'';
   if(!TUT)istaka();panel(ben);
   ucusCiz();}
 const isaretle=()=>{};
@@ -211,8 +204,7 @@ const bitis=()=>G.asama==='oyna'?G.sec&&biter(G.hands[0],G.sec)||(yardim()?biter
 function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const b=(ad,f,on=true,sinif='')=>{const x=document.createElement('button');x.textContent=ad;x.disabled=!on;x.className=sinif;x.onclick=f;el.append(x);};
   if(ben&&gosterir(0))b('Göstergeyi göster',gosteririm,true,'goster');
   if(ben&&G.asama==='cek'){b('Taş çek',cekerim);if(G.atik[3].length)b('Yerden al',alirim);}
-  else{const s=ben&&bitis();if(ben&&!yardim())b('Bitir',()=>s&&G.sec?bitiririm(s):msg(G.sec?'Elin tamam değil':'Önce atacağın taşı seç'),true,'sade');else if(s)b(s.kat>1?`Bitir (${s.kat} katı)`:'Bitir',()=>bitiririm(s),true,'bitir');b('At',()=>atarim(),!!(ben&&G.sec));}
-  b('Seri diz',()=>dizerim(seriDiz),true,'sade');b('Çift diz',()=>dizerim(ciftDiz),true,'sade');}
+  else{const s=ben&&bitis();if(ben&&!yardim())b('Bitir',()=>s&&G.sec?bitiririm(s):msg(G.sec?'Elin tamam değil':'Önce atacağın taşı seç'),true,'sade');else if(s)b(s.kat>1?`Bitir (${s.kat} katı)`:'Bitir',()=>bitiririm(s),true,'bitir');b('At',()=>atarim(),!!(ben&&G.sec));}}
 function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('tas');kaydet();msg(okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
 function alirim(){if(G.turn!==0||!G.bit||G.asama!=='cek'||!G.atik[3].length)return;const t=G.atik[3].at(-1);kalk(t,0);al(0);G.yeniT=t;sfx2('tas');kaydet();msg('');render();odak('#istaka .yeni');}
 function gosteririm(){G.gosterdi=0;sfx('win');msg('Göstergeyi gösterdin, ötekiler 1 puan kaybeder');kaydet();render();}
@@ -255,7 +247,7 @@ const shareGun=g=>paylas(`🀄 Okey Günün Eli, ${dayText(g.d)}\n${gunSoz(g)}\n
 // ---- akış ----
 function tablo(son,yeni,puan,hand){const N=names(),o=$('over'),ws=kazanan(),b=G.biten;if(son&&!G.gun)sfx(ws.includes(0)?'end':'fail');
   const nasil=b?[b.cift?'yedi çiftle':'',b.okey?'okey atarak':''].filter(x=>x).join(' ve '):'';
-  $('yeniRozet').textContent=[!b?'Taşlar bitti, el berabere':`${b.p?N[b.p]:'Sen'} ${nasil?nasil+' ':''}bitirdi${ek(b.p)}`+(b.kat>1?`, ceza ${b.kat} katı`:''),G.gosterdi!=null?`Göstergeyi ${G.gosterdi?N[G.gosterdi]+' gösterdi':'sen gösterdin'}`:'',yeni.length?'Yeni rozet: '+yeni.map(k=>ROZET[k][0]+' '+ROZET[k][1]).join(', '):'',puan].filter(x=>x).join('\n');
+  $('yeniRozet').textContent=[!b?'Taşlar bitti, el berabere':`${b.p?N[b.p]:'Sen'} ${nasil?nasil+' ':''}bitirdi${ek(b.p)}`+(b.kat>1?`, ceza ${b.kat} katı`:''),G.gosterdi!=null?`Göstergeyi ${G.gosterdi?N[G.gosterdi]+' gösterdi':'sen gösterdin'}`:'',yeni.length?'Yeni rozet: '+yeni.map(k=>ROZET[k][0]+' '+ROZET[k][1]).join(', '):'',puan].filter(x=>x).join(innerHeight<480?' · ':'\n');
   const a=$('acilan');a.innerHTML='';b?.g.forEach(k=>{const d=document.createElement('div');k.forEach(t=>d.append(tasEl(t)));a.append(d);});
   const sat=v=>v.map(a=>`<td class="${a<0?'kotu':''}">${art(a)}</td>`).join('');
   $('tbl').innerHTML='<tr><th>El</th>'+N.map(n=>`<th>${n}</th>`).join('')+'</tr>'+G.hist.map((r,i)=>i<G.hist.length-5?'':`<tr><td>${i+1}</td>${sat(r)}</tr>`).join('')+(G.gun?'':'<tr class="tot"><td>Kalan</td>'+G.scores.map(x=>`<td>${art(x).replace('+','')}</td>`).join('')+'</tr>');
