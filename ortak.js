@@ -1,5 +1,7 @@
 // Oyunların ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, batak.html, pisti.html, blof.html, king.html, tavla.html, elli.html, okey.html, yuzbir.html ve sw.js içindeki "ortak.js?12" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, batak.html, pisti.html, blof.html, king.html, tavla.html, elli.html, okey.html, yuzbir.html ve sw.js içindeki "ortak.js?13" sayısı artırılır, yoksa telefon eskisini kullanır.
+// iPhone iki parmakla yakınlaştırmayı ayrıca soruyor
+for(const o of ['gesturestart','touchmove'])document.addEventListener(o,e=>{if(o[0]==='g'||e.touches.length>1)e.preventDefault();},{passive:false});
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <!-- Kart desenleri: Adrian Kennard, me.uk/cards (CC0), github.com/letele/playing-cards -->
 <symbol id="p0" viewBox="-500 -500 1000 1000" overflow="visible"><path d="M0 -500C100 -250 355 -100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500L-130 500C-85 400 -35 385 -35 185A10 10 0 0 0 -55 185A150 150 0 0 1 -355 185C-355 -100 -100 -250 0 -500Z"/></symbol>

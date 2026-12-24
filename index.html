@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="as-192.png">
 <link rel="apple-touch-icon" href="as-192.png">
-<link rel="stylesheet" href="ortak.css?6">
+<link rel="stylesheet" href="ortak.css?7">
 <style>
 #intro h1{font-size:clamp(40px,11vw,80px)}
 a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
@@ -43,8 +43,8 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
     <a class="mode" href="king.html"><span class="mini" data-k="0-12 1-13"></span><span><b>King</b>Cezalardan kaç, kozda el topla. Rıfkı'yı alan yandı.<small id="kingD"></small></span></a>
     <a class="mode" href="tavla.html"><span class="mini"><img src="tavla/ak1.webp" alt="" width="56" height="56"><img src="tavla/z5.webp" alt="" width="54" height="54" style="margin:-10px 0 0 -26px"></span><span><b>Tavla</b>Zar at, pul kır, mars et. Tek parti ya da maç.<small id="tavlaD"></small></span></a>
     <a class="mode" href="elli.html"><span class="mini" data-k="1-14 1-13"></span><span><b>51</b>Perleri diz, 51'i geç, elini ilk sen bitir.<small id="elliD"></small></span></a>
-    <a class="mode" href="okey.html"><span class="mini"><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?2) 100.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;rotate:-6deg"></i><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?2) 0.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:3px;rotate:5deg"></i></span><span><b>Okey</b>Taşlarını diz, okeyi yakala, elini ilk sen bitir.<small id="okeyD"></small></span></a>
-    <a class="mode" href="yuzbir.html"><span class="mini"><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?2) 75.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007"></i><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?2) 83.33% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:1px"></i><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?2) 91.67% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:1px"></i></span><span><b>101</b>Perlerini diz, 101 ile aç, elindekileri bitir.<small id="yuzbirD"></small></span></a>
+    <a class="mode" href="okey.html"><span class="mini"><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?3) 100.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;rotate:-6deg"></i><i style="display:inline-block;width:38px;aspect-ratio:112/156;border-radius:5px;background:url(okey/taslar.webp?3) 0.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:3px;rotate:5deg"></i></span><span><b>Okey</b>Taşlarını diz, okeyi yakala, elini ilk sen bitir.<small id="okeyD"></small></span></a>
+    <a class="mode" href="yuzbir.html"><span class="mini"><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?3) 75.00% 75%/1300% 500%;box-shadow:0 3px 6px #0007"></i><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?3) 83.33% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:1px"></i><i style="display:inline-block;width:27px;aspect-ratio:112/156;border-radius:4px;background:url(okey/taslar.webp?3) 91.67% 75%/1300% 500%;box-shadow:0 3px 6px #0007;margin-left:1px"></i></span><span><b>101</b>Perlerini diz, 101 ile aç, elindekileri bitir.<small id="yuzbirD"></small></span></a>
   </div>
   <details id="kur">
     <summary>Telefona uygulama gibi kur</summary>
@@ -67,7 +67,7 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
     <div>Botlar konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
     <button>Tamam</button>
 </form></dialog>
-<script src="ortak.js?12"></script>
+<script src="ortak.js?13"></script>
 <script>
 // Oyun seçme ekranı. Yeni oyun eklenince: yukarıya bir <a class="mode">, aşağıdaki listeye kayıt adı, sw.js'e dosya adı.
 const render=()=>{}; // ortak.js ayar değişince masayı çizdirir, burada masa yok

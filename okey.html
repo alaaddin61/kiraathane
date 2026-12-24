@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="as-192.png">
 <link rel="apple-touch-icon" href="as-192.png">
-<link rel="stylesheet" href="ortak.css?6">
-<script src="okey/yan.js?1"></script>
-<link rel="stylesheet" href="okey/tas.css?2">
+<link rel="stylesheet" href="ortak.css?7">
+<script src="okey/yan.js?2"></script>
+<link rel="stylesheet" href="okey/tas.css?3">
 <style>
 #table{--y:calc(41*var(--u))}
 #saha{grid-area:orta;position:relative;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--u));min-height:0}#saha::before{content:"";position:absolute;inset:calc(-30*var(--u)) 0;z-index:-1;background:url(okey/gobek.webp) center/auto 100% no-repeat;opacity:.13}
@@ -89,7 +89,7 @@
     <li>Birinin puanı sıfıra inince oyun biter, puanı en çok kalan kazanır.</li></ul>
   <details><summary>Yardımlı ve yardımsız</summary><ul>
     <li>Yardımlıda hazır perlerin altı çizilir, okeyde yıldız olur, 💡 ipucu verir, elin tamamlanınca oyun söyler.</li>
-    <li>Yardımsızda bunların hiçbiri yok, gerçek masadaki gibi kendin takip edersin. Bitirmek için atacağın taşı seçip "Bitir"e bas.</li></ul></details>
+    <li>Yardımsızda bunların hiçbiri yok, gerçek masadaki gibi kendin takip edersin. Taşlar geldiği gibi durur, dizme düğmeleri çıkmaz. Bitirmek için atacağın taşı seçip "Bitir"e bas.</li></ul></details>
   <details><summary>Günün Eli</summary><ul>
     <li>O gün oynayan herkese aynı taşlar gelir. Sen başlarsın, botlar zor.</li>
     <li>Günde bir kez oynanır, sonucunu paylaşabilirsin.</li></ul></details>
@@ -106,8 +106,8 @@
   <div id="alt"><div id="mid"><div id="msg" role="status"></div></div><div class="seat" id="s0"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><div id="panel"></div></div>
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
-<script src="ortak.js?12"></script>
-<script src="okey/tas.js?2"></script>
+<script src="ortak.js?13"></script>
+<script src="okey/tas.js?3"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],deste:[],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -191,7 +191,7 @@ if(!['6','12','20'].includes(OPT.okey))OPT.okey='6';
 const art=n=>n<0?'−'+-n:n?'+'+n:'0';
 function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='cek';
   for(let p=0;p<4;p++){oturak(p,N[p]).innerHTML=G.asama?`<b>${G.scores[p]}</b> puan`:'';
-    const a=$('a'+p),l=G.atik[p],al=cekilir&&p===3&&l.length;a.className='atik'+(al?' al':l.length?'':' bos');yigin(a,l);
+    const a=$('a'+p),l=G.atik[p],al=cekilir&&p===3&&l.length;a.className='atik'+(al&&yardim()?' al':l.length?'':' bos');yigin(a,l);
     a.setAttribute('aria-label',al?'Yerdeki taşı al: '+tasAd(l.at(-1)):`${N[p]}: atılan taşlar`);a.onclick=al?alirim:p===0&&ben&&G.asama==='oyna'&&G.sec?atarim:atilanlar;}
   desteCiz(cekilir);
   $('table').querySelector('.rz').innerHTML=G.asama?`<span>${G.gun?'Günün Eli':G.hand+'. el'}</span><span class="${yardim()?'ye':'ki'}">${yardim()?'Yardımlı':'Yardımsız'}</span>`:'';
@@ -205,8 +205,8 @@ function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const
   if(ben&&gosterir(0))b('Göstergeyi göster',gosteririm,true,'goster');
   if(ben&&G.asama==='cek'){b('Taş çek',cekerim);if(G.atik[3].length)b('Yerden al',alirim);}
   else{const s=ben&&bitis();if(ben&&!yardim())b('Bitir',()=>s&&G.sec?bitiririm(s):msg(G.sec?'Elin tamam değil':'Önce atacağın taşı seç'),true,'sade');else if(s)b(s.kat>1?`Bitir (${s.kat} katı)`:'Bitir',()=>bitiririm(s),true,'bitir');b('At',()=>atarim(),!!(ben&&G.sec));}}
-function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('tas');kaydet();msg(okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
-function alirim(){if(G.turn!==0||!G.bit||G.asama!=='cek'||!G.atik[3].length)return;const t=G.atik[3].at(-1);kalk(t,0);al(0);G.yeniT=t;sfx2('tas');kaydet();msg('');render();odak('#istaka .yeni');}
+function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('cek');kaydet();msg(yardim()&&okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
+function alirim(){if(G.turn!==0||!G.bit||G.asama!=='cek'||!G.atik[3].length)return;const t=G.atik[3].at(-1);kalk(t,0);al(0);G.yeniT=t;sfx2('cek');kaydet();msg('');render();odak('#istaka .yeni');}
 function gosteririm(){G.gosterdi=0;sfx('win');msg('Göstergeyi gösterdin, ötekiler 1 puan kaybeder');kaydet();render();}
 const sirayiBitir=()=>{G.sec=G.yeniT=null;const f=G.bit;G.bit=null;$('hintBtn').hidden=true;msg('');render();f();};
 function atarim(r){const t=G.sec;if(!t||G.turn!==0||!G.bit||G.asama!=='oyna')return;if(yardim()&&okeyMi(t)&&!biter(G.hands[0],t)&&!confirm('Bu taş okey, her taşın yerine geçer. Yine de atılsın mı?')){G.sec=null;return render();}

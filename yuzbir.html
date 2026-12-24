@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kıraathane">
@@ -12,21 +12,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="as-192.png">
 <link rel="apple-touch-icon" href="as-192.png">
-<link rel="stylesheet" href="ortak.css?6">
-<script src="okey/yan.js?1"></script>
-<link rel="stylesheet" href="okey/tas.css?2">
+<link rel="stylesheet" href="ortak.css?7">
+<script src="okey/yan.js?2"></script>
+<link rel="stylesheet" href="okey/tas.css?3">
 <style>
 #table{--y:calc(37*var(--u))}
-#saha{grid-area:orta;display:flex;gap:calc(6*var(--u));min-height:0;min-width:0}
-/* açılan perlerin koyu kareli alanı; çiftler sağda ayrı durur */
-#yer,#yerC{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:calc(5*var(--u)) calc(8*var(--u));align-content:flex-start;overflow:auto;border-radius:calc(4*var(--u));padding:calc(6*var(--u));background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,#0000 1px calc(18*var(--u))),repeating-linear-gradient(#ffffff0d 0 1px,#0000 1px calc(18*var(--u))),#00000061;box-shadow:inset 0 0 calc(10*var(--u)) #0008,0 1px 0 #ffffff1a}#yerC{flex:0 0 calc(146*var(--u))}#yerC[hidden]{display:none}
-#yer:empty::before{content:"Açılan perler buraya gelir";margin:auto;opacity:.45;font-size:max(11px,calc(13*var(--u)));align-self:center}
-#kolon{flex:none;width:calc(112*var(--u));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:calc(3*var(--u))}#orta{gap:calc(5*var(--u));margin-top:calc(7*var(--u))}#orta small{display:none}#kolon{--t:calc(28*var(--u))}
-#trumpBadge#trumpBadge{position:static;display:flex;align-items:center;justify-content:center;gap:calc(5*var(--u));padding:calc(2*var(--u));border-radius:calc(3*var(--u));background:#0006;border-color:#ffffff26}#trumpBadge[hidden]{display:none!important}#trumpBadge small{font-size:max(8px,calc(9*var(--u)));letter-spacing:.06em}#trumpBadge b{font-size:calc(15*var(--u));color:#ffdc7a}
-.per{display:flex;padding:0;margin:0;border-radius:3px}.per[role=button]{cursor:pointer}.per.olur{box-shadow:0 0 0 2.5px #8ee04a,0 0 14px #8ee04a}
-.yerOkey::after{content:attr(data-r);position:absolute;inset:auto 0 0;text-align:center;font:800 calc(var(--t)*.36)/1.25 system-ui;color:#fff;background:#d98200;border-radius:0 0 12% 12%}.yerOkey:not([data-r])::after{content:"★"}
-.sik{gap:calc(4*var(--u)) calc(6*var(--u))!important;padding:calc(4*var(--u))!important}.sik .per{overflow:hidden;box-shadow:0 1.5px 0 #c9c4b6,0 2.5px 0 #77736a,0 3px 4px #0008}.sik .per.olur{box-shadow:0 0 0 2.5px #8ee04a,0 0 14px #8ee04a}.sik .tas{margin-bottom:calc(var(--t)*-.37)}.sik .yerOkey::after{bottom:26.5%;font-size:calc(var(--t)*.42);line-height:1;border-radius:0}
+#saha{grid-area:orta;display:flex;justify-content:center;gap:calc(5*var(--u));min-height:0;min-width:0}
+/* açılan perlerin kareli alanı: 13 + 13 sütun, sağda çiftler için 6 sütun */
+#yer,#yerC{position:relative;box-sizing:content-box;flex:none;width:calc(26.4*var(--t));overflow:hidden auto;scrollbar-width:none;border-radius:calc(3*var(--u));background:repeating-linear-gradient(90deg,#0000 0 calc(var(--bol)*var(--t) - 1px),#ffffff70 0 calc(var(--bol)*var(--t))),repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 0 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 100% 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(#ffffff12 0 1px,#0000 1px calc(var(--t)*1.393)),#04140dbd;box-shadow:inset 0 0 calc(8*var(--u)) #0008,0 1px 0 #ffffff1a;--bol:13.2;--sut:13}#yerC{width:calc(6*var(--t));--bol:2;--sut:3}
+#yer:empty::before{content:"Açılan perler buraya gelir";position:absolute;inset:0;display:grid;place-items:center;opacity:.5;font-size:max(11px,calc(13*var(--u)))}
+#kolon{flex:none;width:calc(66*var(--u));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:calc(3*var(--u));--t:calc(23*var(--u))}#orta{flex-wrap:wrap;gap:calc(9*var(--u)) calc(3*var(--u))}#kolon #gos,#kolon #okeyT{padding:calc(1.5*var(--u))}#orta small{display:none}#deste{order:3}#kolon .rz{gap:calc(2*var(--u))}#kolon .rz span{padding:calc(1*var(--u)) 0;line-height:1.15;font-size:max(8px,calc(9.5*var(--u)))}
+#trumpBadge#trumpBadge{position:static;display:flex;align-items:center;justify-content:center;gap:calc(4*var(--u));padding:calc(1*var(--u));border-radius:calc(3*var(--u));background:#0006;border-color:#ffffff26}#trumpBadge[hidden]{display:none!important}#trumpBadge small{font-size:max(7px,calc(8*var(--u)))}#trumpBadge b{font-size:calc(14*var(--u));color:#ffdc7a}
+.per{position:absolute;display:flex;border-radius:2px}.per .tas{box-shadow:0 .6px 0 #8f8770,0 1.5px 2px #0009}.per[role=button]{cursor:pointer}.per.olur{z-index:1;box-shadow:0 0 0 2px #8ee04a,0 0 12px #8ee04a}
+.yerOkey::after{content:attr(data-r);position:absolute;left:0;right:0;top:calc(min(var(--rh),var(--t)*1.393) - var(--t)*.48);text-align:center;font:800 calc(var(--t)*.44)/1.1 system-ui;color:#fff;background:#d98200}.yerOkey:not([data-r])::after{content:"★"}
 .isler::before{content:"";position:absolute;left:6%;bottom:7%;width:24%;aspect-ratio:1;border-radius:50%;background:#2f8fe8;box-shadow:0 0 0 1.5px #fff}
+/* eldeki sayı */
+#mid{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:calc(6*var(--u))}#elde{position:relative;flex:none;display:flex;align-items:center;gap:calc(5*var(--u));padding:calc(3*var(--u)) calc(9*var(--u));border-radius:calc(5*var(--u));color:#fff;background:linear-gradient(#c9534f,#7f1b1e);box-shadow:inset 0 0 0 1px #ffffff59,0 1px 4px #0009}#elde[hidden]{display:none}#elde::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:calc(5*var(--u)) solid #0000;border-top-color:#7f1b1e;border-bottom:0}#elde small{font-size:max(8px,calc(8.5*var(--u)));letter-spacing:.04em}#elde b{font-size:calc(16*var(--u));line-height:1.1}
 </style>
 </head>
 <body>
@@ -89,6 +90,7 @@
   <p>İstersen 101 yerine <b>5 çift</b> ile de açabilirsin. Çift aynı renk ve sayıdan iki taştır. Çift açan yeni per indiremez, yalnızca çift indirir ve yerdeki perlere taş işler.</p>
   <h3>5. İşlemek</h3>
   <p>Açtıktan sonra yerdeki perlere, kimin olduğuna bakmadan taş ekleyebilirsin. Taşı seçip pere dokun ya da üstüne sürükle.</p>
+  <p>Istakanın üstündeki kırmızı kutu iki modda da durur. Açmadan önce yan yana dizdiğin perlerin toplamını, açtıktan sonra elinde kalanların toplamını gösterir.</p>
   <h3>6. Puan</h3>
   <ul>
     <li>Son taşını atan eli bitirir ve <b>−101</b> yazar.</li>
@@ -104,7 +106,7 @@
     <li>Katlamasızda herkese 101 ya da 5 çift yeter.</li></ul></details>
   <details><summary>Yardımlı ve yardımsız</summary><ul>
     <li>Yardımlıda hazır perlerin altı çizilir, toplamın düğmede yazar, yerde işleyen taşlarda mavi nokta olur, 💡 ipucu verir ve ceza yiyecekken oyun seni uyarır.</li>
-    <li>Yardımsızda bunların hiçbiri yok. Toplamı kendin sayarsın, yanlış açarsan ya da işleyen taşı atarsan cezayı yersin.</li></ul></details>
+    <li>Yardımsızda bunların hiçbiri yok. Taşlar geldiği gibi durur, dizme düğmeleri çıkmaz. Yanlış açarsan ya da işleyen taşı atarsan cezayı yersin.</li></ul></details>
   <details><summary>Eşli</summary><ul>
     <li>Karşındaki oyuncu ortağın olur, puanlarınız toplanır.</li>
     <li>Biriniz bitirince ortağı elinde kalanları yazmaz.</li>
@@ -121,11 +123,11 @@
   <div id="ust"><div class="seat" id="s2"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div></div>
   <div id="sag"><button class="atik" id="a1"></button><div class="seat" id="s1"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><button class="atik" id="a0"></button></div>
   <div id="saha"><div id="yer"></div><div id="kolon"><div class="rz"></div><div id="orta"><button id="deste" aria-label="Ortadan taş çek"></button><div id="gos" role="img"></div><div id="okeyT" role="img"></div></div><div id="trumpBadge" hidden><small>BARAJ</small><b></b></div></div><div id="yerC"></div></div>
-  <div id="alt"><div id="mid"><div id="msg" role="status"></div></div><div class="seat" id="s0"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><div id="panel"></div></div>
+  <div id="alt"><div id="mid"><div id="msg" role="status"></div><div id="elde" hidden><small></small><b></b></div></div><div class="seat" id="s0"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><div id="panel"></div></div>
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
-<script src="ortak.js?12"></script>
-<script src="okey/tas.js?2"></script>
+<script src="ortak.js?13"></script>
+<script src="okey/tas.js?3"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],yer:[],deste:[],acti:[0,0,0,0],cift:[],ceza:[0,0,0,0],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -219,19 +221,23 @@ const secenek=(k,l)=>{if(!l.includes(OPT[k]))OPT[k]=l[0];};secenek('yEl',['3','5
 const art=n=>n<0?'−'+-n:''+n,puani=p=>G.scores[p]+(G.es?G.scores[(p+2)%4]:0);
 function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='cek',ust=G.atik[3].at(-1),al=cekilir&&ust&&!okeyMi(ust)&&(!yardim()||alinir(0));
   for(let p=0;p<4;p++){oturak(p,(G.es&&p===2?'🤝 ':'')+N[p]).innerHTML=G.asama?`<span><b>${art(puani(p))}</b> · ${G.hands[p].length} taş</span><span class="ac">${G.acti[p]?`<b>${G.cift[p]?G.acti[p]+' çift':G.acti[p]+' ile'} açtı${ek(p)}</b>`:''}${G.ceza[p]?` <i>+${G.ceza[p]} ceza</i>`:''}</span>`:'';
-    const a=$('a'+p),l=G.atik[p];a.className='atik'+(p===3&&al?' al':l.length?'':' bos');yigin(a,l,p===1||p===2?1:3);
+    const a=$('a'+p),l=G.atik[p];a.className='atik'+(p===3&&al&&yardim()?' al':l.length?'':' bos');yigin(a,l,p===1||p===2?1:3);
     a.setAttribute('aria-label',p===3&&al?'Yerdeki taşı al: '+tasAd(ust):`${N[p]}: atılan taşlar`);a.onclick=p===3&&al?alirim:p===0&&ben&&G.asama==='oyna'&&G.sec?atarim:atilanlar;}
   desteCiz(cekilir);$('kolon').querySelector('.rz').innerHTML=G.asama?`<span class="${yardim()?'ye':'ki'}">${yardim()?'Yardımlı':'Yardımsız'}</span><span class="${G.katla?'ki':'ye'}">${G.katla?'Katlamalı':'Katlamasız'}</span><span>${G.gun?'Günün Eli':`${G.es?'Eşli · ':''}El ${G.hand}/${G.total}`}</span>`:'';
   yerCiz(ben);const tb=$('trumpBadge');tb.hidden=!G.asama||!!G.acti[0];tb.querySelector('b').textContent=G.asama?baraj(0):'';
-  if(!TUT)istaka();panel(ben);ucusCiz();}
+  if(!TUT)istaka();panel(ben);ucusCiz();
+  // kırmızı kutu: açmadan önce dizili perlerin toplamı, açtıktan sonra elde kalan
+  const e=$('elde'),s=G.asama&&!G.acti[0]?hazirPer(false):[],c=G.asama&&!G.acti[0]?hazirPer(true):[],cf=c.length>=3&&toplam(s)<60;e.hidden=!G.asama||!G.hands[0].length;e.firstChild.textContent=G.acti[0]?'ELDE':'DİZİLİ';e.lastChild.textContent=G.acti[0]?G.hands[0].reduce((t,x)=>t+deger(x),0):cf?c.length+' çift':toplam(s);}
 function yerCiz(ben){const y=$('yer'),tek=ben&&G.asama==='oyna'&&G.acti[0]&&G.sec&&G.hands[0].length>1?G.sec:null;C=$('yerC');y.innerHTML=C.innerHTML='';
   G.yer.forEach((m,i)=>{const d=Object.assign(document.createElement('div'),{className:'per'});d.dataset.y=i;m.k.forEach((t,j)=>{const e=tasEl(t);if(okeyMi(t)){e.classList.add('yerOkey');if(!m.cift)e.dataset.r=m.dizi?m.bas+j:m.r;}d.append(e);});
     if(tek&&!m.cift){const u=isle(m,tek);if(u&&yardim())d.classList.add('olur');dugme(d,()=>u?islerim(tek,i):msg('Bu taş oraya işlemiyor'),'Bu pere işle: '+m.k.map(tasAd).join(', '));}(m.cift?C:y).append(d);});
-  // sığmayınca önce taşlar küçülür, sonra alt yarıları örtülür: sayılar okunur kalır
-  C.hidden=!C.children.length;const u=Math.min(innerWidth/740,innerHeight/360);
-  for(const k of [y,C]){const sig=(l,sik)=>{k.classList.toggle('sik',sik);return l.some(w=>{k.style.setProperty('--t',w*u+'px');return k.scrollHeight<=k.clientHeight+1&&k.scrollWidth<=k.clientWidth+1;});};sig([31,29,27,25,23],false)||sig([28,26,24,22,20,18,16,14],true);}}
+  // seriler sayının sütununda durur (1-13), aynı sayılar kendi sütununda biter; perler sırayla sol ve sağ yarıya iner, yer daralınca satırlar üst üste biner. Çiftler sağdaki alanda üçer üçer
+  const alan=$('saha'),u=Math.min(innerWidth/740,innerHeight/360),c=Math.max(8,Math.min(26*u,(alan.clientWidth-$('kolon').offsetWidth-14*u-6)/32.4,(y.clientHeight-3)/((Math.max(y.children.length-1>>1,(C.children.length-1)/3|0,0)*.6+1)*1.393))),h=c*1.393;alan.style.setProperty('--t',c+'px');
+  for(const [k,sat] of [[y,i=>i>>1],[C,i=>i/3|0]]){const l=[...k.children],n=l.length?sat(l.length-1):0,rh=Math.max(h*.6,Math.min(h+1,(k.clientHeight-h-2)/(n||1)));k.style.setProperty('--rh',rh+'px');
+    l.forEach((d,i)=>{const m=G.yer[d.dataset.y];d.style.top=sat(i)*rh+1+'px';d.style.left=c*(m.cift?i%3*2:i%2*13.4+(m.dizi?m.bas-1:Math.max(0,m.r-m.k.length)))+'px';});}}
 const isaretle=(t,e)=>{if(yardim()&&G.yer.length&&!okeyMi(t)&&isler(t))e.classList.add('isler');};
-function birak(t,alt,e){if(G.turn!==0||!G.bit||G.asama!=='oyna')return;const p=alt.map(x=>x.closest?.('.per')).find(x=>x);
+function birak(t,alt,e,v){if(G.turn!==0||!G.bit||G.asama!=='oyna')return;// taşlar küçük: parmağın altındaki ya da en yakınındaki per
+  const uz=x=>{const r=x.getBoundingClientRect();return Math.hypot(Math.max(r.left-v.clientX,0,v.clientX-r.right),Math.max(r.top-v.clientY,0,v.clientY-r.bottom));},p=v&&alt.some(x=>x.id==='yer')?[...$('yer').children].map(x=>[uz(x),x]).filter(x=>x[0]<26).sort((a,b)=>a[0]-b[0])[0]?.[1]:null;
   if(alt.some(x=>x.id==='a0')){G.sec=t;atarim(e.getBoundingClientRect());return true;}
   if(p){const i=+p.dataset.y;if(!G.acti[0])msg('Önce elini açmalısın');else if(G.hands[0].length<2)msg('Son taşını atarak bitir');else if(isle(G.yer[i],t)){islerim(t,i,e.getBoundingClientRect());return true;}else msg('Bu taş oraya işlemiyor');}}
 
@@ -247,9 +253,9 @@ function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const
     b(h.length===1?'At ve bitir':'At',()=>atarim(),!!G.sec||h.length===1,h.length===1?'bitir':'');if(G.yerden)b('Geri ver',geriVer,true,'sade');}
   else b('At',()=>{},false);}
 const inecek=()=>{const p=hazirPer(G.cift[0]);return G.sec&&p.some(m=>m.k.includes(G.sec))?p.filter(m=>m.k.includes(G.sec)):p;};
-function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('tas');kaydet();msg(okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
-function alirim(){const t=G.atik[3].at(-1);if(G.turn!==0||!G.bit||G.asama!=='cek'||!t||okeyMi(t))return;kalk(t,0);yerdenAl(0);G.yeniT=t;sfx2('tas');kaydet();msg('Aldığın taşı bu sırada kullanmalısın');render();odak('#istaka .yeni');}
-function geriVer(){const t=G.yerden;if(!t)return;kalk(t,0);G.hands[0].splice(G.hands[0].indexOf(t),1);G.atik[3].push(t);G.yerden=G.yeniT=G.sec=null;G.asama='cek';sfx2('tas');kaydet();msg('Taşı geri verdin');render();}
+function cekerim(){if(G.turn!==0||!G.bit||G.asama!=='cek')return;const r=$('deste').getBoundingClientRect(),t=cek(0);G.yeniT=t;UCUS.set(tasNo(t),r);sfx2('cek');kaydet();msg(yardim()&&okeyMi(t)?'Okey geldi!':tasAd(t)+' geldi');render();odak('#istaka .yeni');}
+function alirim(){const t=G.atik[3].at(-1);if(G.turn!==0||!G.bit||G.asama!=='cek'||!t||okeyMi(t))return;kalk(t,0);yerdenAl(0);G.yeniT=t;sfx2('cek');kaydet();msg('Aldığın taşı bu sırada kullanmalısın');render();odak('#istaka .yeni');}
+function geriVer(){const t=G.yerden;if(!t)return;kalk(t,0);G.hands[0].splice(G.hands[0].indexOf(t),1);G.atik[3].push(t);G.yerden=G.yeniT=G.sec=null;G.asama='cek';sfx2('cek');kaydet();msg('Taşı geri verdin');render();}
 const yerdenKaldi=per=>G.yerden&&!per.some(m=>m.k.includes(G.yerden))&&(msg('Önce yerden aldığın taşı bir pere koy ya da geri ver'),true);
 function acarim(a){if(!a.ok){G.ceza[0]+=YUZ;sfx('fail');msg('Yanlış açtın, 101 ceza yazıldı');kaydet();return render();}if(yerdenKaldi(a.per))return;a.per.flatMap(m=>m.k).forEach(t=>kalk(t,0));indir(0,a.per);G.sec=null;sfx2('per');sfx('win');msg(G.cift[0]?`${G.acti[0]} çift açtın`:`${G.acti[0]} ile açtın`);kaydet();render();}
 function indirim(p){if(!p.length)return msg('Istakada hazır per yok');if(yerdenKaldi(p))return;p.flatMap(m=>m.k).forEach(t=>kalk(t,0));indir(0,p);G.sec=null;sfx2('per');msg('');kaydet();render();}
