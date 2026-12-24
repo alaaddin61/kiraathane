@@ -137,11 +137,12 @@ button:disabled{opacity:.45;cursor:default}
 #s0 .brk~.c{margin-top:calc(var(--w)*-.55)}
 /* telefon: yan oyuncular küçülür */
 @media (max-width:600px){
-  #table{grid-template-columns:minmax(0,.6fr) minmax(0,2fr) minmax(0,.6fr);padding:calc(60px + var(--st)) 8px calc(8px + var(--sb));gap:4px} /* üst boşluk: düğmeler ve koz rozeti */
-  :root{--w:clamp(44px,min(17vw,9vh),76px)}
+  #table{grid-template-columns:minmax(0,.6fr) minmax(0,2fr) minmax(0,.6fr);padding:calc(clamp(60px,11vh,100px) + var(--st)) 8px calc(clamp(8px,(100vh - 560px)*.27,72px) + var(--sb));gap:4px} /* üst boşluk: düğmeler ve koz rozeti; alt boşluk: bazı Android telefonlarda sayfanın son 50 pikseli ekranın dışında kalıyor */
+  #intro{padding-bottom:calc(72px + var(--sb))}
+  :root{--w:clamp(44px,min(18.4vw,9vh),80px)}#s0{--w:clamp(44px,min(23vw,(100vh - 240px)*.155),96px)}
   .ix{stroke-width:135}
   .backs{--w:19px}.backs .c{margin-left:-15px}.backs .c:first-child{margin-left:0}
-  #s2 .backs{--w:30px}#s2 .backs .c{margin-left:-21px}#s2 .backs .c:first-child{margin-left:0}
+  #s2 .backs{--w:clamp(30px,5.2vh,46px)}#s2 .backs .c{margin-left:calc(var(--w)*-.68)}#s2 .backs .c:first-child{margin-left:0}
   #s1 .info,#s3 .info{font-size:12px}#s1 .info span,#s3 .info span{display:block}#s1 .info i,#s3 .info i{display:none}
   .name{padding:2px 8px;font-size:14px}
   #s1 .name,#s3 .name{padding:2px 5px;font-size:12px;white-space:normal;overflow-wrap:anywhere;border-radius:10px}

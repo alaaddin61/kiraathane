@@ -10,16 +10,16 @@
 <meta name="description" content="Bilgisayara karşı ikili veya eşli Pişti">
 <meta name="theme-color" content="#062417">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="simge-192.png">
-<link rel="apple-touch-icon" href="simge-192.png">
-<link rel="stylesheet" href="ortak.css?5">
+<link rel="icon" href="as-192.png">
+<link rel="apple-touch-icon" href="as-192.png">
+<link rel="stylesheet" href="ortak.css?6">
 <style>
 /* yerdeki kartlar üst üste durur */
 #trick{display:block;position:relative;width:calc(var(--w)*2.6);height:calc(var(--w)*2);padding:0}
 #trick .c{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)*.7)}
 #trick .kapali{background:var(--back) center/100% 100%}
 #trick .ac{translate:var(--ax) 0;transition:translate .3s} /* yerdekileri sen ya da eşin alınca kapalı kartlar açılır */
-#s0 .hand{--step:calc(var(--w)*1.12)}
+#s0 .hand{--step:min(var(--w)*1.12,(100vw - 32px - var(--w))/3)}
 #s0 .c{cursor:default}#s0 .c.sec{cursor:pointer}#s0 .c.sec:hover,#s0 .c.sec:focus-visible{transform:translateY(-10px)}
 #s0 .c.hint{transform:translateY(-6px)}
 #s0 .c:focus-visible{outline:3px solid #fff;z-index:2}
