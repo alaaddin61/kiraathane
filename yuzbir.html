@@ -189,12 +189,15 @@ function alinir(p){const t=oncekiAtik(p).at(-1);if(!t||okeyMi(t))return false;co
   if(!G.acti[p]){const e=coz101(h,'v',t);if(e.v>=baraj(p))return true;const c=cift101(h,t);return c.length>=baraj(p,true)&&c.some(m=>m.k.includes(t));}
   if(isler(t))return true;return G.cift[p]?h.length>2&&ciftler(h).p.some(k=>k.includes(t)):h.length>3&&coz101(h,'z',t).per.length>0;}
 function ciftGider(p){const h=G.hands[p],n=cift101(h).length;return n>=baraj(p,true)&&(n>=AY.cift+1||G.deste.length<AY.cifte||G.acti.some(x=>x));}
-const botAlir=(p,duzey)=>!(duzey==='kolay'&&Math.random()<.5)&&alinir(p)&&(G.acti[p]>0||coz101([...G.hands[p],oncekiAtik(p).at(-1)],'v',oncekiAtik(p).at(-1)).v>=baraj(p)||ciftGider(p));
+const botAlir=(p,duzey)=>!(duzey==='kolay'&&Math.random()<.5)&&alinir(p);
+// az taş kalınca: yalnız işleyerek elde tek taş bırakılabiliyorsa ilk adımı (aynı taş iki pere girebilir, hangisine konduğu bitişi etkiler). Okey sona kalsın ki kat artsın
+function bitis(h,yer,y){for(const t of [...h].sort((a,b)=>okeyMi(a)-okeyMi(b)))for(let i=0;i<yer.length;i++){const m=isle(yer[i],t);if(!m)continue;const k=h.filter(x=>x!==t);
+    if(k.length===1?k[0]!==y:bitis(k,yer.map((x,j)=>j===i?m:x),y===t?null:y))return [t,i];}return null;}
 // çektikten sonra yapılacak sıradaki iş: {indir} ya da {isle:[taş, yer]}, yoksa null (at)
 function botIs(p,duzey){const h=G.hands[p],y=G.yerden;
   if(!G.acti[p]){const e=coz101(h,'v',y);if(acabilir(p,e.per)){const z=coz101(h,'z',y);return {indir:z.v>=baraj(p)?z.per:e.per};}
     const c=cift101(h,y);if((y&&c.length>=baraj(p,true)||ciftGider(p))&&(!y||c.some(m=>m.k.includes(y))))return {indir:c};return null;}
-  if(h.length<2)return null;const bul=t=>G.yer.findIndex(m=>isle(m,t));
+  if(h.length<2)return null;const son=h.length<7&&bitis(h,G.yer,y);if(son)return {isle:son};const bul=t=>G.yer.findIndex(m=>isle(m,t));
   if(y){const i=bul(y);if(i>=0)return {isle:[y,i]};}
   const e=G.cift[p]?{per:ciftler(h).p.map(k=>({cift:true,k})).filter(m=>!y||m.k.includes(y))}:h.length>3?coz101(h,'z',y):{per:[]};if(e.per.length){if(tasSay(e.per)===h.length)e.per.pop();if(e.per.length)return {indir:e.per};}
   for(const t of h.filter(t=>!okeyMi(t)).sort((a,b)=>deger(b)-deger(a))){const i=bul(t);if(i>=0)return {isle:[t,i]};}
