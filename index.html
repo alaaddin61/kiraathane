@@ -25,6 +25,12 @@
 <style>
 #intro h1{font-size:clamp(40px,11vw,80px)}
 a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
+.ust{--o:min(1.15px,calc((100vw - 32px)/350));position:relative;flex:none;width:calc(var(--o)*350);height:calc(var(--o)*156)}
+.ust>*{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) translate(calc(var(--x)*var(--o)),calc(var(--y)*var(--o))) rotate(var(--a));animation:ust .7s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*70ms)}
+.ust .c{--w:calc(var(--o)*88)}.ust img,.ust .tas{width:calc(var(--o)*var(--b))}
+.ust .tas{aspect-ratio:112/156;border-radius:12%/9%;background:url(okey/taslar.webp?3) var(--t)/1300% 500%;box-shadow:0 1px 0 #b9ab8c,0 2px 0 #a89a7b,0 5px 10px #0008}
+@keyframes ust{from{opacity:0;translate:0 40px}}
+@media(max-width:560px){.ust{margin-top:34px}} /* sağ üstteki düğmeler resme binmesin */
 .mini{--w:46px;display:flex;flex:none;width:78px;padding:4px 0}.mini .c{margin:0;rotate:-7deg}.mini .c+.c{margin-left:-20px;rotate:8deg}
 .arka{background:var(--back) center/100% 100%}
 .mode small{display:block;margin-top:6px;color:var(--gold)}
@@ -32,7 +38,7 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
 </head>
 <body>
 <div id="intro">
-  <div class="fan" id="fan"></div>
+  <div class="ust" id="fan" aria-hidden="true"></div>
   <h1>Kıraathane</h1>
   <p class="sub">Hangi oyunu oynayalım?</p>
   <span id="resume" hidden></span>
@@ -71,6 +77,12 @@ a.mode{display:flex;align-items:center;gap:16px;border-color:#e7b84b66}
 <script>
 // Oyun seçme ekranı. Yeni oyun eklenince: yukarıya bir <a class="mode">, aşağıdaki listeye kayıt adı, sw.js'e dosya adı.
 const render=()=>{}; // ortak.js ayar değişince masayı çizdirir, burada masa yok
+// Üstteki resim: ortada kartlar, solda okey taşları, sağda tavla pulları ve düşeş. [ne, x, y, açı, genişlik]
+$('fan').replaceChildren(...[['0-14',-46,-4,-14],['1-13',0,-12,0],['3-11',46,-4,14],['100% 75%',-142,22,-10,50],['0% 25%',-104,38,6,50],['kara1',110,48,0,62],['ak1',147,30,0,62],['z6',121,-36,-12,52],['z6',156,-14,14,52]].map(([n,x,y,a,b],i)=>{
+  const k=n.match(/^(\d)-(\d+)$/),e=k?cardEl({s:+k[1],r:+k[2]}):document.createElement(b===50?'i':'img');
+  if(b===50){e.className='tas';e.style.setProperty('--t',n);}else if(!k){e.src=`tavla/${n}.webp`;e.alt='';}
+  for(const [o,v] of [['x',x],['y',y],['a',a+'deg'],['b',b||0],['i',i]])e.style.setProperty('--'+o,v);
+  return e;}));
 document.querySelectorAll('.mini[data-k]').forEach(m=>m.dataset.k.split(' ').forEach(k=>{const [s,r]=k.split('-').map(Number);m.append(cardEl({s,r}));}));
 const oku2=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
 for(const o of ['batak','pisti','blof','king','tavla','elli','okey','yuzbir'])$(o+'D').textContent=(oku2(o+'-save')?'▶ Yarım oyunun duruyor · ':'')+(oku2(o+'-gun')?.d===dayKey()?'✓ Günün Eli oynandı':'📅 Günün Eli seni bekliyor');
