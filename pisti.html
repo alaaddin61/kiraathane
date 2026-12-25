@@ -204,11 +204,11 @@ function statGoster(){const a=istatistik(),ks=[2,4].filter(k=>a[k]);
 // ---- rozetler: el bitince bakılır ----
 const ROZET={ilk:['🎯','İlk pişti','Bir pişti yap'],vale:['🤵','Vale pişti','Valeye vale at'],uc:['🔥','Üçleme','Bir elde 3 pişti yap'],elli:['💯','Pişti ustası','Toplam 50 pişti yap'],
   galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],es:['🤝','İyi ortak','Eşli bir oyun kazan'],
-  temiz:['🛡️','Geçit yok','Rakibe hiç pişti yaptırmadan kazan'],fark:['🚀','Açık ara','50 veya daha çok farkla kazan'],kart:['🧹','Süpürge','Bir elde 40 veya daha çok kart topla'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+  temiz:['🛡️','Geçit yok','50 puandan uzun bir oyunu rakibe hiç pişti yaptırmadan kazan'],fark:['🚀','Açık ara','50 veya daha çok farkla kazan'],kart:['🧹','Süpürge','Bir elde 40 veya daha çok kart topla'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
 const rozetler=()=>{try{return {al:{},n:0,gun:0,...JSON.parse(localStorage.getItem('pisti-rozet'))};}catch{return {al:{},n:0,gun:0};}};
 function rozetEkle(son){const z=rozetler(),b=G.benim||[],win=son&&!G.gun&&G.scores[0]>G.scores[1];z.n+=b.length;if(G.gun)z.gun++;
   const ol={ilk:b.length,vale:b.includes(20),uc:b.length>=3,elli:z.n>=50,galip:win,zor:win&&OPT.diff==='zor',es:win&&G.kisi===4,
-    temiz:win&&G.hist.every(e=>!e[1].adet),fark:win&&G.scores[0]-G.scores[1]>=50,kart:G.hist.at(-1)[0].kart>=40,gun:z.gun>=7};
+    temiz:win&&G.hedef>50&&G.hist.every(e=>!e[1].adet),fark:win&&G.scores[0]-G.scores[1]>=50,kart:G.hist.at(-1)[0].kart>=40,gun:z.gun>=7};
   const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);try{localStorage.setItem('pisti-rozet',JSON.stringify(z));}catch{}return yeni;}
 function rozetGoster(){const al=rozetler().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>al[k]).length}/${ks.length})`;
   $('rozetBox').innerHTML=ks.map(k=>`<li class="${al[k]?'var':''}">${al[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
@@ -258,6 +258,7 @@ $('gun').onclick=()=>{const g=loadGun();if(g)return shareGun(g);
 document.querySelectorAll('.mode[data-v]').forEach(b=>b.onclick=()=>{if(kayitli()&&!confirm('Kayıtlı oyunun silinecek. Yeni oyun başlasın mı?'))return;G.kisi=+b.dataset.v;yeniMac();oyunBasla();});
 $('homeBtn').onclick=()=>{if(!$('over').hidden||kayitli()||confirm('Oyun kaydedilemedi, çıkarsan kaybolur. Çıkılsın mı?'))location.reload();};
 $('ayarBtn').onclick=()=>$('ayar').showModal();
+$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};
 
 // ---- kendi kendine test (konsolda hata yoksa kurallar sağlam) ----
 (function(){const C=(s,r)=>({s,r}),kur=(yer,el)=>Object.assign(G,{kisi:2,yer,kapali:0,hands:[el,[],[C(0,3)],[]],alinan:[[],[]],pisti:[[],[]],son:null,gorulen:[...yer],deste:[],benim:[]});

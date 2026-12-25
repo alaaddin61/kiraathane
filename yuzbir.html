@@ -280,7 +280,7 @@ $('hintBtn').onclick=()=>{if(!G.bit)return;if(G.asama==='cek')return msg(botAlir
 const ALAN=['gun','names','total','hand','bas','katla','es','scores','hist','hands','atik','deste','gos','okey','yer','acti','cift','ceza','acTur','ilkAcan','sira','asama','yerden','biten','oynadi','raf'];
 const saveKey=()=>G.gun?'yuzbir-gun-save':'yuzbir-save',sil=()=>{try{localStorage.removeItem(saveKey());}catch{}};
 function kaydet(){try{localStorage.setItem(saveKey(),yazT(ALAN));}catch{}}
-function kayitli(){try{const s=coz(localStorage.getItem(saveKey()));if(!s||s.names?.length!==3||!s.names.every(n=>NAMES.includes(n))||!(s.hand>=1&&s.hand<=s.total)||!['cek','oyna'].includes(s.asama)||s.biten||s.scores.length!==4||!s.scores.every(Number.isInteger)||![0,1,2,3].includes(s.sira))return null;
+function kayitli(){try{const s=coz(localStorage.getItem(saveKey()));if(!s||s.names?.length!==3||!s.names.every(n=>NAMES.includes(n))||!(s.hand>=1&&s.hand<=s.total)||!['cek','oyna'].includes(s.asama)||s.scores.length!==4||!s.scores.every(Number.isInteger)||![0,1,2,3].includes(s.sira))return null;
   const h=[...s.hands.flat(),...s.deste,...s.atik.flat(),...s.yer.flatMap(m=>m.k),s.gos];return h.length===106&&new Set(h).size===106&&s.okey.s===s.gos.s&&s.okey.r===s.gos.r%13+1?s:null;}catch{return null;}}
 
 // ---- istatistik ve rozetler ----
@@ -290,10 +290,10 @@ function statEkle(son){const a=okut('yuzbir-stat'),s=a.hepsi={oyun:0,galip:0,el:
 function statGoster(){const s=okut('yuzbir-stat').hepsi,y=(a,b)=>b?'%'+Math.round(a/b*100):'-';
   $('statBox').innerHTML=s?`<table class="tbl"><tr><th>Oyun</th><th>Kazanma</th><th>El</th><th>Açma</th><th>Bitirme</th><th>En yüksek açış</th></tr><tr><td>${+s.oyun}</td><td>${y(s.galip,s.oyun)}</td><td>${+s.el}</td><td>${y(s.ac,s.el)}</td><td>${y(s.bit,s.el)}</td><td>${+s.acis||'-'}</td></tr></table>`:'Henüz oynanmış el yok.';}
 const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],tek:['🦅','Kendi başına','Yardımsız bir oyun kazan'],bitir:['🏁','Bitirici','Bir eli bitir'],
-  okey:['⭐','Okey attı','Son taş olarak okey atıp bitir'],cift:['👯','Çifte gitti','Çift açarak bir eli kapat'],yuksek:['📈','Yüksek açış','130 veya daha fazlayla aç'],eksi:['❄️','Borçsuz','Oyunu sıfırın altında bitir'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+  okey:['⭐','Okey attı','Son taş olarak okey atıp bitir'],cift:['👯','Çifte gitti','Çift açarak bir eli kapat'],yuksek:['📈','Yüksek açış','130 veya daha fazlayla aç'],eksi:['❄️','Borçsuz','3 veya daha uzun bir oyunu sıfırın altında bitir'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
 const rozetler=()=>{const z=okut('yuzbir-rozet');return {gun:0,...z,al:z.al||{}};};
 function rozetEkle(son){const z=rozetler(),b=benBitti(),biter=son&&!G.gun,win=biter&&kazanan().includes(0);if(G.gun)z.gun++;
-  const ol={ilk:biter,galip:win,zor:win&&OPT.diff==='zor',tek:win&&!yardim(),bitir:b,okey:b&&G.biten.okey,cift:G.acti[0]&&G.cift[0],yuksek:!G.cift[0]&&G.acti[0]>=130,eksi:biter&&puani(0)<0,gun:z.gun>=7};
+  const ol={ilk:biter,galip:win,zor:win&&OPT.diff==='zor',tek:win&&!yardim(),bitir:b,okey:b&&G.biten.okey,cift:G.acti[0]&&G.cift[0],yuksek:!G.cift[0]&&G.acti[0]>=130,eksi:biter&&G.total>2&&puani(0)<0,gun:z.gun>=7};
   const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);koy('yuzbir-rozet',z);return yeni;}
 const rozetGoster=()=>rozetCiz(ROZET,rozetler().al);
 

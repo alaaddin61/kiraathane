@@ -294,12 +294,12 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
       if(e&&G.tur>0&&G.tur<5){const v=yer.find(a=>a.p&&a.p!==w&&cezaMi(G.tur,a.c));if(G.tur===4&&!w&&v)say(v.p,'kRifki',1);else if(w)say(w,'kYedim',G.tur===4?1:.35);else if(v)say(v.p,'kVerdim',.4);}else if(e<0&&w&&G.tur===5)say(w,'kYedim',.6);
       sfx('topla');if(!w&&e)sfx(e>0?'win':'fail');$('lastBtn').hidden=false;render();await sleep(1100);G.collect=null;G.trick=[];kaydet();render();}
     if(G.no<13){msg('Cezaların hepsi çıktı, el bitti');await sleep(1200);}
-    const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y'){yeniOyun();}msg('');}}
+    await sleep(500);const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y'){yeniOyun();}msg('');}}
 async function elBitince(){G.puan.forEach((x,p)=>G.scores[p]+=x);G.hist.push({t:G.tur,k:G.trump,p:[...G.puan]});const son=G.hand===G.total,hand=G.hand,tem=G.tur<KOZ&&[1,2,3].find(p=>!G.puan[p]);
   const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.max(...G.scores),G.total===20?1.5:G.total/12,G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,tur:G.tur,puan:G.puan[0]};koy('king-gun',G.gunSon);}else statEkle(son);
   if(son)sil();
-  render();if(tem)say(tem,'kTemiz',.3);await sleep(500);const t=tablo(son,yeni,puan,hand);
+  render();if(tem)say(tem,'kTemiz',.3);const t=tablo(son,yeni,puan,hand);
   if(!son){G.hand++;G.secen=sonraki(G.secen);G.asama='sec';yeniEl();kaydet();} // tabloda çıkılsa da sonraki elden devam eder
   return t;}
 function anaSayfa(){Object.assign(G,{gun:null,asama:null,hands:[[],[],[],[]],trick:[],puan:[0,0,0,0],tur:null,last:null,turn:null,collect:null});render();msg('');statGoster();rozetGoster();showGun();

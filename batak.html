@@ -355,13 +355,13 @@ function showStat(){const all=loadStat(),yuz=(a,b)=>b?`%${Math.round(a/b*100)}<s
 
 // ---- rozetler ----
 const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],
-  temiz:['✨','Eksisiz','Hiç eksi yazmadan bir oyun kazan'],seri:['🔥','Sözünün eri','5 sözünü üst üste tut'],sekiz:['🎯','Büyük söz','8 veya daha büyük bir sözü tut'],
+  temiz:['✨','Eksisiz','4 veya daha uzun bir oyunu hiç eksi yazmadan kazan'],seri:['🔥','Sözünün eri','5 sözünü üst üste tut'],sekiz:['🎯','Büyük söz','8 veya daha büyük bir sözü tut'],
   tam:['📏','Tam isabet','Koz Maça\'da 3 veya daha büyük sözünü tam tuttur'],hepsi:['👑','Hepsi benim','Bir elde bütün elleri al'],gomme:['🕳️','Gömücü','Gömmeli\'de ihaleyi alıp sözünü tut'],
   gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
 const loadRz=()=>{try{return {al:{},seri:0,gun:0,...JSON.parse(localStorage.getItem('batak-rozet'))};}catch{return {al:{},seri:0,gun:0};}};
 function addRozet(last){const z=loadRz(),e=G.hist.at(-1),soz=G.mode==='koz'||G.bidder===0,tut=soz&&e.add[0]>0,win=last&&!G.gun&&G.scores[0]===Math.max(...G.scores);
   if(soz)z.seri=tut?z.seri+1:0;if(G.gun)z.gun++;
-  const ol={ilk:last&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',temiz:win&&G.hist.every(x=>x.add[0]>=0),seri:z.seri>=5,sekiz:tut&&e.bids[0]>=8,
+  const ol={ilk:last&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',temiz:win&&G.total>3&&G.hist.every(x=>x.add[0]>=0),seri:z.seri>=5,sekiz:tut&&e.bids[0]>=8,
     tam:G.mode==='koz'&&e.bids[0]>=3&&e.taken[0]===e.bids[0],hepsi:e.taken[1]+e.taken[2]+e.taken[3]===0,gomme:G.mode==='gomme'&&tut,gun:z.gun>=7};
   const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=dayKey());
   try{localStorage.setItem('batak-rozet',JSON.stringify(z));}catch{}return yeni;}

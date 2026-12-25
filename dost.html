@@ -279,10 +279,11 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
     render();const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y')yeniOyun();msg('');}}
 async function elBitince(){const pu=G.on.map(elPuan),N=names(),tem=DORT.filter(p=>!G.on[p].length);pu.forEach((x,p)=>G.scores[p]+=x);G.hist.push(pu);const son=G.hand===G.total,hand=G.hand;
   if(tem.length){msg(`${tem.map(p=>N[p]).join(' ve ')} tertemiz: −100`);if(tem[0]||tem[1])say(tem[0]||tem[1],'dTemiz',.7);render();await sleep(1500);}
+  G.turn=null;render();await sleep(500); // buradan sonraki kayıtlar bekletilmez, yoksa çıkıp dönünce iki kez sayılır
   const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.min(...G.scores),elKat(G.total),G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,puan:pu[0],sira:1+pu.filter(x=>x<pu[0]).length};koy('dost-gun',G.gunSon);}else statEkle(son);
-  G.turn=null;render();if(son)sil();
-  await sleep(500);const t=tablo(son,yeni,puan,hand);
+  if(son)sil();
+  const t=tablo(son,yeni,puan,hand);
   if(!son){G.hand++;G.dealer=sonraki(G.dealer);G.rz={};yeniEl();kaydet();} // tabloda çıkılsa da sonraki elden devam eder
   return t;}
 function anaSayfa(){Object.assign(G,{gun:null,asama:null,...BOS(),turn:null,sec:null,hint:null,pick:null,ara:null});render();msg('');statGoster();rozetGoster();showGun();

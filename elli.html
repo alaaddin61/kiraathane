@@ -297,10 +297,10 @@ function statEkle(son){const a=al('elli-stat'),s=a.hepsi={oyun:0,galip:0,el:0,ac
 function statGoster(){const s=al('elli-stat').hepsi,y=(a,b)=>b?'%'+Math.round(a/b*100):'-';
   $('statBox').innerHTML=s?`<table class="tbl"><tr><th>Oyun</th><th>Kazanma</th><th>El</th><th>Açma</th><th>Bitirme</th><th>En yüksek açış</th></tr><tr><td>${+s.oyun}</td><td>${y(s.galip,s.oyun)}</td><td>${+s.el}</td><td>${y(s.ac,s.el)}</td><td>${y(s.bit,s.el)}</td><td>${+s.acis||'-'}</td></tr></table>`:'Henüz oynanmış el yok.';}
 const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],bitir:['🏁','Bitirici','Bir eli bitir'],elden:['⚡','Elden','Aynı sırada hem aç hem bitir'],
-  yuksek:['📈','Yüksek açış','80 veya daha fazlayla aç'],seri:['🔥','Üst üste','Üç eli arka arkaya bitir'],kapali:['🔒','Kapıyı kapattın','En az iki rakip açamadan eli bitir'],eksi:['❄️','Borçsuz','Oyunu sıfırın altında bitir'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+  yuksek:['📈','Yüksek açış','80 veya daha fazlayla aç'],seri:['🔥','Üst üste','Üç eli arka arkaya bitir'],kapali:['🔒','Kapıyı kapattın','En az iki rakip açamadan eli bitir'],eksi:['❄️','Borçsuz','3 veya daha uzun bir oyunu sıfırın altında bitir'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
 const rozetler=()=>{const z=al('elli-rozet');return {seri:0,gun:0,...z,al:z.al||{}};};
 function rozetEkle(son){const z=rozetler(),b=G.biten===0,win=son&&!G.gun&&kazanan().includes(0);if(!G.gun)z.seri=b?z.seri+1:0;else z.gun++;
-  const ol={ilk:son&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',bitir:b,elden:b&&G.elden,yuksek:G.acti[0]>=80,seri:z.seri>=3,kapali:b&&G.acti.filter(x=>!x).length>1,eksi:son&&!G.gun&&G.scores[0]<0,gun:z.gun>=7};
+  const ol={ilk:son&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',bitir:b,elden:b&&G.elden,yuksek:G.acti[0]>=80,seri:z.seri>=3,kapali:b&&G.acti.filter(x=>!x).length>1,eksi:son&&G.total>2&&G.scores[0]<0,gun:z.gun>=7};
   const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);koy('elli-rozet',z);return yeni;}
 function rozetGoster(){const a=rozetler().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>a[k]).length}/${ks.length})`;
   $('rozetBox').innerHTML=ks.map(k=>`<li class="${a[k]?'var':''}">${a[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
