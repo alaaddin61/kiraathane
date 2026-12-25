@@ -11,20 +11,20 @@
 ## Özellikler
 
 - **Batak:** İhaleli, Koz Maça, Eşli ve Gömmeli modları
-- **Pişti:** ikili veya eşli, 51, 101 veya 151 puana kadar, kendi rozetleri ve sesli lafları var
+- **Pişti:** ikili veya eşli, kaç puanda biteceğini sen belirlersin, kendi rozetleri ve sesli lafları var
 - **Blöf:** kartı kapalı at, ne olduğunu söyle; yalanı yakalanan yerdeki bütün kartları alır. Kendi rozetleri ve sesli lafları var
-- **King:** altı ceza ve koz, 12 veya 20 el; zor botlar görmediği kartları tahmin edip hamleleri dener. Kendi rozetleri ve sesli lafları var
-- **Tavla:** tek parti ya da 3 ve 5 sayılık maç, mars 2 sayı. Bot, kendi kendine on binlerce parti oynayarak öğrendi
-- **51:** iki deste, iki joker; düz ya da katlamalı, 3, 5 veya 7 el. Botlar çıkmamış kartları sayarak karar verir. Kendi rozetleri ve sesli lafları var
-- **Okey:** 6, 12 veya 20 puandan başlar, taşı ıstakada parmakla sürükleyerek dizersin. Göstergeyi gösterme, okey atarak ve yedi çiftle bitirme var. Kendi rozetleri ve sesli lafları var
-- **101:** katlamalı ya da katlamasız, tekli ya da eşli, 3, 5, 7 veya 11 el. Seri veya çift açılır, yerdeki perlere taş işlenir, yanlış açana ve işleyen taşı atana ceza yazılır. Kendi rozetleri ve sesli lafları var
-- **Dost Kazığı:** kartının eşi yerde ya da birinin önündeyse hepsini istediğin rakibe verirsin; 3, 5 veya 7 el, cezası en az olan kazanır. Kendi rozetleri ve sesli lafları var
+- **King:** altı ceza ve koz, 4 ile 20 el arası; zor botlar görmediği kartları tahmin edip hamleleri dener. Kendi rozetleri ve sesli lafları var
+- **Tavla:** tek parti ya da istediğin uzunlukta maç, mars 2 sayı. Bot, kendi kendine on binlerce parti oynayarak öğrendi
+- **51:** iki deste, iki joker; düz ya da katlamalı. Botlar çıkmamış kartları sayarak karar verir. Kendi rozetleri ve sesli lafları var
+- **Okey:** başlangıç puanını sen seçersin, taşı ıstakada parmakla sürükleyerek dizersin. Göstergeyi gösterme, okey atarak ve yedi çiftle bitirme var. Kendi rozetleri ve sesli lafları var
+- **101:** katlamalı ya da katlamasız, tekli ya da eşli. Seri veya çift açılır, yerdeki perlere taş işlenir, yanlış açana ve işleyen taşı atana ceza yazılır. Kendi rozetleri ve sesli lafları var
+- **Dost Kazığı:** kartının eşi yerde ya da birinin önündeyse hepsini istediğin rakibe verirsin, cezası en az olan kazanır. Kendi rozetleri ve sesli lafları var
 - Okey ve 101 yardımlı ya da yardımsız oynanır; yardımsızda ipucu ve işaret yok, perlerini kendin takip edersin. Telefonda ikisi de yan açılır, telefonu yan tutman yeterli
 - **Günün Eli:** bütün oyunlarda var; o gün oynayan herkese aynı kartlar ya da zarlar gelir, sonucu paylaşılır
 - **Seviyeler:** bütün oyunlar aynı puana yazar; seviye atladıkça yeni masalar ve kart arkaları açılır
 - Rozetler ve ara sıra sesli laf atan botlar
 - **Üç zorluk** (kolay, orta, zor) ve üç oyun hızı
-- Batak'ta 4, 8 veya 12 ellik oyun
+- El sayısını kendin belirlersin: Batak, 51, 101 ve Dost Kazığı 1 ile 50 el arası
 - İstatistikler: kazanma oranı, tutan söz oranı, rekor (yalnızca kendi cihazında saklanır, kodla başka cihaza taşınır)
 - Telefona uygulama gibi kurulur, internetsiz de oynanır
 - Ayarlar: masa rengi, kart arkası, el dizilimi (yelpaze, iki sıra, düz)

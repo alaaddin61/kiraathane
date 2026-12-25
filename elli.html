@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <style>
 #table{height:100vh;height:100dvh;grid-template-areas:"s3 s2 s1" "yer yer yer" "mid mid mid" "panel panel panel" "s0 s0 s0";grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:6px;padding-top:calc(60px + var(--st))}
 #s0{grid-area:s0}#s1{grid-area:s1;align-self:start}#s2{grid-area:s2}#s3{grid-area:s3;align-self:start}
@@ -55,7 +55,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="elli"><button data-v="3">3 el</button><button data-v="5">5 el</button><button data-v="7">7 el</button></span></div>
+    <div>Kaç el<span class="sayi" data-k="elli" data-min="1" data-max="50" data-def="3"></span></div>
     <div>Açma<span class="seg" data-k="katla"><button data-v="duz">Düz 51</button><button data-v="katla">Katlamalı</button></span></div>
   </div>
   <details>
@@ -125,7 +125,7 @@
   <div id="panel"></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
 let G={hands:[[],[],[],[]],yer:[],atik:[],deste:[],acti:[0,0,0,0],scores:[0,0,0,0]};
 
@@ -216,7 +216,7 @@ function botIs(p){const h=G.hands[p];
   return null;}
 
 // ---- ekran ----
-if(!['3','5','7'].includes(OPT.elli))OPT.elli='3';if(OPT.katla!=='katla')OPT.katla='duz';if(!['renk','sayi'].includes(OPT.diz))OPT.diz='per';
+if(OPT.katla!=='katla')OPT.katla='duz';if(!['renk','sayi'].includes(OPT.diz))OPT.diz='per';
 const names=()=>['Sen',...(G.names||['Sağ','Karşı','Sol'])],art=n=>n<0?'−'+-n:''+n,duzey=()=>G.gun?'zor':OPT.diff;
 let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
 const odak=q=>{if(kb)document.querySelector(q)?.focus();};
@@ -331,7 +331,7 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
     while(!elBitti()){if(G.sira)await botOyna(G.sira);else await benOyna();}
     G.turn=null;render();if(G.biten===0)sfx('win');else if(G.biten==null)msg('Deste bitti');await sleep(1200);
     const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y')yeniOyun();msg('');}}
-async function elBitince(){const p=elPuan();p.forEach((x,i)=>G.scores[i]+=x);G.hist.push(p);const son=G.hand===G.total,hand=G.hand,yeni=rozetEkle(son),puan=kazan(son,kazanan().includes(0),G.total===3?.5:G.total===7?1.5:1,G.gun,yeni.length);
+async function elBitince(){const p=elPuan();p.forEach((x,i)=>G.scores[i]+=x);G.hist.push(p);const son=G.hand===G.total,hand=G.hand,yeni=rozetEkle(son),puan=kazan(son,kazanan().includes(0),elKat(G.total),G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,puan:p[0],ac:G.acti[0]};koy('elli-gun',G.gunSon);}else statEkle(son);
   if(son)sil();
   render();const ac=[1,2,3].find(i=>!G.acti[i]);if(ac)say(ac,'lAcama',.6);const t=tablo(son,yeni,puan,hand);

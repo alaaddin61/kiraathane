@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 </head>
 <body>
 <div id="intro">
@@ -40,7 +40,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="len"><button data-v="4">4 el</button><button data-v="8">8 el</button><button data-v="12">12 el</button></span></div>
+    <div>Kaç el<span class="sayi" data-k="len" data-min="1" data-max="50" data-def="8"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -116,10 +116,9 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
 const MODES={ihale:'İhaleli',koz:'Koz Maça',esli:'Eşli (ihaleli)',gomme:'Gömmeli'};
-const LEN=['4','8','12'];if(!LEN.includes(OPT.len))OPT.len='8'; // bir oyun kaç el sürer
 let G={mode:null,scores:[0,0,0,0],dealer:3,hands:[[],[],[],[]],taken:[0,0,0,0],bids:[null,null,null,null],trick:[]};
 
 
@@ -398,7 +397,7 @@ async function game(res,gun=null){$('homeBtn').hidden=false;if(!res){G.gun=gun;i
     G.hist.push({bids:[...G.bids],taken:[...G.taken],add});
     const last=G.hand===G.total;
     if(G.gun){G.gunSon={d:G.gun,soz:G.bids[0],aldi:G.taken[0],puan:add[0]};try{localStorage.setItem('batak-gun',JSON.stringify(G.gunSon));}catch{}}else addStat(last); // tek ellik oyun istatistiği bozmasın
-    const yeni=addRozet(last),puan=kazan(last,G.scores[0]===Math.max(...G.scores),{4:.5,12:1.5}[G.total]||1,G.gun,yeni.length);if(last)clearSave();else saveGame({phase:'next',hand:G.hand+1}); // eller arasında: sonraki el yeni dağıtımla başlar
+    const yeni=addRozet(last),puan=kazan(last,G.scores[0]===Math.max(...G.scores),G.total/8,G.gun,yeni.length);if(last)clearSave();else saveGame({phase:'next',hand:G.hand+1}); // eller arasında: sonraki el yeni dağıtımla başlar
     const v=await showTable(last,yeni,puan);
     if(v==='m')return start();
     if(v==='y')return game();}}

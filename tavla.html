@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <style>
 #fan{display:none}.kapak{display:flex;width:min(400px,100%);justify-content:center;align-items:center;margin-top:12px;animation:up .6s backwards}.kapak img{width:28%;height:auto;aspect-ratio:1}.kapak img:nth-child(2){margin:-18px -3% 0;rotate:-10deg}.kapak img:nth-child(3){margin:14px -3% 0;rotate:14deg}
 #table{grid-template-areas:"s1" "tahta" "mid" "s0";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;justify-items:center;gap:6px}
@@ -47,7 +47,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="tavla"><button data-v="1">Tek parti</button><button data-v="3">3 sayı</button><button data-v="5">5 sayı</button></span></div>
+    <div>Kaç sayı<span class="sayi" data-k="tavla" data-min="1" data-max="50" data-def="3"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -104,7 +104,7 @@
   <div id="mid"><div id="status"></div><div id="msg" role="status"></div><div id="panel"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
 let G={b:Array(26).fill(0),kir:[0,0],skor:[0,0],sira:null};
 
@@ -157,7 +157,7 @@ function botOyna(b,z,diff=G.gun?'zor':OPT.diff){const H=hamleler(b,z);if(H.lengt
   return a.sort((x,y)=>y.v-x.v)[0].h.yol;}
 
 // ---- ekran ----
-if(!['1','3','5'].includes(OPT.tavla))OPT.tavla='3';
+
 const names=()=>['Sen',G.names?.[0]||'Rakip'],bak=()=>G.sira?cevir(G.b):G.b; // G.b hep senin gözünden
 const ZAR={66:'Düşeş',55:'Dübeş',44:'Dört cihar',33:'Düse',22:'Dubara',11:'Hep yek',65:'Şeşbeş',64:'Şeş cihar',63:'Şeşüse',62:'Şeşüdü',61:'Şeş yek',54:'Beş dört',53:'Pencüse',52:'Pencüdü',51:'Pencüyek',43:'Dört üç',42:'Cihar-ı dü',41:'Cihar-ı yek',32:'Seba-i dü',31:'Se yek',21:'İki bir'};
 const zarAdi=([a,b])=>ZAR[Math.max(a,b)*10+Math.min(a,b)];
@@ -262,7 +262,7 @@ function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime,v=SPD[OPT.spd]
 const ALAN=['gun','names','hedef','skor','b','sira','zar','no','kir','asama','geride','seri','cift'];
 const saveKey=()=>G.gun?'tavla-gun-save':'tavla-save',sil=()=>{try{localStorage.removeItem(saveKey());}catch{}};
 function kaydet(){try{localStorage.setItem(saveKey(),JSON.stringify(Object.fromEntries(ALAN.map(k=>[k,G[k]]))));}catch{}}
-function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(!s||!s.names.every(n=>NAMES.includes(n))||s.names.length!==3||![1,3,5].includes(s.hedef)||![0,1].includes(s.sira)||s.b.length!==26||!s.b.every(Number.isInteger)||tahtada(s.b)>15||tahtada(cevir(s.b))>15||!tahtada(s.b)||!tahtada(cevir(s.b)))return null;
+function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(!s||!s.names.every(n=>NAMES.includes(n))||s.names.length!==3||!(s.hedef>0)||![0,1].includes(s.sira)||s.b.length!==26||!s.b.every(Number.isInteger)||tahtada(s.b)>15||tahtada(cevir(s.b))>15||!tahtada(s.b)||!tahtada(cevir(s.b)))return null;
   if(s.zar&&!s.zar.every(z=>z>0&&z<7))return null;return s;}catch{return null;}}
 
 // ---- istatistik ve rozetler ----
@@ -307,7 +307,7 @@ async function oyunBasla(devam){$('intro').hidden=true;if(!muted)sesHazir();$('h
     if(!tahtada(bak())){const v=await bitti(k);if(v==='m')return anaSayfa();if(v==='y')yeniMac();else yeniParti(k);kaydet();$('trick');G.anlik=true;render();G.anlik=false;msg('');await sleep(500);continue;}
     G.sira=1-k;G.zar=G.kalan=null;kaydet();}}
 async function bitti(k){const mars=marsMi(bak()),win=!k,N=names();G.zar=G.kalan=null;G.skor[k]+=1+mars;const son=G.skor[k]>=G.hedef;
-  const yeni=rozetEkle(win,mars,son),puan=kazan(son,win,{1:.5,3:1,5:1.5}[G.hedef],G.gun,yeni.length);
+  const yeni=rozetEkle(win,mars,son),puan=kazan(son,win,(G.hedef+1)/4,G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,win,mars:+mars,kalan:tahtada(G.b),el:G.no};koy('tavla-gun',G.gunSon);}else{statEkle(win,mars);if(son)statMac(win);}
   if(son)sil();else{const s={b:G.b};yeniParti(k);kaydet();G.b=s.b;} // tabloda çıkılsa da sonraki partiden devam eder
   G.sira=null;render();if(k)say(1,mars?'tMars':'tBitti',1);await sleep(1100);sfx(win?'end':'fail');

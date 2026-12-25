@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <script src="okey/yan.js?2"></script>
 <link rel="stylesheet" href="okey/tas.css?4">
 <style>
@@ -47,7 +47,7 @@
     <div>Yardım<span class="seg" data-k="yardim"><button data-v="var">Yardımlı</button><button data-v="yok">Yardımsız</button></span></div>
     <div>Açma<span class="seg" data-k="yKat"><button data-v="katla">Katlamalı</button><button data-v="duz">Katlamasız</button></span></div>
     <div>Takım<span class="seg" data-k="yEs"><button data-v="tek">Tekli</button><button data-v="es">Eşli</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="yEl"><button data-v="3">3 el</button><button data-v="5">5 el</button><button data-v="7">7 el</button><button data-v="11">11 el</button></span></div>
+    <div>Kaç el<span class="sayi" data-k="yEl" data-min="1" data-max="50" data-def="3"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -126,7 +126,7 @@
   <div id="alt"><div id="mid"><div id="msg" role="status"></div><div id="elde" hidden><small></small><b></b></div></div><div class="seat" id="s0"><span class="yuz" aria-hidden="true"></span><div class="kim"><div class="name"></div><div class="info"></div></div></div><div id="panel"></div></div>
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script src="okey/tas.js?4"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],yer:[],deste:[],acti:[0,0,0,0],cift:[],ceza:[0,0,0,0],scores:[0,0,0,0],okey:{s:9,r:0}};
@@ -220,7 +220,7 @@ function seriDiz(h){const e=coz101(h,'v',null,false),q=new Set(e.per.flatMap(m=>
 function rafCift(raf){const o=[];for(let s=0;s<SIRA;s++)for(let i=0;i<KOL-1;i++){const a=raf[s*KOL+i],b=raf[s*KOL+i+1];if(a&&b&&(okeyMi(a)||okeyMi(b)||tip(a)===tip(b))){o.push({cift:true,k:[a,b]});i++;}}return o;}
 
 // ---- ekran ----
-const secenek=(k,l)=>{if(!l.includes(OPT[k]))OPT[k]=l[0];};secenek('yEl',['3','5','7','11']);secenek('yKat',['katla','duz']);secenek('yEs',['tek','es']);
+const secenek=(k,l)=>{if(!l.includes(OPT[k]))OPT[k]=l[0];};secenek('yKat',['katla','duz']);secenek('yEs',['tek','es']);
 const art=n=>n<0?'−'+-n:''+n,puani=p=>G.scores[p]+(G.es?G.scores[(p+2)%4]:0);
 function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='cek',ust=G.atik[3].at(-1),al=cekilir&&ust&&!okeyMi(ust)&&(!yardim()||alinir(0));
   for(let p=0;p<4;p++){oturak(p,(G.es&&p===2?'🤝 ':'')+N[p]).innerHTML=G.asama?`<span><b>${art(puani(p))}</b> · ${G.hands[p].length} taş</span><span class="ac">${G.acti[p]?`<b>${G.cift[p]?G.acti[p]+' çift':G.acti[p]+' ile'} açtı${ek(p)}</b>`:''}${G.ceza[p]?` <i>+${G.ceza[p]} ceza</i>`:''}</span>`:'';
@@ -325,7 +325,7 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
     while(!elBitti()){if(G.sira)await botOyna(G.sira);else await benOyna();}
     G.turn=null;render();if(benBitti())sfx('win');else if(!G.biten)msg('Taşlar bitti');await sleep(1200);
     const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y')yeniOyun();msg('');}}
-async function elBitince(){const p=elPuan();G.sonKat=katSay();p.forEach((x,i)=>G.scores[i]+=x);G.hist.push(p);const son=G.hand===G.total,hand=G.hand,yeni=rozetEkle(son),puan=kazan(son,kazanan().includes(0),{3:.5,5:1,7:1.5,11:2}[G.total]||1,G.gun,yeni.length);
+async function elBitince(){const p=elPuan();G.sonKat=katSay();p.forEach((x,i)=>G.scores[i]+=x);G.hist.push(p);const son=G.hand===G.total,hand=G.hand,yeni=rozetEkle(son),puan=kazan(son,kazanan().includes(0),elKat(G.total),G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,puan:p[0],ac:G.acti[0],cift:!!G.cift[0],bit:benBitti()};koy('yuzbir-gun',G.gunSon);}else statEkle(son);
   if(son)sil();
   render();const t=tablo(son,yeni,puan,hand);

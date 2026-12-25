@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <style>
 /* yerdeki kartlar üst üste durur */
 #trick{display:block;position:relative;width:calc(var(--w)*2.6);height:calc(var(--w)*2);padding:0}
@@ -48,7 +48,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Kaçta biter<span class="seg" data-k="hedef"><button data-v="51">51</button><button data-v="101">101</button><button data-v="151">151</button></span></div>
+    <div>Kaçta biter<span class="sayi" data-k="hedef" data-min="10" data-max="1000" data-def="101" data-adim="10"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -113,9 +113,8 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
-if(!['51','101','151'].includes(OPT.hedef))OPT.hedef='101';
 let G={kisi:2,hands:[[],[],[],[]],yer:[],kapali:0,deste:null,alinan:[[],[]],pisti:[[],[]],scores:[0,0],hist:[],dealer:0,turn:null};
 
 // ---- kurallar ----
@@ -244,7 +243,7 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
       const c=p?(await sleep(750),botKart(p)):G.hands[0].length>1?await kartSor():(await sleep(500),G.hands[0][0]); // son kart kendiliğinden gider
       const r=oyna(p,c);kaydet();await goster(p,c,r);}
     G.turn=null;if(G.yer.length&&G.son!=null){msg(`Yerde kalan ${G.yer.length} kart: ${tarafAdi(G.son)}`);render();await sleep(1200);}
-    const d=dokum();d.forEach((x,t)=>{x.adet=G.pisti[t].length;G.scores[t]+=x.top;});G.hist.push(d);G.deste=null;const son=!!G.gun||macBitti(),yeni=rozetEkle(son),puan=kazan(son,G.scores[0]>G.scores[1],{51:.5,151:1.5}[G.hedef]||1,G.gun,yeni.length);
+    const d=dokum();d.forEach((x,t)=>{x.adet=G.pisti[t].length;G.scores[t]+=x.top;});G.hist.push(d);G.deste=null;const son=!!G.gun||macBitti(),yeni=rozetEkle(son),puan=kazan(son,G.scores[0]>G.scores[1],(G.hedef-1)/100,G.gun,yeni.length);
     if(G.gun){G.gunSon={d:G.gun,ben:d[0].top,rakip:d[1].top,pisti:d[0].adet};try{localStorage.setItem('pisti-gun',JSON.stringify(G.gunSon));}catch{}}
     if(son){sil();if(!G.gun)statEkle();}else kaydet();
     render();const v=await tablo(son,yeni,puan);msg('');

@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <style>
 .info .eksi{color:#8fe3a8}
 #mid{gap:12px;position:relative}
@@ -62,7 +62,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Kaç el<span class="seg" data-k="dost"><button data-v="3">3</button><button data-v="5">5</button><button data-v="7">7</button></span></div>
+    <div>Kaç el<span class="sayi" data-k="dost" data-min="1" data-max="50" data-def="5"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -123,7 +123,7 @@
   <div class="seat" id="s1"><div class="kim"><div class="name"></div><div class="info"></div></div><div class="hand backs"></div><div class="onu yig"></div></div>
   <div class="seat" id="s0"><div class="onu yig"></div><div class="kim"><div class="name"></div><div class="info"></div></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
 const BOS=()=>({hands:[[],[],[],[]],on:[[],[],[],[]],yer:[],isk:[],deste:[]});
 let G={...BOS(),scores:[0,0,0,0]};
@@ -173,7 +173,6 @@ const botHizli=p=>hizli(G,p,q=>G.scores[q]+topDeger(G.on[q]));
 function botHamle(p){if(G.gun||OPT.diff==='zor')return botDene(p);const a=hamleler(G,p);if(Math.random()<RAND[OPT.diff])return a[Math.random()*a.length|0];return OPT.diff==='orta'?botDene(p,4):botHizli(p);}
 
 // ---- ekran ----
-if(!['3','5','7'].includes(OPT.dost))OPT.dost='5';
 const names=()=>['Sen',...(G.names||['Sağ','Karşı','Sol'])],art=n=>n<0?'−'+-n:''+n,kartAd=c=>SN[c.s]+' '+(RN[c.r]||c.r);
 const nere=k=>k==='yer'?'Yerden':k==='isk'?'Iskartadan':k===0?'Kendi önümden':names()[k]+' önünden';
 let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
@@ -234,13 +233,13 @@ function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(!s
 const al=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 function statEkle(son){const a=al('dost-stat'),s=a[G.total]={oyun:0,galip:0,rekor:null,temiz:0,...a[G.total]};if(!G.on[0].length)s.temiz++;
   if(son){s.oyun++;if(G.scores[0]===Math.min(...G.scores))s.galip++;if(s.rekor==null||G.scores[0]<s.rekor)s.rekor=G.scores[0];}koy('dost-stat',a);}
-function statGoster(){const a=al('dost-stat'),k=['3','5','7'].filter(x=>a[x]);
+function statGoster(){const a=al('dost-stat'),k=Object.keys(a).filter(x=>x>0);
   $('statBox').innerHTML=k.length?'<table class="tbl"><tr><th>Uzunluk</th><th>Oyun</th><th>Kazanma</th><th>En az ceza</th><th>Temiz el</th></tr>'+k.map(x=>{const s=a[x];return `<tr><td>${x} el</td><td>${+s.oyun}</td><td>${s.oyun?'%'+Math.round(s.galip/s.oyun*100):'-'}</td><td>${s.rekor==null?'-':art(+s.rekor)}</td><td>${+s.temiz}</td></tr>`;}).join('')+'</table>':'Henüz oynanmış el yok.';}
 const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],temiz:['✨','Tertemiz','Bir eli önüne hiç kart gelmeden bitir'],kurtul:['🧹','Temizlik','Önündeki 40 veya daha çok puanı başkasına ver'],
-  uc:['📮','Ağır kazık','Tek hamlede bir rakibe 90 veya daha çok puan ver'],kilit:['🔒','Kilitledin','Aynı sayının dördünü bir rakipte topla'],eksi:['❄️','Sıfırın altı','Bir oyunu eksi puanla bitir'],fark:['🚀','Açık ara','İkinciden 100 veya daha çok puan önde kazan'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+  uc:['📮','Ağır kazık','Tek hamlede bir rakibe 90 veya daha çok puan ver'],kilit:['🔒','Kilitledin','Aynı sayının dördünü bir rakipte topla'],eksi:['❄️','Sıfırın altı','3 veya daha uzun bir oyunu eksi puanla bitir'],fark:['🚀','Açık ara','İkinciden 100 veya daha çok puan önde kazan'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
 const rozetler=()=>{const z=al('dost-rozet');return {gun:0,...z,al:z.al||{}};};
 function rozetEkle(son){const z=rozetler(),r=G.rz||{},s=[...G.scores.slice(1)],win=son&&!G.gun&&G.scores[0]===Math.min(...G.scores);if(G.gun)z.gun++;
-  const ol={ilk:son&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',temiz:!G.on[0].length,kurtul:r.kurtul>=40,uc:r.ver>=90,kilit:r.kilit,eksi:son&&!G.gun&&G.scores[0]<0,fark:win&&Math.min(...s)-G.scores[0]>=100,gun:z.gun>=7};
+  const ol={ilk:son&&!G.gun,galip:win,zor:win&&OPT.diff==='zor',temiz:!G.on[0].length,kurtul:r.kurtul>=40,uc:r.ver>=90,kilit:r.kilit,eksi:son&&G.total>2&&G.scores[0]<0,fark:win&&Math.min(...s)-G.scores[0]>=100,gun:z.gun>=7};
   const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);koy('dost-rozet',z);return yeni;}
 function rozetGoster(){const a=rozetler().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>a[k]).length}/${ks.length})`;
   $('rozetBox').innerHTML=ks.map(k=>`<li class="${a[k]?'var':''}">${a[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
@@ -280,7 +279,7 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
     render();const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y')yeniOyun();msg('');}}
 async function elBitince(){const pu=G.on.map(elPuan),N=names(),tem=DORT.filter(p=>!G.on[p].length);pu.forEach((x,p)=>G.scores[p]+=x);G.hist.push(pu);const son=G.hand===G.total,hand=G.hand;
   if(tem.length){msg(`${tem.map(p=>N[p]).join(' ve ')} tertemiz: −100`);if(tem[0]||tem[1])say(tem[0]||tem[1],'dTemiz',.7);render();await sleep(1500);}
-  const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.min(...G.scores),{3:.5,7:1.5}[G.total]||1,G.gun,yeni.length);
+  const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.min(...G.scores),elKat(G.total),G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,puan:pu[0],sira:1+pu.filter(x=>x<pu[0]).length};koy('dost-gun',G.gunSon);}else statEkle(son);
   G.turn=null;render();if(son)sil();
   await sleep(500);const t=tablo(son,yeni,puan,hand);

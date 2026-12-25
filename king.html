@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
-<link rel="stylesheet" href="ortak.css?7">
+<link rel="stylesheet" href="ortak.css?8">
 <style>
 #trumpBadge b.yazi{font-size:15px;line-height:1.7;color:var(--gold)}
 .info .eksi{color:#ff8a80}
@@ -44,7 +44,7 @@
   <div class="opts">
     <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
     <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
-    <div>Uzunluk<span class="seg" data-k="king"><button data-v="12">Kısa, 12 el</button><button data-v="20">Tam, 20 el</button></span></div>
+    <div>Kaç el<span class="sayi" data-k="king" data-min="4" data-max="20" data-def="12" data-adim="4" data-tam="4"></span></div>
   </div>
   <details>
     <summary>İstatistiklerim</summary>
@@ -97,7 +97,7 @@
   <h3>5. Kim ne kadar seçer?</h3>
   <ul>
     <li>İlk eli karo ikilisi kimdeyse o seçer, sonra sıra sağa geçer.</li>
-    <li>Tam oyun 20 el: herkes 3 ceza, 2 koz seçer. Kısa oyun 12 el: herkes 2 ceza, 1 koz seçer.</li>
+    <li>El sayısını sen belirlersin. Herkes eşit seçsin diye 4'ün katı olur, en çok 20. 4 elde herkes 1 ceza seçer, 8 elde 1 ceza 1 koz, 12 elde 2 ceza 1 koz, 16 elde 2 ceza 2 koz, 20 elde 3 ceza 2 koz.</li>
     <li>Aynı ceza bir oyunda en çok iki kez oynanır. Seçerken gördüğün ×2, o cezanın iki kez daha seçilebileceğini gösterir.</li>
     <li>Sonunda puanı en yüksek olan kazanır.</li></ul>
   <details><summary>Günün Eli</summary><ul>
@@ -116,7 +116,7 @@
   <div class="seat" id="s1"><div class="name"></div><div class="info"></div><div class="hand backs"></div></div>
   <div class="seat" id="s0"><div class="name"></div><div class="info"></div><div class="hand"></div></div>
 </div>
-<script src="ortak.js?14"></script>
+<script src="ortak.js?15"></script>
 <script>
 let G={hands:[[],[],[],[]],trick:[],scores:[0,0,0,0]};
 
@@ -193,7 +193,6 @@ function topla(){const w=winner(G.trick,G.trump).p,e=elPuan(G.tur,G.trick,G.no);
 const elSonu=()=>elBitti(G.tur,G.no,G.puan.reduce((a,b)=>a+b));
 
 // ---- ekran ----
-if(!['12','20'].includes(OPT.king))OPT.king='12';
 const V=[[0,150],[170,0],[0,-150],[-170,0]],names=()=>['Sen',...(G.names||['Sağ','Karşı','Sol'])],art=n=>n>0?'+'+n:n<0?'−'+-n:'0';
 const turAd=(t,k)=>t===KOZ?'Koz '+S[k]:TUR[t].ad;
 let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
@@ -250,7 +249,7 @@ function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey()));if(!s
 const al=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 function statEkle(son){const a=al('king-stat'),s=a[G.total]={oyun:0,galip:0,rekor:null,rifki:0,...a[G.total]};if(G.ver?.[1]===0)s.rifki++;
   if(son){s.oyun++;if(G.scores[0]===Math.max(...G.scores))s.galip++;if(s.rekor==null||G.scores[0]>s.rekor)s.rekor=G.scores[0];}koy('king-stat',a);}
-function statGoster(){const a=al('king-stat'),k=['12','20'].filter(x=>a[x]);
+function statGoster(){const a=al('king-stat'),k=Object.keys(a).filter(x=>x>0);
   $('statBox').innerHTML=k.length?'<table class="tbl"><tr><th>Uzunluk</th><th>Oyun</th><th>Kazanma</th><th>Rekor</th><th>Yediğin Rıfkı</th></tr>'+k.map(x=>{const s=a[x];return `<tr><td>${x} el</td><td>${+s.oyun}</td><td>${s.oyun?'%'+Math.round(s.galip/s.oyun*100):'-'}</td><td>${s.rekor==null?'-':art(+s.rekor)}</td><td>${+s.rifki}</td></tr>`;}).join('')+'</table>':'Henüz oynanmış el yok.';}
 const ROZET={ilk:['🎴','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede bir oyun kazan'],temiz:['✨','Temiz el','Bir ceza elini hiç ceza almadan bitir'],seri:['🛡️','Dokunulmaz','4 ceza elini üst üste temiz bitir'],
   rifki:['📮','Postacı','Rıfkı\'yı başkasına ver'],koz:['💪','Koz ustası','Koz elinde 8 veya daha çok el al'],elsiz:['🙌','El değmemiş','El almaz\'da hiç el alma'],arti:['👑','King','20 ellik oyunu artı puanla bitir'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
@@ -276,7 +275,7 @@ function tablo(son,yeni,puan,hand){const N=names(),o=$('over'),ust=Math.max(...G
   o.hidden=false;const b=o.querySelector('.box');b.scrollTop=b.scrollHeight;odak('#over .btns button');
   return new Promise(r=>o.querySelectorAll('.btns button').forEach(d=>d.onclick=()=>{if(d.dataset.v==='s')return shareGun(G.gunSon);o.hidden=true;r(d.dataset.v);}));}
 function yeniOyun(gun=null){const t=gun?gunTur(gun):0,L=+OPT.king;Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),total:gun?1:L,hand:1,asama:'sec',secen:gun?0:null,scores:[0,0,0,0],hist:[],
-    hak:[0,1,2,3].map(()=>gun?[+(t<KOZ),+(t===KOZ)]:L===20?[3,2]:[2,1]),kalan:gun?[0,1,2,3,4,5].map(x=>+(x===t)):[2,2,2,2,2,2]});
+    hak:[0,1,2,3].map(()=>gun?[+(t<KOZ),+(t===KOZ)]:[L/4-Math.round(L/10),Math.round(L/10)]),kalan:gun?[0,1,2,3,4,5].map(x=>+(x===t)):[2,2,2,2,2,2]});
   yeniEl(gun?rng(gun+'king'):undefined);kaydet();}
 async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');
   if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{for(const p of [1,2,3]){await bekle(1500);await yukle('r-'+sesi(p));}})();
@@ -297,7 +296,7 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
     if(G.no<13){msg('Cezaların hepsi çıktı, el bitti');await sleep(1200);}
     const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y'){yeniOyun();}msg('');}}
 async function elBitince(){G.puan.forEach((x,p)=>G.scores[p]+=x);G.hist.push({t:G.tur,k:G.trump,p:[...G.puan]});const son=G.hand===G.total,hand=G.hand,tem=G.tur<KOZ&&[1,2,3].find(p=>!G.puan[p]);
-  const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.max(...G.scores),G.total===20?1.5:1,G.gun,yeni.length);
+  const yeni=rozetEkle(son),puan=kazan(son,G.scores[0]===Math.max(...G.scores),G.total===20?1.5:G.total/12,G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,tur:G.tur,puan:G.puan[0]};koy('king-gun',G.gunSon);}else statEkle(son);
   if(son)sil();
   render();if(tem)say(tem,'kTemiz',.3);await sleep(500);const t=tablo(son,yeni,puan,hand);

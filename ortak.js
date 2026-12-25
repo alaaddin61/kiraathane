@@ -1,5 +1,5 @@
 // Oyunların ortak kısmı: kart çizimi, sesler, bot konuşmaları, ayarlar, adım adım yükleme.
-// Değişince index.html, batak.html, pisti.html, blof.html, king.html, tavla.html, elli.html, okey.html, yuzbir.html, dost.html ve sw.js içindeki "ortak.js?14" sayısı artırılır, yoksa telefon eskisini kullanır.
+// Değişince index.html, batak.html, pisti.html, blof.html, king.html, tavla.html, elli.html, okey.html, yuzbir.html, dost.html ve sw.js içindeki "ortak.js?15" sayısı artırılır, yoksa telefon eskisini kullanır.
 // iPhone iki parmakla yakınlaştırmayı ayrıca soruyor
 for(const o of ['gesturestart','touchmove'])document.addEventListener(o,e=>{if(o[0]==='g'||e.touches.length>1)e.preventDefault();},{passive:false});
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -190,7 +190,15 @@ function syncOpts(){document.querySelectorAll('.seg').forEach(s=>s.querySelector
   try{localStorage.setItem('batak-opt',JSON.stringify(OPT));}catch{}}
 document.querySelectorAll('.seg button').forEach(b=>b.type='button');
 document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;OPT[s.dataset.k]=b.dataset.v;syncOpts();render();});
-$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Kısa oyun yarım, uzun oyun bir buçuk kat sayılır. Bütün oyunlar aynı seviyeye yazar.</p><ul class="odul"></ul><p>Telefon değiştirirken ya da uygulamayı yeniden kurarken ilerlemeni kodla taşıyabilirsin.</p><button id="kodAl">Kodu kopyala</button><button id="kodVer">Kod yapıştır</button></details>`);
+// oyunun uzunluğu: − ve + ile ya da sayıya dokunup yazarak; data-tam: yalnız bu sayının katları olur
+const elKat=n=>Math.max(.2,(n-1)/4); // seviye puanı: 5 el tam, 3 el yarım
+document.querySelectorAll('.sayi').forEach(s=>{const {k,def}=s.dataset,[mn,mx,ad,tam]=['min','max','adim','tam'].map(x=>+s.dataset[x]||1),etiket=s.previousSibling.textContent;
+  s.innerHTML=`<button type="button" aria-label="${etiket}: azalt">−</button><input type="text" inputmode="numeric" maxlength="4" aria-label="${etiket}"><button type="button" aria-label="${etiket}: artır">+</button>`;
+  const [az,i,cok]=s.children,koy=v=>{v=Math.min(mx,Math.max(mn,Math.round((v>0?v:+def)/tam)*tam));OPT[k]=''+v;i.value=v;az.disabled=v<=mn;cok.disabled=v>=mx;},degis=v=>{koy(v);syncOpts();};
+  koy(+OPT[k]);i.onfocus=()=>i.select();i.onchange=()=>degis(/^\d+$/.test(i.value.trim())?+i.value||mn:+OPT[k]);i.onkeydown=e=>{if(e.key==='Enter')i.blur();};
+  for(const [b,y] of [[az,-ad],[cok,ad]]){let t;const dur=()=>clearTimeout(t),git=ms=>{t=setTimeout(()=>{if(b.disabled)return;degis(+OPT[k]+y);git(90);},ms);}; // basılı tutunca hızlı gider
+    b.onclick=()=>degis(+OPT[k]+y);b.onpointerdown=()=>{dur();git(450);};b.onpointerup=b.onpointerleave=b.onpointercancel=dur;b.oncontextmenu=e=>e.preventDefault();}});
+$('resume').insertAdjacentHTML('beforebegin',`<details id="seviye"><summary></summary><p>Oyun bitirmek 20 puan, kazanmak 30 daha (zorda 50), Günün Eli 25, yeni rozet 40. Oyun uzadıkça puan artar, kısaldıkça azalır. Bütün oyunlar aynı seviyeye yazar.</p><ul class="odul"></ul><p>Telefon değiştirirken ya da uygulamayı yeniden kurarken ilerlemeni kodla taşıyabilirsin.</p><button id="kodAl">Kodu kopyala</button><button id="kodVer">Kod yapıştır</button></details>`);
 // ilerlemeyi taşıma: yarım kalan oyun dışında saklananlar tek satır koda çevrilir
 const TASI=['oyun-puan','batak-stat','batak-rozet','batak-gun','pisti-stat','pisti-rozet','pisti-gun','blof-stat','blof-rozet','blof-gun','king-stat','king-rozet','king-gun','tavla-stat','tavla-rozet','tavla-gun','elli-stat','elli-rozet','elli-gun','okey-stat','okey-rozet','okey-gun','yuzbir-stat','yuzbir-rozet','yuzbir-gun','dost-stat','dost-rozet','dost-gun','batak-opt'];
 $('kodAl').onclick=async()=>{const v={};for(const k of TASI)try{const x=JSON.parse(localStorage.getItem(k));if(x!==null)v[k]=x;}catch{}
