@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kıraathane">
+<title>Kıraathane · Dama</title>
+<meta name="description" content="Bilgisayara karşı Türk daması">
+<meta name="theme-color" content="#062417">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="aslar-192.png">
+<link rel="apple-touch-icon" href="aslar-192.png">
+<link rel="stylesheet" href="ortak.css?8">
+<style>
+#fan{display:none}.kapak{display:flex;width:min(360px,100%);justify-content:center;align-items:center;margin-top:12px;animation:up .6s backwards}.kapak img{width:31%;height:auto;aspect-ratio:1}.kapak img:nth-child(2){margin:-22px -5% 0;width:36%;z-index:1}
+#table{grid-template-areas:"s1" "tahta" "mid" "s0";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;justify-items:center;gap:6px}
+#s1{grid-area:s1}#s0{grid-area:s0}#mid{grid-area:mid;gap:6px;justify-content:flex-start;min-height:104px}
+#tahtaK{grid-area:tahta;position:relative;border-radius:8px;box-shadow:0 14px 30px #000a,0 3px 8px #0009}#zemin{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}#tahta{display:block;position:relative;width:100%;user-select:none;-webkit-user-select:none}
+.info .skor{font-size:20px;color:var(--gold);vertical-align:-1px}.seat{display:flex;align-items:center;gap:10px}
+.tas{transition:transform calc(.34s*var(--spd,1)) cubic-bezier(.3,.7,.3,1),opacity calc(.3s*var(--spd,1))}.tas.git{opacity:0}
+.oynar{fill:none;stroke:#ffd25e;stroke-width:5;animation:solus 1.5s ease-in-out infinite}.secim{fill:none;stroke:#7fd3ff;stroke-width:7}.var{fill:#8fdcff66;stroke:#c8efff;stroke-width:4;stroke-dasharray:11 8}.iz{fill:#ffe9a82e;stroke:#ffe9a866;stroke-width:2}@keyframes solus{50%{opacity:.35}}
+.dok{fill:transparent;outline:none}.dok.kay,.dok.hed{cursor:pointer}.dok.hed:hover{fill:#8fdcff22}.dok:focus-visible{stroke:#fff;stroke-width:6}
+#panel{background:none;padding:0;display:flex;gap:8px;min-height:46px;align-items:center;max-width:none}#panel button{margin:0;padding:11px 22px;font-size:17px;border-radius:10px}#panel .sade{background:#0007;color:var(--ink)}#panel:empty{display:flex}
+.skorT td{font-size:38px;font-weight:800;color:var(--gold)}#tbl td{border:0}
+.tor{display:block;width:min(230px,100%);margin:8px 0 14px;border-radius:8px}
+#s1 .laf{left:0;right:auto;bottom:auto;top:calc(100% + 6px)}
+@media (max-width:600px){#table{padding-left:4px;padding-right:4px}#s1 .name{font-size:14px;padding:2px 8px;white-space:nowrap}}
+@media (min-aspect-ratio:21/20){#table{grid-template-areas:"tahta s1" "tahta mid" "tahta s0";grid-template-columns:auto minmax(150px,240px);grid-template-rows:auto 1fr auto;justify-content:center;align-items:center;column-gap:22px;padding:calc(8px + var(--st)) 12px calc(8px + var(--sb))}
+  #mid{justify-content:center}#s1{padding-top:48px}.seat{flex-wrap:wrap;justify-content:center;gap:4px 10px}#panel{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="fan" id="fan"></div>
+  <div class="kapak" aria-hidden="true"><img src="tavla/ak0.webp" alt=""><img src="dama/kara.webp" alt=""><img src="tavla/ak2.webp" alt=""></div>
+  <h1>Dama</h1>
+  <p class="sub">Zar yok, şans yok. Bir taş ver, iki taş al.</p>
+  <button id="resume" hidden></button>
+  <div class="modes">
+    <button class="mode" id="yeni" style="grid-column:1/-1"><b>⛀ Oyna</b>Bilgisayara karşı Türk daması. Rakibin taşlarını bitiren kazanır.</button>
+    <button class="mode" id="gun"></button>
+    <a class="mode" href="./"><b>☕ Diğer oyunlar</b>Kıraathane'ye dön.</a>
+  </div>
+  <div class="opts">
+    <div>Zorluk<span class="seg" data-k="diff"><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button></span></div>
+    <div>Hız<span class="seg" data-k="spd"><button data-v="yavas">Yavaş</button><button data-v="normal">Normal</button><button data-v="hizli">Hızlı</button></span></div>
+    <div>Kaç oyun<span class="sayi" data-k="dama" data-min="1" data-max="50" data-def="1"></span></div>
+  </div>
+  <details>
+    <summary>İstatistiklerim</summary>
+    <div id="statBox"></div>
+  </details>
+  <details>
+    <summary id="rozetH">Rozetlerim</summary>
+    <ul id="rozetBox" class="rozet"></ul>
+  </details>
+  <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
+</div>
+<div id="bar">
+  <button id="homeBtn" hidden title="Ana sayfa" aria-label="Ana sayfa">🏠</button>
+  <button id="hintBtn" hidden title="İpucu" aria-label="İpucu">💡</button>
+  <button id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+  <button id="mute" aria-label="Sesi aç/kapat">🔊</button>
+</div>
+<dialog id="ayar" aria-labelledby="ayarH"><form method="dialog" class="look">
+    <h2 id="ayarH">Ayarlar</h2>
+    <div>Masa<span class="seg secim" data-k="felt"></span></div>
+    <div>Bot konuşsun<span class="seg" data-k="laf"><button data-v="acik">Açık</button><button data-v="kapali">Kapalı</button></span></div>
+    <button type="button" class="nasilAc">📖 Nasıl oynanır?</button>
+    <button>Tamam</button>
+</form></dialog>
+<dialog id="nasil" aria-labelledby="nasilH">
+  <h2 id="nasilH">Dama nasıl oynanır?</h2>
+  <p>Açık renk taşlar senin, 16 taşın var. Rakibin bütün taşlarını alırsan ya da onu oynayamaz hale getirirsen kazanırsın.</p>
+  <h3>1. Taşı oynat</h3>
+  <p>Taşın bir kare ileri, sağa ya da sola gider. Geri ve çapraz gitmez.</p>
+  <div class="tor" data-t="....|....|.t..|...." data-ok="9-5 9-8 9-10"></div>
+  <h3>2. Taş almak</h3>
+  <p>Yanındaki rakip taşın arkası boşsa üstünden atlar, onu alırsın. Atladığın yerden yine alabiliyorsan devam edersin.</p>
+  <div class="tor" data-t="....|....|.b..|bt.." data-atla="13-5"></div>
+  <h3>3. Almak zorunlu</h3>
+  <p>Alabileceğin taş varsa almak zorundasın. Birkaç yol varsa en çok taş alanı oynarsın. Taşları feda edip rakibi istediğin yere çekmek oyunun püf noktası.</p>
+  <h3>4. Dama olmak</h3>
+  <p>Son sıraya varan taş dama olur, üstünde taç görünür. Dama dört yöne istediği kadar gider, uzaktan da alır.</p>
+  <div class="tor" data-t="....|.b..|....|.D.." data-atla="13-1"></div>
+  <h3>Bilmen iyi olur</h3>
+  <ul>
+    <li>Dama art arda taş alırken geldiği yöne geri dönemez.</li>
+    <li>Taş alarak son sıraya varırsan ve yanda alacak taş varsa devam edersin. Hamle bitince taş dama olur.</li>
+    <li>İki tarafta birer taş kalırsa berabere. Aynı durum üç kez gelirse ya da damalar 32 hamle hiç taş almadan gezerse yine berabere.</li>
+    <li>Oynatabileceğin taşlar sarı, gidebileceği yerler mavi yanar. Yanlış oynarsan "Geri al"a bas, son hamlen geri gelir. Günün Eli'nde geri alma yok.</li>
+    <li>Birden çok oyun seçersen ilk oyuna kimin başlayacağı rastgele, sonra sırayla başlarsınız.</li>
+    <li>Kararsız kalırsan 💡 düğmesine bas.</li>
+    <li>Günün Eli: o gün herkes aynı dizilişten başlar. Bot zor, günde bir kez oynanır.</li>
+    <li>Klavyede Tab ile taşı seç, Enter ile oyna.</li></ul>
+  <form method="dialog"><button>Anladım</button></form>
+</dialog>
+<div id="over" hidden><div class="box"><h2></h2><p id="yeniRozet"></p><table id="tbl" class="tbl"></table><div class="btns"></div></div></div>
+<div id="table">
+  <div class="seat" id="s1"><div class="name"></div><div class="info"></div></div>
+  <div id="tahtaK"><canvas id="zemin"></canvas><svg id="tahta" role="group" aria-label="Dama tahtası" viewBox="-44 -44 888 888"></svg></div>
+  <div id="mid"><div id="status"></div><div id="msg" role="status"></div><div id="panel"></div></div>
+  <div class="seat" id="s0"><div class="name"></div><div class="info"></div></div>
+</div>
+<script src="ortak.js?16"></script>
+<script>
+let G={b:Array(64).fill(0),skor:[0,0],sira:null};
+
+// ---- kurallar ----
+// Tahta 64 sayı, 0 sol üst köşe: 1 senin taşın, 2 senin daman, eksiler rakibin. Senin taşların yukarı, rakibinki aşağı gider.
+const BOS=()=>Array(64).fill(0),BAS=()=>BOS().map((_,i)=>{const r=i>>3;return r===1||r===2?-1:r===5||r===6?1:0;});
+const YON=[-8,1,8,-1]; // yukarı, sağ, aşağı, sol; karşısı: (y+2)%4
+const ISIN=Array.from({length:64},(_,i)=>YON.map((d,y)=>{const a=[];let r=i>>3,k=i&7;for(;;){r+=[-1,0,1,0][y];k+=[0,1,0,-1][y];if(r<0||r>7||k<0||k>7)return a;a.push(r*8+k);}}));
+const SONSIRA=k=>k>0?0:7; // dama olunan sıra
+// k tarafının (1 ya da -1) oynayabileceği bütün hamleler: {y:[geçtiği kareler],a:[aldığı kareler]}. Almak zorunlu, en çok alan oynanır.
+// Alınan taş hemen kalkar; dama art arda alırken geri dönemez; taş son sıraya alarak varırsa hamle bitince dama olur.
+function hamleler(b,k){const al=[],yol=[],ye=[];let en=1;
+  const ara=(p,s,gel)=>{let devam=false;const dama=s===2*k;for(let y=0;y<4;y++){if(dama?gel>=0&&y===(gel+2)%4:y===(k>0?2:0))continue;const I=ISIN[p][y];let j=0;if(dama)while(j<I.length&&!b[I[j]])j++;
+      if(j+1>=I.length||b[I[j]]*k>=0||b[I[j+1]])continue;const v=I[j],eski=b[v];devam=true;b[v]=0;ye.push(v);
+      for(let n=j+1;n<I.length&&!b[I[n]];n++){yol.push(I[n]);ara(I[n],s,y);yol.pop();if(!dama)break;}
+      ye.pop();b[v]=eski;}
+    if(!devam&&ye.length>=en){if(ye.length>en){en=ye.length;al.length=0;}al.push({y:yol.slice(),a:ye.slice()});}};
+  for(let i=0;i<64;i++)if(b[i]*k>0){const s=b[i];b[i]=0;yol.push(i);ara(i,s,-1);yol.pop();b[i]=s;}
+  if(al.length)return al;
+  for(let i=0;i<64;i++)if(b[i]*k>0){const dama=b[i]===2*k;for(let y=0;y<4;y++){if(!dama&&y===(k>0?2:0))continue;for(const v of ISIN[i][y]){if(b[v])break;al.push({y:[i,v],a:[]});if(!dama)break;}}}
+  return al;}
+function uygula(b,h){const c=b.slice(),f=h.y[0],t=h.y.at(-1),s=c[f];c[f]=0;for(const v of h.a)c[v]=0;c[t]=Math.abs(s)===1&&t>>3===SONSIRA(s)?2*s:s;return c;}
+const say2=(b,k)=>b.reduce((t,x)=>t+(x*k>0),0);
+// sırası gelen k için oyun bitti mi: null sürüyor, 1/-1 kazanan, 0 berabere. gec: önceki durumlar, sus: üst üste alışsız dama hamlesi
+function sonuc(b,k,gec,sus){const h=hamleler(b,k);if(!h.length)return -k;
+  if(say2(b,1)===1&&say2(b,-1)===1&&!h[0].a.length)return 0; // birer taş kaldı
+  if(sus>=32)return 0;const a=anahtar(b,k);return gec.filter(x=>x===a).length>=3?0:null;}
+const anahtar=(b,k)=>b.map(x=>'dtbTD'[x+2]).join('')+(k>0?'+':'-');
+
+// ---- bot: birkaç hamle ilerisini dener (alfa beta), taş ve dama sayısına, ilerlemeye bakar ----
+const AG={tas:100,dama:360,ileri:[0,34,14,9,6,3,1,0],orta:3,yan:4};
+const DEG=(()=>{const t=new Float64Array(5*64);for(let i=0;i<64;i++){const r=i>>3,k=i&7;t[3*64+i]=AG.tas+AG.ileri[r]+(k>1&&k<6?AG.orta:0);t[1*64+i]=-(AG.tas+AG.ileri[7-r]+(k>1&&k<6?AG.orta:0));t[4*64+i]=AG.dama;t[i]=-AG.dama;}return t;})();
+function degerle(b,k){let t=0,n=0,yan=0;for(let i=0;i<64;i++){const x=b[i];if(!x)continue;n++;t+=DEG[(x+2)*64+i];if((i&7)<7&&b[i+1]===x)yan+=x>0?1:-1;}
+  return k*(t+yan*AG.yan)*(1+4/(n+4));} // öndeyken taş değiştirmek iyidir
+let dugum=0,sinir=0;
+function bak2(b,k,d,a,z,kat){if(++dugum>sinir)throw 0;const h=hamleler(b,k);if(!h.length)return kat-1e5;const al=h[0].a.length;
+  if(d<=0&&!al)return degerle(b,k);if(d<-12)return degerle(b,k);
+  if(!al&&say2(b,1)===1&&say2(b,-1)===1)return 0;
+  if(h.length>2&&d>1)h.sort((p,q)=>on(q,k)-on(p,k));
+  for(const m of h){const v=-bak2(uygula(b,m),-k,al&&h.length===1?d:d-1,-z,-a,kat+1);if(v>a){a=v;if(a>=z)break;}}return a;}
+const on=(m,k)=>{const r=m.y.at(-1)>>3;return k>0?7-r:r;};
+// k için en iyi hamle; gec: oyunda daha önce görülen durumlar (kazanırken tekrara düşmesin)
+const SEV={kolay:{d:1,n:2e3,r:90},orta:{d:3,n:2e4,r:25},zor:{d:20,n:7e4,r:0}};
+function botHamle(b,k,diff,gec=[],rnd=Math.random){const S=SEV[diff],h=hamleler(b,k);if(h.length<2)return h[0];
+  let l=h.map(m=>{const c=uygula(b,m),a=anahtar(c,-k),t=gec.filter(x=>x===a).length;return {m,c,t,g:S.r?(rnd()-.5)*2*S.r:rnd()*2,v:0};}),son=l;dugum=0;sinir=S.n;
+  try{for(let d=1;d<=S.d;d++){let a=-1e9;for(const x of l){const v=-bak2(x.c,-k,d-1,-1e9,-(a-4-2*S.r),1);x.w=x.t>1?0:x.t&&v>0?v*.6:v;x.v=x.w+x.g;a=Math.max(a,x.w);}
+      l=l.slice().sort((p,q)=>q.v-p.v);son=l;if(l[0].w>9e4)break;}}catch(e){if(e!==0)throw e;}
+  return son[0].m;}
+
+// ---- ekran ----
+const names=()=>['Sen',G.names?.[0]||'Rakip'],K=k=>k>0?0:1,EN=()=>document.documentElement.clientWidth;
+const NS='http://www.w3.org/2000/svg',svg=(t,o,p)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);p?.append(e);return e;};
+const orta=i=>[(i&7)*100+50,(i>>3)*100+50],kareAd=i=>'abcdefgh'[i&7]+(8-(i>>3));
+const RES={};for(const n of ['cerceve','zemin']){const i=new Image();i.onload=()=>{RES[n]=i;zeminCiz();};i.src=`tavla/${n}.webp`;} // ahşap dokular Tavla'nınkiyle aynı
+function zeminCiz(){const cv=$('zemin'),w=cv.clientWidth;if(!w)return;const o=Math.min(devicePixelRatio||1,2.5)*w/888,c=cv.getContext('2d');cv.width=cv.height=Math.round(888*o);c.setTransform(o,0,0,o,44*o,44*o);
+  const doku=(n,duz,s)=>{if(!RES[n])return duz;const d=c.createPattern(RES[n],'repeat');d.setTransform(new DOMMatrix().scale(s));return d;},ger=(x0,y0,x1,y1,...r)=>{const g=c.createLinearGradient(x0,y0,x1,y1);r.forEach((k,i)=>g.addColorStop(i/(r.length-1),k));return g;};
+  c.fillStyle=doku('cerceve','#3a1f10',1.3);c.fillRect(-44,-44,888,888);c.lineWidth=12;c.strokeStyle=ger(0,-44,0,844,'#ffdca855','#ffdca812','#0009');c.strokeRect(-44,-44,888,888);
+  c.fillStyle=doku('zemin','#a8733f',.8);c.fillRect(0,0,800,800);
+  for(let i=0;i<64;i++)if(((i>>3)+i)%2){c.fillStyle='#2a120640';c.fillRect((i&7)*100,(i>>3)*100,100,100);}
+  c.fillStyle=ger(0,0,800,800,'#fff3d026','#0000','#0003');c.fillRect(0,0,800,800);
+  for(let i=1;i<8;i++)for(const [x,y,g,h] of [[i*100-1.5,0,3,800],[0,i*100-1.5,800,3]]){c.fillStyle='#2a1208aa';c.fillRect(x,y,g,h);c.fillStyle='#ffe2ae30';c.fillRect(x+(g<9?3:0),y+(h<9?3:0),g<9?1.2:g,h<9?1.2:h);} // oyulmuş çizgiler
+  c.fillStyle=ger(0,0,0,26,'#000a','#0000');c.fillRect(0,0,800,26);c.fillStyle=ger(0,0,22,0,'#0008','#0000');c.fillRect(0,0,22,800);
+  c.lineWidth=5;c.strokeStyle='#e9cf9c';c.strokeRect(-6,-6,812,812);c.lineWidth=1.5;c.strokeStyle='#1c0b05';c.strokeRect(-9.5,-9.5,819,819);c.strokeRect(-2.5,-2.5,805,805);
+  c.font='700 20px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f0d9a8';for(let i=0;i<8;i++){c.fillText('abcdefgh'[i],i*100+50,826);c.fillText(8-i,-26,i*100+50);}}
+let TAS=[]; // ekrandaki taşlar: {g, yer, tur}
+function boyut(){const c=getComputedStyle($('table')),yer=innerHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);$('tahtaK').style.width=Math.max(220,innerWidth/innerHeight>=21/20?Math.min(yer,EN()-204,1000):Math.min(EN()-8,yer-212,760))+'px';zeminCiz();}
+function tahtaCiz(){boyut();const t=$('tahta');t.innerHTML='';G.isG=svg('g',{},t);G.tasG=svg('g',{},t);G.isU=svg('g',{},t);G.dokG=svg('g',{},t);TAS=[];
+  for(let i=0;i<64;i++){const r=svg('rect',{x:(i&7)*100+2,y:(i>>3)*100+2,width:96,height:96,rx:8,class:'dok','data-i':i},G.dokG);r.onclick=()=>dokun(i);r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();dokun(i);}};}}
+const kon=(p,i)=>{p.yer=i;const [x,y]=orta(i);p.g.style.transform=`translate(${x}px,${y}px)`;};
+function tasYap(i,s){const g=svg('g',{class:'tas'},G.tasG),r=s>0?'ak':'kara',im=(h,y)=>svg('image',{href:h,x:-57,y:y-57,width:114,height:114},g);
+  if(Math.abs(s)===2){im(`tavla/${r}1.webp`,5);im(`dama/${r}.webp`,-9);}else im(`tavla/${r}${i%3}.webp`,0);const p={g,tur:s};kon(p,i);return p;}
+// ekrandaki taşları G.b'ye uydurur
+function yerles(){TAS=TAS.filter(p=>{if(G.b[p.yer]===p.tur)return true;p.g.remove();return false;});for(let i=0;i<64;i++)if(G.b[i]&&!TAS.some(p=>p.yer===i))TAS.push(tasYap(i,G.b[i]));}
+function render(){if(!TAS.length)tahtaCiz();yerles();const N=names();
+  for(const p of [0,1]){const s=$('s'+p),nm=s.querySelector('.name'),k=p?-1:1,d=G.b.filter(x=>x===2*k).length;nm.textContent=(p?'⚫ ':'⚪ ')+N[p];nm.className='name'+(G.sira===k?' turn':'');
+    s.querySelector('.info').innerHTML=G.sayac?`${G.toplam>1?`<b class="skor">${G.skor[p]}</b> · `:''}${say2(G.b,k)} taş${d?` · ${d} dama`:''}`:'';}
+  $('status').textContent=!G.sayac?'':G.gun?'Günün Eli':G.toplam>1?`Oyun ${Math.min(G.el,G.toplam)}/${G.toplam}`:'Tek oyun';
+  G.isG.innerHTML=G.isU.innerHTML='';for(const i of G.iz||[])svg('rect',{x:(i&7)*100+3,y:(i>>3)*100+3,width:94,height:94,rx:6,class:'iz'},G.isG);
+  const kay=new Set(G.sor&&!G.adim?G.sor.map(h=>h.y[0]):[]),hed=hedefler(),halka=(i,c,r)=>{const [x,y]=orta(i);svg('circle',{cx:x,cy:y,r,class:c},G.isU);};
+  if(G.sor){if(G.sec==null)kay.forEach(i=>halka(i,'oynar',46));else halka(G.adim?G.simdi:G.sec,'secim',46);hed.forEach(i=>halka(i,'var',34));}
+  document.querySelectorAll('.dok').forEach((r,i)=>{const k=kay.has(i),h=hed.has(i);r.setAttribute('class','dok'+(k?' kay':'')+(h?' hed':''));
+    if(k||h){r.setAttribute('tabindex',0);r.setAttribute('role','button');r.setAttribute('aria-label',`${kareAd(i)}, ${h?'buraya oynayabilirsin':G.b[i]===2?'daman':'taşın'}`);}else for(const a of ['tabindex','role','aria-label'])r.removeAttribute(a);});}
+const bastan=()=>{TAS=[];render();};let olc;addEventListener('resize',()=>{boyut();clearTimeout(olc);olc=setTimeout(boyut,250);}); // telefon döndürülünce doğru boy biraz sonra belli oluyor
+
+// ---- senin hamlen: taşa dokun, gideceği yere dokun. Birkaç alma yolu varsa adım adım seçilir ----
+// G.sor: seçilebilecek hamleler, G.sec: seçili taşın ilk yeri, G.adim: kaç adım oynandı, G.simdi: taşın şu anki yeri
+function hedefler(){return new Set(!G.sor||G.sec==null?[]:G.sor.filter(h=>h.y[0]===G.sec).map(h=>h.y[(G.adim||0)+1]));}
+async function dokun(i){if(!G.sor)return;
+  if(!hedefler().has(i)){if(G.adim)return;const v=G.sec!==i&&G.sor.some(h=>h.y[0]===i);G.sec=v?i:null;if(v)sfx2('tik');msg(v?'Gideceği yere dokun':zorunlu());render();if(kb&&v)document.querySelector('.dok.hed')?.focus();return;}
+  const j=(G.adim||0)+1;let l=G.sor.filter(h=>h.y[0]===G.sec&&h.y[j]===i);G.sor=null;$('panel').innerHTML='';$('hintBtn').hidden=true;msg('');
+  let a=j;await git(l[0],a);while(l.every(h=>h.y[a+1]===l[0].y[a+1])&&a<l[0].y.length-1)await git(l[0],++a); // tek yol kaldıysa kendisi sürer
+  if(a<l[0].y.length-1){G.sor=l;G.adim=a;G.simdi=l[0].y[a];msg('Nereden devam edeceksin?');return render();}
+  G.sec=null;G.adim=0;G.cevap(l[0]);}
+// h hamlesinin j. adımı: taş kayar, atlanan taş kalkar
+async function git(h,j){const p=TAS.find(p=>p.yer===h.y[j-1]),s=G.b[h.y[j-1]],v=h.a[j-1];G.isU.innerHTML='';G.tasG.append(p.g);void p.g.getBoundingClientRect();
+  G.b=G.b.slice();G.b[h.y[j-1]]=0;G.b[h.y[j]]=s;kon(p,h.y[j]);sfx2(v==null?'pul':'kir');
+  if(v!=null){G.b[v]=0;const o=TAS.find(p=>p.yer===v);TAS.splice(TAS.indexOf(o),1);setTimeout(()=>{o.g.classList.add('git');setTimeout(()=>o.g.remove(),500);},160*SPD[OPT.spd]);}
+  await sleep(v==null?360:430);}
+let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true);
+const zorunlu=()=>G.sor[0].a.length?G.sor[0].a.length>1?`${G.sor[0].a.length} taş birden almak zorundasın`:'Taş almak zorundasın':'Sıra sende';
+const sor=()=>new Promise(res=>{G.sor=hamleler(G.b,1);G.sec=null;G.adim=0;G.cevap=h=>{G.cevap=null;res(h);};$('hintBtn').hidden=false;
+  const p=$('panel');p.innerHTML=G.geri&&!G.gun?'<button class="sade">↶ Geri al</button>':'';if(p.firstChild)p.firstChild.onclick=()=>{if(!G.sor||G.adim)return;Object.assign(G,JSON.parse(G.geri),{geri:null,sor:null,sec:null});kaydet();res(null);};
+  sfx('turn');msg(zorunlu());render();if(kb)document.querySelector('.dok.kay')?.focus();});
+$('hintBtn').onclick=()=>{if(!G.sor||G.adim)return;const h=botHamle(G.b,1,'zor',G.gec,()=>.5);G.sec=h.y[0];render();msg(`💡 Bence ${kareAd(h.y[0])} karesinden ${kareAd(h.y.at(-1))} karesine${h.a.length>1?`, ${h.a.length} taş alarak`:''}`);};
+// sesler: Tavla'nın gerçek pul kayıtları; sesler/tavla.mp3 değişirse buradaki tablo da yenilenir. [başlangıç, süre]
+const TS={"zar":[[0.15,0.805],[1.105,0.633],[1.888,0.886],[2.924,0.831]],"pul":[[3.905,0.16],[4.215,0.145],[4.511,0.173],[4.834,0.152],[5.136,0.166]],"kir":[[5.452,0.258],[5.86,0.27]],"top":[[6.28,0.189],[6.619,0.354]]};
+const TDOSYA=bekle(600).then(()=>fetch('sesler/tavla.mp3?2')).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);let TB=null,TK=0,tson={};
+async function sesHazir(){if(TB||!sesAc())return;const d=await TDOSYA;if(!d||TB)return;try{const b=await AC.decodeAudioData(d.slice(0)),x=b.getChannelData(0);let i=3.835*b.sampleRate|0;while(i<x.length&&Math.abs(x[i])<.05)i++;TK=Math.max(-.06,Math.min(.06,i/b.sampleRate-3.9083));TB=b;}catch{}} // tarayıcılar mp3'ün başını farklı keser, kayma ölçülür
+function sfx2(k){if(muted||!sesAc())return;const t=AC.currentTime,v=SPD[OPT.spd];if(k==='tik')return tone(1400,t,.04,'sine',.04);if(!TB)return void sesHazir();
+  const l=TS[k];let i=Math.random()*(l.length-1)|0;if(i>=tson[k])i++;tson[k]=i; // aynı kayıt art arda gelmesin
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=TB;s.playbackRate.value=.95+Math.random()*.1;g.gain.value={zar:.95,pul:.75+Math.random()*.2,kir:1,top:.7}[k];s.connect(g).connect(AC.destination);
+  s.start(t+{zar:0,pul:.24,kir:.17,top:.24}[k]*v,l[i][0]+TK-.004,l[i][1]+.03);}
+// ---- kayıt: her hamleden sonra; alma yarıda kalırsa hamlenin başına dönülür ----
+const ALAN=['gun','names','toplam','el','skor','ilk','b','sira','gec','sus','no','iz','sayac','geri'];
+const saveKey=()=>G.gun?'dama-gun-save':'dama-save',sil=()=>{try{localStorage.removeItem(saveKey());}catch{}},cek=l=>JSON.stringify(Object.fromEntries(l.map(k=>[k,G[k]])));
+function kaydet(){try{localStorage.setItem(saveKey(),cek(ALAN));}catch{}}
+function kayitli(){try{const s=JSON.parse(localStorage.getItem(saveKey())),t=b=>b.length===64&&b.every(x=>[-2,-1,0,1,2].includes(x))&&[1,-1].every(k=>say2(b,k)<17);
+  return s&&s.names.length===3&&s.names.every(n=>NAMES.includes(n))&&s.toplam>0&&s.el>0&&s.el<=s.toplam&&[1,-1].includes(s.sira)&&t(s.b)&&Array.isArray(s.gec)&&s.skor.length===2&&s.sayac&&(!s.geri||t(JSON.parse(s.geri).b))?s:null;}catch{return null;}}
+
+// ---- istatistik ve rozetler ----
+const al=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch{return {};}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+function statEkle(w){const s={oyun:0,galip:0,ber:0,al:0,dama:0,...al('dama-stat').hepsi};s.oyun++;if(w>0)s.galip++;if(!w)s.ber++;s.al+=16-say2(G.b,-1);s.dama+=G.sayac.dama;koy('dama-stat',{hepsi:s});}
+function statGoster(){const s=al('dama-stat').hepsi;$('statBox').innerHTML=s?`<table class="tbl"><tr><th>Oyun</th><th>Kazanma</th><th>Berabere</th><th>Aldığın taş</th><th>Yaptığın dama</th></tr><tr><td>${+s.oyun}</td><td>%${Math.round(s.galip/s.oyun*100)}</td><td>${+s.ber}</td><td>${+s.al}</td><td>${+s.dama}</td></tr></table>`:'Henüz biten oyun yok.';}
+const ROZET={ilk:['⛀','İlk oyun','Bir oyunu sonuna kadar oyna'],galip:['🏆','Galibiyet','Bir oyun kazan'],zor:['🧠','Zoru yendin','Zor seviyede kazan'],dama:['👑','İlk dama','Bir taşını dama yap'],uc:['💎','Üç dama','Aynı anda 3 daman olsun'],
+  dort:['💥','Tarla','Tek hamlede 4 taş al'],temiz:['🛡️','Geçit yok','Rakibe hiç dama yaptırmadan kazan'],hizli:['⚡','Kısa iş','30 hamleden az oynayıp kazan'],geri:['🔄','Geri dönüş','3 taş gerideyken kazan'],gun:['📅','Müdavim','7 ayrı gün Günün Eli\'ni oyna']};
+const rozetler=()=>{const z=al('dama-rozet');return {gun:0,...z,al:z.al||{}};};
+function rozetEkle(w){const z=rozetler(),y=G.sayac,win=w>0;if(G.gun)z.gun++;
+  const ol={ilk:1,galip:win,zor:win&&(G.gun||OPT.diff==='zor'),dama:y.dama>0,uc:y.uc>=3,dort:y.dort>=4,temiz:win&&!y.rakip,hizli:win&&y.hamle<30,geri:win&&y.geride>=3,gun:z.gun>=7};
+  const yeni=Object.keys(ROZET).filter(k=>ol[k]&&!z.al[k]);yeni.forEach(k=>z.al[k]=1);koy('dama-rozet',z);return yeni;}
+function rozetGoster(){const a=rozetler().al,ks=Object.keys(ROZET);$('rozetH').textContent=`Rozetlerim (${ks.filter(k=>a[k]).length}/${ks.length})`;
+  $('rozetBox').innerHTML=ks.map(k=>`<li class="${a[k]?'var':''}">${a[k]?ROZET[k][0]:'🔒'} <b>${ROZET[k][1]}</b><small>${ROZET[k][2]}</small></li>`).join('');}
+
+// ---- günün eli: herkes aynı dizilişten başlar, bot aynı hamleye aynı cevabı verir ----
+const loadGun=()=>{const g=al('dama-gun');return g.d===dayKey()?g:null;},gunYazi=g=>`${g.w>0?'kazandım':g.w?'kaybettim':'berabere kaldım'} (${+g.hamle} hamle)`;
+function showGun(){const g=loadGun();$('gun').innerHTML=`<b>📅 Günün Eli · ${dayText(dayKey())}</b>`+(g?`Bugün: ${gunYazi(g)}. Paylaşmak için dokun.`:'Bugün herkes aynı dizilişten başlar. Tek oyun, bot zor.');}
+const shareGun=g=>paylas(`⛀ Dama Günün Eli, ${dayText(g.d)}\n${gunYazi(g)[0].toLocaleUpperCase('tr')+gunYazi(g).slice(1)}\nAynı dizilişle sen ne yaparsın?\n${location.href.split(/[?#]/)[0]}`);
+function gunDizi(gun){const r=rng(gun+'dama');for(let n=0;n<300;n++){let b=BAS(),k=1;for(let i=0;i<10;i++){const h=hamleler(b,k);b=uygula(b,h[r()*h.length|0]);k=-k;}
+    if(say2(b,1)!==say2(b,-1)||say2(b,1)<14||hamleler(b,1)[0].a.length)continue;dugum=0;sinir=1e6;if(Math.abs(bak2(b,1,4,-1e9,1e9,1))<25)return b;}return BAS();}
+
+// ---- akış ----
+function yeniOyun(ilk){Object.assign(G,{b:G.gun?gunDizi(G.gun):BAS(),ilk,sira:ilk,sus:0,no:0,iz:[],geri:null,sayac:{dama:0,uc:0,dort:0,rakip:0,geride:0,hamle:0}});G.gec=[anahtar(G.b,ilk)];}
+function yeniMac(gun=null){Object.assign(G,{gun,names:pickNames(gun?rng(gun+'isim'):undefined),toplam:gun?1:+OPT.dama,el:1,skor:[0,0]});yeniOyun(gun||Math.random()<.5?1:-1);kaydet();}
+// hamle bitti: dama yap, say, sırayı değiştir. b0: hamleden önceki tahta
+function bitir(b0,h){const k=G.sira,f=h.y[0],t=h.y.at(-1),y=G.sayac,tas=Math.abs(b0[f])===1;G.b=uygula(b0,h);const yeni=tas&&Math.abs(G.b[t])===2;
+  G.sus=tas||h.a.length?0:G.sus+1;if(h.a.length||tas&&f>>3!==t>>3)G.gec=[];G.sira=-k;G.gec.push(anahtar(G.b,-k));G.iz=[f,t];G.no++;
+  if(k>0){y.hamle++;if(yeni)y.dama++;y.uc=Math.max(y.uc,G.b.filter(x=>x===2).length);y.dort=Math.max(y.dort,h.a.length);}else{if(yeni)y.rakip++;y.geride=Math.max(y.geride,say2(G.b,-1)-say2(G.b,1));}
+  kaydet();return yeni;}
+async function oyunBasla(devam){$('intro').hidden=true;if(!muted)sesHazir();$('homeBtn').hidden=false;msg(devam?'Kaldığın yerden devam':'');
+  if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{await bekle(1500);await yukle('m-'+sesi(1));})();
+  bastan();await sleep(700);
+  for(;;){const w=sonuc(G.b,G.sira,G.gec,G.sus);
+    if(w!==null){const v=await bitti(w);if(v==='m')return anaSayfa();if(v==='y')yeniMac();bastan();msg('');await sleep(500);continue;}
+    if(G.sira>0){const b0=G.b,once=cek(['b','sira','gec','sus','no','iz','sayac','skor','el','ilk']),h=await sor();if(!h){msg('Geri alındı');bastan();continue;}
+      G.geri=once;const d=bitir(b0,h);if(d){sfx('trump');msg('👑 Taşın dama oldu');say(1,'mVerdi',.7);}else if(h.a.length>1)say(1,'mVerdi',.6);render();}
+    else{const N=names()[1];msg(hamleler(G.b,-1).length?`${N} düşünüyor`:'');render();await sleep(480);const b0=G.b,h=botHamle(G.b,-1,G.gun?'zor':OPT.diff,G.gec,G.gun?rng(G.gun+'|'+G.no):Math.random);
+      for(let j=1;j<h.y.length;j++)await git(h,j);const d=bitir(b0,h);
+      if(d){sfx('trump');msg(`👑 ${N} dama yaptı`);say(1,'mDama',.8);}else{msg('');if(h.a.length>1)say(1,'mCok',.8);else if(h.a.length)say(1,'mAl',.3);}render();if(d)await sleep(600);}}}
+async function bitti(w){const win=w>0,N=names();if(w)G.skor[K(w)]++;const son=G.el>=G.toplam,top=G.skor[0]>G.skor[1];
+  const yeni=rozetEkle(w),puan=kazan(son,top,G.toplam*.6,G.gun,yeni.length);
+  if(G.gun){G.gunSon={d:G.gun,w,hamle:G.sayac.hamle};koy('dama-gun',G.gunSon);}else statEkle(w);
+  const b=G.b,kapali=say2(b,1)&&say2(b,-1);if(son)sil();else{G.el++;yeniOyun(-G.ilk);kaydet();G.el--;} // tabloda çıkılsa da sonraki oyundan devam eder
+  const sira=G.sira;G.b=b;G.iz=[];G.sira=null;$('panel').innerHTML='';$('hintBtn').hidden=true;render();msg('');if(w<0)say(1,'mBitti',1);else if(win)say(1,'mYenildi',1);await sleep(1100);sfx(win?'end':w?'fail':'win');
+  $('yeniRozet').textContent=[yeni.length?'Yeni rozet: '+yeni.map(r=>ROZET[r][0]+' '+ROZET[r][1]).join(', '):'',puan].filter(x=>x).join('\n');const o=$('over');
+  o.querySelector('h2').textContent=win?'🏆 Kazandın!':w?`${N[1]} kazandı`:'Berabere';
+  $('tbl').innerHTML=`<tr><td colspan="2">${w?kapali?(win?'Rakibin oynayacak yeri kalmadı':'Oynayacak yerin kalmadı'):`Tahtada ${say2(b,w)} taş kaldı`:say2(b,1)===1&&say2(b,-1)===1?'İki tarafta birer taş kaldı':'Oyun kilitlendi, kimse taş alamadı'}</td></tr>`+(G.toplam===1?'':`<tr><th>Sen</th><th>${N[1]}</th></tr><tr class="skorT"><td>${G.skor[0]}</td><td>${G.skor[1]}</td></tr><tr><td colspan="2">${son?(top?'Maç senin':G.skor[0]===G.skor[1]?'Maç berabere':'Maç '+N[1]+' tarafında'):`Oyun ${G.el}/${G.toplam} bitti`}</td></tr>`);
+  o.querySelector('.btns').innerHTML=(G.gun?'<button data-v="s">Paylaş</button>':son?`<button data-v="y">Yeni ${G.toplam>1?'Maç':'Oyun'}</button>`:'<button data-v="n">Sonraki Oyun</button>')+'<button data-v="m">Ana Sayfa</button>';o.hidden=false;if(kb)o.querySelector('.btns button').focus();
+  return new Promise(r=>o.querySelectorAll('.btns button').forEach(d=>d.onclick=()=>{const v=d.dataset.v;if(v==='s')return shareGun(G.gunSon);o.hidden=true;if(v==='n'){G.el++;G.b=BAS();G.sira=sira;}r(v);}));}
+function anaSayfa(){Object.assign(G,{gun:null,b:BAS(),sira:null,iz:[],sor:null,sec:null,sayac:null});bastan();msg('');statGoster();rozetGoster();showGun();
+  ['homeBtn','hintBtn','over'].forEach(i=>$(i).hidden=true);$('panel').innerHTML='';$('intro').hidden=false;
+  const s=kayitli(),b=$('resume');b.hidden=!s;if(s)b.innerHTML=`▶ Devam Et<small>${s.toplam>1?`Oyun ${s.el}/${s.toplam} · ${s.skor[0]}-${s.skor[1]}`:`Sende ${say2(s.b,1)}, rakipte ${say2(s.b,-1)} taş var`}</small>`;}
+const devam=s=>{Object.assign(G,s);oyunBasla(true);};
+$('resume').onclick=()=>{const s=kayitli();s?devam(s):anaSayfa();};
+$('yeni').onclick=()=>{if(kayitli()&&!confirm('Kayıtlı oyunun silinecek. Yeni oyun başlasın mı?'))return;yeniMac();oyunBasla();};
+$('gun').onclick=()=>{const g=loadGun();if(g)return shareGun(g);G.gun=dayKey();const s=kayitli();if(s?.gun===G.gun)return devam(s);yeniMac(G.gun);oyunBasla();};
+$('homeBtn').onclick=()=>{if(!$('over').hidden||kayitli()||confirm('Oyun kaydedilemedi, çıkarsan kaybolur. Çıkılsın mı?'))location.reload();};
+$('ayarBtn').onclick=()=>$('ayar').showModal();
+$('ayar').onclick=e=>{if(e.target===$('ayar'))$('ayar').close();};
+
+// ---- kendi kendine test (konsolda hata yoksa kurallar sağlam) ----
+(function(){const T=(s)=>{const b=BOS();s.split(' ').forEach(x=>{const [i,v]=x.split(':');b[i]=+v;});return b;},S=(b,k=1)=>hamleler(b,k).map(h=>h.y.join('-')).sort().join(' ');
+  console.assert(hamleler(BAS(),1).length===8,'açılışta 8 hamle');
+  console.assert(S(T('36:1 0:-1'))==='36-28 36-35 36-37','taş geri gitmez');
+  console.assert(S(T('36:1 28:-1 12:-1 35:-1'))==='36-20-4','en çok alan zorunlu');
+  console.assert(S(T('56:2 40:-1 0:1'))==='56-16 56-24 56-32 56-8'.split(' ').sort().join(' '),'dama uzaktan alır');
+  console.assert(uygula(T('16:1 8:-1 1:-1'),hamleler(T('16:1 8:-1 1:-1'),1)[0])[2]===2&&S(T('16:1 8:-1 1:-1'))==='16-0-2','son sıra');
+  console.assert(sonuc(T('0:2 63:-1'),1,[],0)===0&&sonuc(T('0:1 8:-1'),-1,[],0)!==1,'birer taş berabere');})();
+anaSayfa();
+// anlatımdaki 4x4 küçük tahtalar: t taşın, D daman, b rakip
+document.querySelectorAll('.tor').forEach(e=>{const xy=i=>[(i%4)*100+50,(i>>2)*100+50];let s='<defs><pattern id="tz" width="700" height="700" patternUnits="userSpaceOnUse"><image href="tavla/zemin.webp" width="700" height="700"/></pattern></defs><rect width="400" height="400" fill="#a8733f"/><rect width="400" height="400" fill="url(#tz)"/>';
+  for(let i=0;i<16;i++)if(((i>>2)+i)%2)s+=`<rect x="${(i%4)*100}" y="${(i>>2)*100}" width="100" height="100" fill="#2a120640"/>`;
+  [...e.dataset.t.replaceAll('|','')].forEach((c,i)=>{const [x,y]=xy(i);if(c!=='.')s+=`<image href="${c==='D'?'dama/ak':c==='t'?'tavla/ak0':'tavla/kara0'}.webp" x="${x-55}" y="${y-55}" width="110" height="110"/>`;});
+  const ok=(f,t,k)=>{const [x,y]=xy(f),[u,v]=xy(t),a=Math.atan2(v-y,u-x)*180/Math.PI,n=Math.hypot(u-x,v-y);s+=`<g transform="translate(${x} ${y}) rotate(${a})" fill="none" stroke="#9fe0ff" stroke-width="9"><path d="M46 0${k?`Q${n/2} -90 ${n-24} -16`:`L${n-26} 0`}"/><path d="${k?`M${n-38} -4L${n} 6L${n-6} -38Z`:`M${n-28} -18L${n} 0L${n-28} 18Z`}" fill="#9fe0ff" stroke="none"/></g>`;};
+  for(const [d,k] of [['ok',0],['atla',1]])(e.dataset[d]||'').split(' ').filter(x=>x).forEach(o=>ok(...o.split('-').map(Number),k));
+  e.innerHTML=`<svg viewBox="0 0 400 400" aria-hidden="true">${s}</svg>`;});
+</script>
+</body>
+</html>

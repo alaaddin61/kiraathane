@@ -1,7 +1,7 @@
 {
   "name": "Kıraathane",
   "short_name": "Kıraathane",
-  "description": "Bilgisayara karşı Batak, Pişti, Blöf, King, Tavla, 51, Okey, 101 ve Dost Kazığı",
+  "description": "Bilgisayara karşı Batak, Pişti, Blöf, King, Tavla, 51, Okey, 101, Dost Kazığı ve Dama",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
