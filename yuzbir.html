@@ -13,13 +13,13 @@
 <link rel="icon" href="aslar-192.png">
 <link rel="apple-touch-icon" href="aslar-192.png">
 <link rel="stylesheet" href="ortak.css?8">
-<script src="okey/yan.js?2"></script>
+<script src="okey/yan.js?3"></script>
 <link rel="stylesheet" href="okey/tas.css?4">
 <style>
 #table{--y:calc(37*var(--u))}
 #saha{grid-area:orta;display:flex;justify-content:center;gap:calc(5*var(--u));min-height:0;min-width:0}
 /* açılan perlerin kareli alanı: 13 + 13 sütun, sağda çiftler için 6 sütun */
-#yer,#yerC{position:relative;box-sizing:content-box;flex:none;width:calc(26.4*var(--t));overflow:hidden auto;scrollbar-width:none;border-radius:calc(3*var(--u));background:repeating-linear-gradient(90deg,#0000 0 calc(var(--bol)*var(--t) - 1px),#ffffff70 0 calc(var(--bol)*var(--t))),repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 0 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 100% 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(#ffffff12 0 1px,#0000 1px calc(var(--t)*1.393)),#04140dbd;box-shadow:inset 0 0 calc(8*var(--u)) #0008,0 1px 0 #ffffff1a;--bol:13.2;--sut:13}#yerC{width:calc(6*var(--t));--bol:2;--sut:3}
+#yer,#yerC{position:relative;box-sizing:content-box;flex:none;width:calc(26.4*var(--t));overflow:auto;scrollbar-width:none;border-radius:calc(3*var(--u));background:repeating-linear-gradient(90deg,#0000 0 calc(var(--bol)*var(--t) - 1px),#ffffff70 0 calc(var(--bol)*var(--t))),repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 0 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(90deg,#ffffff12 0 1px,#0000 1px var(--t)) 100% 0/calc(var(--sut)*var(--t)) 100% no-repeat,repeating-linear-gradient(#ffffff12 0 1px,#0000 1px calc(var(--t)*1.393)),#04140dbd;box-shadow:inset 0 0 calc(8*var(--u)) #0008,0 1px 0 #ffffff1a;--bol:13.2;--sut:13}#yerC{width:calc(6*var(--t));--bol:2;--sut:3}
 #yer:empty::before{content:"Açılan perler buraya gelir";position:absolute;inset:0;display:grid;place-items:center;opacity:.5;font-size:max(11px,calc(13*var(--u)))}
 #kolon{flex:none;width:calc(66*var(--u));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:calc(3*var(--u));--t:calc(23*var(--u))}#orta{flex-wrap:wrap;gap:calc(9*var(--u)) calc(3*var(--u))}#kolon #gos,#kolon #okeyT{padding:calc(1.5*var(--u))}#orta small{display:none}#deste{order:3}#kolon .rz{gap:calc(2*var(--u))}#kolon .rz span{padding:calc(1*var(--u)) 0;line-height:1.15;font-size:max(8px,calc(9.5*var(--u)))}
 #trumpBadge#trumpBadge{position:static;display:flex;align-items:center;justify-content:center;gap:calc(4*var(--u));padding:calc(1*var(--u));border-radius:calc(3*var(--u));background:#0006;border-color:#ffffff26}#trumpBadge[hidden]{display:none!important}#trumpBadge small{font-size:max(7px,calc(8*var(--u)))}#trumpBadge b{font-size:calc(14*var(--u));color:#ffdc7a}
