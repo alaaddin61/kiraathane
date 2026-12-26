@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="aslar-192.png">
 <link rel="stylesheet" href="ortak.css?8">
 <script src="okey/yan.js?3"></script>
-<link rel="stylesheet" href="okey/tas.css?4">
+<link rel="stylesheet" href="okey/tas.css?5">
 <style>
 #table{--y:calc(41*var(--u))}
 #saha{grid-area:orta;position:relative;display:flex;align-items:center;justify-content:center;gap:calc(26*var(--u));min-height:0}#saha::before{content:"";position:absolute;inset:calc(-30*var(--u)) 0;z-index:-1;background:url(okey/gobek.webp) center/auto 100% no-repeat;opacity:.13}
@@ -78,8 +78,9 @@
   <p>Ortadan bir taş çek ya da solundakinin attığı son taşı al, sonra bir taş at. Çekmek için desteye dokun ya da taşı tutup ıstakada istediğin yere bırak. Atmak için taşı ıstakadan yukarı sürükleyip bırak, iki kez dokun ya da seçip "At"a bas.</p>
   <h3>4. Istakanı dizmek</h3>
   <p>Taşı tutup istediğin yere sürükle. "Seri diz" perlere göre, "Çift diz" çiftlere göre kendisi dizer. Hazır perlerin altında yeşil çizgi çıkar.</p>
+  <p>Bir taşı basılı tutarsan yanındaki taşlar da onunla kalkar, hepsini birlikte taşırsın.</p>
   <h3>5. Bitirmek</h3>
-  <p>Bir taş atınca kalan 14 taşın hepsi perlerdeyse el biter. "Bitir" düğmesi o zaman çıkar. Yedi çift toplayarak da bitirebilirsin, çift aynı renk ve aynı sayıdan iki taştır.</p>
+  <p>Bir taş atınca kalan 14 taşın hepsi perlerdeyse el biter. "Bitir" düğmesi o zaman çıkar. Son taşını ortadaki destenin üstüne bırakarak da bitirebilirsin. Yedi çift toplayarak da bitirebilirsin, çift aynı renk ve aynı sayıdan iki taştır.</p>
   <h3>6. Puan</h3>
   <ul>
     <li>Herkes aynı puanla başlar. Biri bitirince ötekiler <b>2</b> puan kaybeder.</li>
@@ -89,7 +90,7 @@
     <li>Birinin puanı sıfıra inince oyun biter, puanı en çok kalan kazanır.</li></ul>
   <details><summary>Yardımlı ve yardımsız</summary><ul>
     <li>Yardımlıda hazır perlerin altı çizilir, okeyde yıldız olur, 💡 ipucu verir, elin tamamlanınca oyun söyler.</li>
-    <li>Yardımsızda bunların hiçbiri yok, gerçek masadaki gibi kendin takip edersin. Taşlar geldiği gibi durur, dizme düğmeleri çıkmaz. Bitirmek için atacağın taşı seçip "Bitir"e bas.</li></ul></details>
+    <li>Yardımsızda bunların hiçbiri yok, gerçek masadaki gibi kendin takip edersin. Taşlar geldiği gibi durur, dizme düğmeleri çıkmaz. Bitirmek için atacağın taşı destenin üstüne bırak ya da seçip "Bitir"e bas.</li></ul></details>
   <details><summary>Günün Eli</summary><ul>
     <li>O gün oynayan herkese aynı taşlar gelir. Sen başlarsın, botlar zor.</li>
     <li>Günde bir kez oynanır, sonucunu paylaşabilirsin.</li></ul></details>
@@ -107,7 +108,7 @@
   <div id="ist"><button class="diz" id="seriB"><span></span>SERİ<br>DİZ</button><div id="istaka"></div><button class="diz" id="ciftB"><span></span>ÇİFT<br>DİZ</button></div>
 </div>
 <script src="ortak.js?16"></script>
-<script src="okey/tas.js?4"></script>
+<script src="okey/tas.js?5"></script>
 <script>
 let G={hands:[[],[],[],[]],atik:[[],[],[],[]],deste:[],scores:[0,0,0,0],okey:{s:9,r:0}};
 
@@ -195,10 +196,13 @@ function render(){const N=names(),ben=G.turn===0&&G.bit,cekilir=ben&&G.asama==='
     a.setAttribute('aria-label',al?'Yerdeki taşı al: '+tasAd(l.at(-1)):`${N[p]}: atılan taşlar`);a.onclick=al?alirim:p===0&&ben&&G.asama==='oyna'&&G.sec?atarim:atilanlar;}
   desteCiz(cekilir);
   $('table').querySelector('.rz').innerHTML=G.asama?`<span>${G.gun?'Günün Eli':G.hand+'. el'}</span><span class="${yardim()?'ye':'ki'}">${yardim()?'Yardımlı':'Yardımsız'}</span>`:'';
-  if(!TUT)istaka();panel(ben);
+  istaka();panel(ben);
   ucusCiz();}
 const isaretle=()=>{};
-const birak=t=>G.turn===0&&G.bit&&G.asama==='oyna'?{e:$('a0'),f:r=>{G.sec=t;hizliAt(r);return true;}}:null;
+// son taş destenin üstüne konunca el biter. Yardımsızda elin tamam olup olmadığı ancak bırakınca belli olur
+function birak(t,v){if(G.turn!==0||!G.bit||G.asama!=='oyna')return null;const b=icinde($('deste'),v)&&biter(G.hands[0],t);
+  if(icinde($('deste'),v)&&(b||!yardim()))return {e:$('deste'),f:()=>{if(b){bitiririm(b);return true;}msg('Elin tamam değil');}};
+  return {e:$('a0'),f:r=>{G.sec=t;hizliAt(r);return true;}};}
 // ---- senin sıran ----
 const bitis=()=>G.asama==='oyna'?G.sec&&biter(G.hands[0],G.sec)||(yardim()?biter(G.hands[0]):null):null;
 function panel(ben){const el=$('panel');el.innerHTML='';if(!G.asama)return;const b=(ad,f,on=true,sinif='')=>{const x=document.createElement('button');x.textContent=ad;x.disabled=!on;x.className=sinif;x.onclick=f;el.append(x);};
@@ -267,7 +271,8 @@ async function oyunBasla(devam){$('intro').hidden=true;$('homeBtn').hidden=false
   if(!muted&&OPT.laf!=='kapali'&&sesAc())(async()=>{for(const p of [1,2,3]){await bekle(1500);await yukle('o-'+sesi(p));}})();
   for(;;){G.turn=G.bit=G.sec=G.yeniT=G.tekDedi=null;G.anim=true;render();G.anim=false;sfx2('dagit');await sleep(900);if(!devam)msg(G.bas?`${names()[G.bas]} başlıyor`:'Sen başlıyorsun, bir taş at');devam=false;
     while(!elBitti()){if(G.sira)await botOyna(G.sira);else await benOyna();}
-    G.turn=null;render();if(benBitti())sfx('win');else if(!G.biten)msg('Taşlar bitti');await sleep(1200);
+    G.turn=null;render();if(benBitti())sfx('win');else if(!G.biten)msg('Taşlar bitti');await sleep(G.biten?500:1200);
+    if(G.biten){const b=G.biten;await sahne(b.p?names()[b.p]+' bitirdi':'Sen bitirdin',[b.cift?'Yedi çiftle':'',b.okey?'Okey atarak':'',b.kat>1?`Ceza ${b.kat} katı`:''].filter(x=>x).join(' · '),[{p:b.p,grup:b.g,son:b.c}]);}
     const v=await elBitince();if(v==='m')return anaSayfa();if(v==='y')yeniOyun();msg('');}}
 async function elBitince(){const p=elPuan();p.forEach((x,i)=>G.scores[i]+=x);G.hist.push(p);const son=!!G.gun||G.scores.some(x=>x<=0),hand=G.hand,yeni=rozetEkle(son),puan=kazan(son,kazanan().includes(0),G.hedef/12,G.gun,yeni.length);
   if(G.gun){G.gunSon={d:G.gun,b:benBitti(),tur:tur(),okey:!!G.biten?.okey,cift:!!G.biten?.cift,kalan:benBitti()?0:Math.min(uzak(G.hands[0]),uzakCift(G.hands[0]))};koy('okey-gun',G.gunSon);}else statEkle(son);
@@ -291,7 +296,8 @@ vitrin([[3,1],[3,2],[3,3],[4,0],[0,7],[1,7],[2,7]]);
   console.assert(tam(C(X+'0-11 0-12 0-13 0-1')),'12-13-1 olur');console.assert(!tam(C(X+'0-12 0-13 0-1 0-2')),'13-1-2 olmaz');
   console.assert(tam(C(X+'0-11 3-5 0-13 0-1')),'okey boşluğu doldurur');console.assert(tam(C(X+'3-3 3-4 4-0 3-6')),'sahte okey okeyin sayısıdır');
   console.assert(yediCift(C('0-1 0-1 1-2 1-2 2-3 2-3 3-4 3-4 0-9 0-9 1-8 1-8 2-2 3-5')),'okeyle yedi çift');console.assert(!tam(C(X+'0-9 0-9 1-9 2-9')),'aynı renk iki kez olmaz');
-  console.assert(perCoz(C('0-3 0-2 0-1'))&&!perCoz(C('0-3 0-1 0-2')),'ıstakada sıra');G.okey=o;})();
+  console.assert(perCoz(C('0-3 0-2 0-1'))&&!perCoz(C('0-3 0-1 0-2')),'ıstakada sıra');
+  console.assert((()=>{const r=G.raf,t=[...'abcdefgh'].map(x=>({x}));G.raf=Array(SIRA*KOL).fill(null);t.forEach((x,i)=>G.raf[i]=x);koyBlok(t.slice(0,3),4);const y=G.raf.map(x=>x?.x||'.').join('');G.raf=r;return y.startsWith('defgabch');})(),'birlikte taşıma');G.okey=o;})();
 anaSayfa();
 </script>
 </body>
